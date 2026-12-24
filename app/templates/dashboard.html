@@ -8,9 +8,9 @@
 <title>GreenLeaf Nursery — Inventory &amp; Reservations</title>
 <style>
   :root {
-    --bg: #eef7f1; --panel: #ffffff; --side: #dff2e7; --side-hover: #cbe8d7;
-    --brand: #238659; --brand-dark: #196843; --mint: #e6f6ec; --mint-bd: #b2dfc5;
-    --text: #16241c; --muted: #5b6e63; --border: #dde6e0;
+    --bg: #F7F8F2; --panel: #FFFFFF; --side: #E9F2E7; --side-hover: #DCEBD9;
+    --brand: #245C3A; --brand-dark: #1B462C; --mint: #DCEBD9; --mint-bd: #BDD7B9;
+    --text: #26352B; --muted: #596D5F; --border: #DDE5DA;
     --danger: #b42318; --danger-bg: #fef3f2; --warn: #b54708; --warn-bg: #fffaeb;
     --blue: #175cd3; --blue-bg: #eff8ff; --shadow: 0 2px 10px rgba(15,61,40,.06);
   }
@@ -122,13 +122,13 @@
   .user-chip { font-size: .8rem; background: var(--mint); color: var(--brand-dark); padding: 5px 10px; border-radius: 99px; font-weight: 600; white-space: nowrap; }
   .staff-only {}
 
-  .hero-banner { position: relative; border-radius: 14px; overflow: hidden; margin-bottom: 18px; min-height: 140px; display: flex; align-items: flex-end; background: linear-gradient(120deg, #d7f0e1, #b7e3c9); border: 1px solid #b2dfc5; box-shadow: var(--shadow); }
+  .hero-banner { position: relative; border-radius: 14px; overflow: hidden; margin-bottom: 18px; min-height: 170px; display: flex; align-items: flex-end; background: linear-gradient(120deg, rgba(25,70,44,.75), rgba(36,92,58,.25)), url('/static/images/homepage_hero.jpg') center/cover no-repeat; box-shadow: var(--shadow); }
   .hero-banner::after { content: ""; position: absolute; inset: 0; background: transparent; }
-  .hero-content { position: relative; z-index: 1; padding: 20px 24px; color: #16442d; }
-  .hero-content h3 { font-size: 1.35rem; margin-bottom: 4px; color: #113a25; }
+  .hero-content { position: relative; z-index: 1; padding: 20px 24px; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.35); }
+  .hero-content h3 { font-size: 1.4rem; margin-bottom: 4px; color: #fff; }
   .hero-content p { font-size: .88rem; opacity: .92; }
-  .pcard-img { width: calc(100% + 32px); height: 135px; margin: -16px -16px 6px; object-fit: cover; display: block; background: linear-gradient(135deg, #d7efe2, #a7d9bf); }
-  .auth-overlay { background: linear-gradient(rgba(15,61,40,.78), rgba(15,61,40,.88)), url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat !important; }
+  .pcard-img { width: calc(100% + 32px); height: 165px; margin: -16px -16px 6px; object-fit: cover; display: block; background: linear-gradient(135deg, #d7efe2, #a7d9bf); }
+  .auth-overlay { background: linear-gradient(rgba(15,61,40,.65), rgba(15,61,40,.80)), url('/static/images/greenhouse.jpg') center/cover no-repeat !important; }
 
   /* Dark Mode */
   body.dark { --bg: #0b1913; --panel: #12261e; --side: #0f3d28; --side-hover: #175438; --text: #e6f2ec; --muted: #94b3a4; --border: #204032; --mint: #1a3a2d; --mint-bd: #285743; --shadow: 0 4px 16px rgba(0,0,0,.35); }
@@ -403,6 +403,16 @@
       </div>
     </section>
 
+      <div class="two-col" style="margin-top:20px;">
+        <div class="card" style="margin-bottom:0;">
+          <h3>Recent Reservations</h3>
+          <div id="ov-recent-res"></div>
+        </div>
+        <div class="card staff-only" style="margin-bottom:0;">
+          <h3>Recent Stock Updates</h3>
+          <div id="ov-recent-hist"></div>
+        </div>
+      </div>
     <!-- CUSTOMER STORE -->
     <section id="tab-store" class="tab">
       <div class="hero-banner">
@@ -585,15 +595,19 @@ const toastEl = document.getElementById("toast");
 
 function plantPhoto(name, cat = "") {
   const s = (name + " " + cat).toLowerCase();
-  if (s.includes("rose")) return "/static/images/rose.jpg";
-  if (s.includes("sunflower")) return "/static/images/sunflower.jpg";
-  if (s.includes("lotus")) return "/static/images/lotus.jpg";
-  if (s.includes("hibiscus")) return "/static/images/hibiscus.jpg";
-  if (s.includes("aloe") || s.includes("succulent") || s.includes("cactus")) return "/static/images/aloe.jpg";
-  if (s.includes("snake") || s.includes("indoor")) return "/static/images/snake.jpg";
-  if (s.includes("bonsai") || s.includes("jade") || s.includes("tree")) return "/static/images/bonsai.jpg";
-  if (s.includes("tulsi") || s.includes("herb") || s.includes("basil") || s.includes("mint")) return "/static/images/tulsi.jpg";
-  return "/static/images/rose.jpg";
+  if (s.includes("rose")) return "/static/images/rose_plant.jpg";
+  if (s.includes("snake")) return "/static/images/snake_plant.jpg";
+  if (s.includes("monstera")) return "/static/images/monstera_plant.jpg";
+  if (s.includes("peace")) return "/static/images/peace_lily.jpg";
+  if (s.includes("areca") || s.includes("palm")) return "/static/images/areca_palm.jpg";
+  if (s.includes("bougainvillea")) return "/static/images/bougainvillea.jpg";
+  if (s.includes("cactus")) return "/static/images/cactus.jpg";
+  if (s.includes("aloe") || s.includes("succulent") || s.includes("jade")) return "/static/images/succulent.jpg";
+  if (s.includes("tulsi") || s.includes("herb") || s.includes("basil") || s.includes("mint")) return "/static/images/herbs.jpg";
+  if (s.includes("lotus") || s.includes("hibiscus") || s.includes("sunflower") || s.includes("flower")) return "/static/images/flowering_plants.jpg";
+  if (s.includes("indoor")) return "/static/images/indoor_plants.jpg";
+  if (s.includes("outdoor") || s.includes("tree") || s.includes("bonsai")) return "/static/images/outdoor_plants.jpg";
+  return "/static/images/indoor_plant_lifestyle.jpg";
 }
 function plantIcon(name, cat = "") {
   const s = (name + " " + cat).toLowerCase();
@@ -1053,7 +1067,7 @@ function renderCart() {
   if (!cart.length) { el.className = "empty"; el.textContent = "Add one or more plants to reserve together in a single DynamoDB transaction."; return; }
   el.className = "";
   const total = cart.reduce((s, x) => s + x.price * x.quantity, 0);
-  el.innerHTML = cart.map(x => `<div class="cart-item"><span><strong>${x.name}</strong> &times; ${x.quantity}</span><span>₹${(x.price * x.quantity).toFixed(0)} <button class="del sm" onclick="removeFromCart('${x.plant_id}')">&times;</button></span></div>`).join("") +
+  el.innerHTML = cart.map(x => `<div class="cart-item"><span><strong>${x.name}</strong></span><span class="actions" style="align-items:center;"><button type="button" class="sec sm" onclick="changeCartQty('${x.plant_id}',-1)">−</button><strong style="min-width:18px;text-align:center;">${x.quantity}</strong><button type="button" class="sec sm" onclick="changeCartQty('${x.plant_id}',1)">+</button><span>₹${(x.price * x.quantity).toFixed(0)}</span><button type="button" class="del sm" onclick="removeFromCart('${x.plant_id}')">&times;</button></span></div>`).join("") +
     `<div class="cart-item" style="border:none;font-weight:700;"><span>Estimated Total</span><span>₹${total.toFixed(0)}</span></div>`;
 }
 
@@ -1096,6 +1110,7 @@ document.getElementById("add-plant-form").onsubmit = async e => {
 document.getElementById("adjust-form").onsubmit = async e => {
   e.preventDefault();
   const f = new FormData(e.target);
+  if (!confirm(`Confirm stock adjustment of ${f.get("change")}?`)) return;
   try {
     await api(`/api/plants/${f.get("plant_id")}/adjust-stock`, { method: "POST", body: JSON.stringify({ change: Number(f.get("change")), reason: f.get("reason") }) });
     e.target.reset(); showMsg("Stock updated!"); loadAll();
@@ -1124,6 +1139,7 @@ async function deletePlant(id, name) {
   } catch (err) { showMsg(err.message, true); }
 }
 async function cancelRes(id) {
+  if (!confirm("Cancel this reservation? Stock will be returned to inventory.")) return;
   try { await api(`/api/reservations/${id}/cancel`, { method: "POST" }); showMsg("Reservation cancelled."); loadAll(); }
   catch (err) { showMsg(err.message, true); }
 }
@@ -1304,6 +1320,35 @@ renderProfile = function() {
 };
 if (typeof currentUser !== "undefined" && currentUser) renderProfile();
 
+
+function changeCartQty(id, delta) {
+  const item = cart.find(x => x.plant_id === id);
+  const p = plants.find(x => x.plant_id === id);
+  if (!item || !p) return;
+  const next = item.quantity + delta;
+  if (next < 1) { removeFromCart(id); return; }
+  if (next > Number(p.available_stock || 0)) return showMsg(`Only ${p.available_stock} ${p.name} available.`, true);
+  item.quantity = next;
+  renderCart();
+}
+function renderOverviewFeeds() {
+  const rr = document.getElementById("ov-recent-res");
+  if (rr) {
+    rr.innerHTML = reservations.length ? reservations.slice(0, 4).map(r => {
+      const items = (r.items || []).map(i => `${i.name || i.plant_id} × ${i.quantity}`).join(", ");
+      return `<div class="cart-item"><span><strong>${r.customer_name || '-'}</strong> &bull; ${items}</span><span class="badge ${r.status||'ACTIVE'}">${r.status||'ACTIVE'}</span></div>`;
+    }).join("") : `<div class="empty">No reservations yet.</div>`;
+  }
+  const rh = document.getElementById("ov-recent-hist");
+  if (rh) {
+    rh.innerHTML = historyLog.length ? historyLog.slice(0, 4).map(h => {
+      const q = Number(h.quantity_change || 0);
+      return `<div class="cart-item"><span><span class="badge ${h.action||''}">${h.action||'-'}</span> &nbsp;${q>0?'+'+q:q}</span><small style="color:var(--muted);">${h.reason || '-'}</small></div>`;
+    }).join("") : `<div class="empty">No stock updates yet.</div>`;
+  }
+}
+
+if (typeof renderAll === 'function') { const _rA = renderAll; renderAll = function(){ _rA(); renderOverviewFeeds(); }; if (plants.length) renderOverviewFeeds(); }
 </script>
 
 <div id="care-modal" class="modal-bg" onclick="if(event.target===this)this.classList.remove('open')">
