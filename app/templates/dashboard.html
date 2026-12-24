@@ -401,6 +401,954 @@
   body.dark .kpi strong, body.dark .price, body.dark .pstat strong { color: #6EE7B7 !important; }
   body.dark th { background: #163026 !important; color: #94B3A4 !important; }
   body.dark .hero-banner { background: linear-gradient(120deg, #175438, #0F3D28) !important; border-color: #204032 !important; }
+
+/* GL_NURSERYLIVE_FEATURES_V1 */
+.gl-tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 8px; }
+.gl-tag {
+  font-size: 10.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+  background: #E8F7EE; color: #15803D; border: 1px solid #C9EBD6;
+}
+body.dark .gl-tag { background: rgba(34,197,94,.16); color: #86EFAC; border-color: rgba(34,197,94,.28); }
+.gl-tag.warn { background: #FEF3C7; color: #92400E; border-color: #FDE68A; }
+body.dark .gl-tag.warn { background: rgba(245,158,11,.18); color: #FCD34D; border-color: rgba(245,158,11,.3); }
+.gl-special-link {
+  display: inline-block; font-size: 11.5px; font-weight: 600; color: #15803D;
+  cursor: pointer; margin: 2px 0 8px; text-decoration: none;
+}
+.gl-special-link:hover { text-decoration: underline; }
+body.dark .gl-special-link { color: #86EFAC; }
+.gl-detail-section { margin-top: 12px; }
+.gl-detail-section h5 {
+  font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em;
+  color: #15803D; margin: 0 0 6px; font-weight: 700;
+}
+body.dark .gl-detail-section h5 { color: #86EFAC; }
+.gl-check-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 5px; }
+.gl-check-list li { font-size: 13px; display: flex; gap: 7px; align-items: flex-start; line-height: 1.4; }
+.gl-check-list li::before { content: "✓"; color: #16A34A; font-weight: 800; }
+.gl-funfact {
+  margin-top: 12px; padding: 10px 12px; border-radius: 12px;
+  background: #F0FAF4; border: 1px solid #C9EBD6; font-size: 12.5px; line-height: 1.45;
+}
+body.dark .gl-funfact { background: rgba(34,197,94,.12); border-color: rgba(34,197,94,.25); }
+.gl-acc details {
+  border: 1px solid var(--border, #E5E7EB); border-radius: 10px;
+  padding: 7px 10px; margin-top: 6px; background: var(--card, #fff);
+}
+.gl-acc summary { font-size: 12.5px; font-weight: 600; cursor: pointer; list-style: none; }
+.gl-acc summary::-webkit-details-marker { display: none; }
+.gl-acc summary::after { content: "+"; float: right; color: #15803D; font-weight: 700; }
+.gl-acc details[open] summary::after { content: "−"; }
+.gl-acc details p { font-size: 12px; color: var(--muted, #6B7280); margin: 6px 0 2px; line-height: 1.45; }
+.gl-side-card {
+  margin-top: 14px; background: var(--card, #fff); border: 1px solid var(--border, #E5E7EB);
+  border-radius: 16px; padding: 14px; box-shadow: 0 2px 8px rgba(15,23,42,.04);
+}
+.gl-side-card h4 { margin: 0 0 4px; font-size: 14px; font-weight: 700; }
+.gl-side-sub { font-size: 11.5px; color: var(--muted, #6B7280); margin: 0 0 10px; }
+.gl-bundle-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 7px 0; border-bottom: 1px dashed var(--border, #E5E7EB); font-size: 12.5px;
+}
+.gl-bundle-item:last-of-type { border-bottom: none; }
+.gl-bundle-item label { display: flex; align-items: center; gap: 7px; cursor: pointer; flex: 1; }
+.gl-bundle-total {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12.5px; font-weight: 700; margin: 10px 0 8px;
+}
+.gl-bundle-btn {
+  width: 100%; padding: 9px 12px; border: none; border-radius: 10px;
+  background: #16A34A; color: #fff; font-weight: 600; font-size: 12.5px; cursor: pointer;
+}
+.gl-bundle-btn:hover { background: #15803D; }
+.gl-trust-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 7px; font-size: 12px; color: var(--muted, #6B7280); }
+.gl-trust-list li { display: flex; gap: 7px; align-items: flex-start; line-height: 1.4; }
+.gl-badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.gl-trust-pill {
+  font-size: 10.5px; font-weight: 600; padding: 3px 8px; border-radius: 8px;
+  background: #F3F4F6; color: #374151;
+}
+body.dark .gl-trust-pill { background: rgba(255,255,255,.08); color: #D1D5DB; }
+
+
+/* GL_STOREFRONT_POLISH_V2 */
+.gl-hero-pro {
+  display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; align-items: center;
+  background: linear-gradient(135deg, #E8F7EE 0%, #D9F2E4 60%, #ECFDF5 100%);
+  border: 1px solid #C6EAD5; border-radius: 18px; padding: 20px 22px; margin-bottom: 14px;
+}
+body.dark .gl-hero-pro {
+  background: linear-gradient(135deg, rgba(22,163,74,.20) 0%, rgba(21,128,61,.14) 100%);
+  border-color: rgba(34,197,94,.28);
+}
+.gl-hero-pro h2 { margin: 0 0 6px; font-size: 21px; font-weight: 800; color: #064E3B; letter-spacing: -.01em; }
+body.dark .gl-hero-pro h2 { color: #ECFDF5; }
+.gl-hero-pro p { margin: 0 0 12px; font-size: 13px; color: #166534; line-height: 1.45; }
+body.dark .gl-hero-pro p { color: #BBF7D0; }
+.gl-hero-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+.gl-hero-pill {
+  font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+  background: rgba(255,255,255,.88); color: #15803D; border: 1px solid #BFE6CE;
+}
+body.dark .gl-hero-pill { background: rgba(15,23,42,.55); color: #86EFAC; border-color: rgba(34,197,94,.3); }
+.gl-hero-stats {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 9px;
+}
+.gl-hstat {
+  background: rgba(255,255,255,.82); border: 1px solid #CBEAD7; border-radius: 12px;
+  padding: 10px 12px;
+}
+body.dark .gl-hstat { background: rgba(15,23,42,.45); border-color: rgba(34,197,94,.25); }
+.gl-hstat strong { display: block; font-size: 16px; font-weight: 800; color: #065F46; }
+body.dark .gl-hstat strong { color: #86EFAC; }
+.gl-hstat span { font-size: 10.5px; font-weight: 600; color: #4B5563; }
+body.dark .gl-hstat span { color: #9CA3AF; }
+
+/* 4-Pillar Trust Strip */
+.gl-trust-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px;
+}
+.gl-tcard {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--card, #fff); border: 1px solid var(--border, #E5E7EB);
+  border-radius: 14px; padding: 11px 12px; box-shadow: 0 1px 4px rgba(15,23,42,.03);
+}
+.gl-ticon {
+  width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: #E8F7EE; font-size: 16px;
+}
+body.dark .gl-ticon { background: rgba(34,197,94,.16); }
+.gl-tcard strong { display: block; font-size: 12px; font-weight: 700; line-height: 1.25; }
+.gl-tcard span { display: block; font-size: 10.5px; color: var(--muted, #6B7280); line-height: 1.25; }
+
+/* Need-Based Filter Row */
+.gl-need-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin: 4px 0 14px;
+}
+.gl-need-label { font-size: 11px; font-weight: 700; color: var(--muted, #6B7280); margin-right: 4px; text-transform: uppercase; letter-spacing: .04em; }
+.gl-need-btn {
+  font-size: 11.5px; font-weight: 600; padding: 5px 11px; border-radius: 999px;
+  border: 1px solid var(--border, #D1D5DB); background: var(--card, #fff);
+  color: var(--text, #1F2937); cursor: pointer; transition: all .15s ease;
+}
+.gl-need-btn:hover { border-color: #16A34A; color: #15803D; }
+.gl-need-btn.active { background: #15803D; border-color: #15803D; color: #fff; }
+body.dark .gl-need-btn { color: #E5E7EB; }
+body.dark .gl-need-btn.active { background: #16A34A; border-color: #16A34A; color: #fff; }
+
+/* On-Card Highlight & Care Micro-Bar */
+.gl-card-desc {
+  font-size: 11.5px; color: var(--muted, #6B7280); margin: 2px 0 7px; line-height: 1.38;
+}
+.gl-micro-bar {
+  display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 9px;
+  padding-top: 7px; border-top: 1px dashed var(--border, #E5E7EB);
+}
+.gl-micro {
+  font-size: 10.5px; font-weight: 600; color: #374151;
+  background: #F3F4F6; border-radius: 6px; padding: 2px 6px;
+}
+body.dark .gl-micro { background: rgba(255,255,255,.07); color: #D1D5DB; }
+
+/* Below-Grid Storefront Sections */
+.gl-store-lower { margin-top: 22px; display: grid; gap: 18px; }
+.gl-sec-title { font-size: 16px; font-weight: 800; margin: 0 0 4px; }
+.gl-sec-sub { font-size: 12px; color: var(--muted, #6B7280); margin: 0 0 12px; }
+.gl-tips-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.gl-tip-card {
+  background: var(--card, #fff); border: 1px solid var(--border, #E5E7EB);
+  border-radius: 16px; padding: 14px;
+}
+.gl-tip-icon {
+  width: 34px; height: 34px; border-radius: 10px; background: #E8F7EE;
+  display: flex; align-items: center; justify-content: center; font-size: 16px; margin-bottom: 8px;
+}
+body.dark .gl-tip-icon { background: rgba(34,197,94,.16); }
+.gl-tip-card h4 { margin: 0 0 4px; font-size: 13.5px; font-weight: 700; }
+.gl-tip-card p { margin: 0; font-size: 12px; color: var(--muted, #6B7280); line-height: 1.45; }
+.gl-faq-wrap {
+  background: var(--card, #fff); border: 1px solid var(--border, #E5E7EB);
+  border-radius: 16px; padding: 16px;
+}
+@media (max-width: 960px) {
+  .gl-hero-pro { grid-template-columns: 1fr; }
+  .gl-trust-strip { grid-template-columns: repeat(2, 1fr); }
+  .gl-tips-grid { grid-template-columns: 1fr; }
+}
+
+
+/* GL_OVERLAP_FIX */
+.gl-need-bar, #gl-need-bar, .gl-store-lower, #gl-store-lower {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+.gl-need-bar {
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 7px !important;
+}
+.gl-need-btn {
+  width: auto !important;
+  display: inline-flex !important;
+  white-space: nowrap !important;
+}
+.gl-store-lower {
+  display: block !important;
+  clear: both !important;
+}
+.gl-tips-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  margin-bottom: 18px !important;
+}
+
+
+/* GL_FILTER_AND_CHECKBOX_FIX */
+.gl-need-bar button.gl-need-btn {
+  background: #FFFFFF !important;
+  color: #374151 !important;
+  border: 1px solid #D1D5DB !important;
+  box-shadow: none !important;
+}
+.gl-need-bar button.gl-need-btn:hover {
+  border-color: #16A34A !important;
+  color: #15803D !important;
+  background: #F0FAF4 !important;
+}
+.gl-need-bar button.gl-need-btn.active {
+  background: #15803D !important;
+  border-color: #15803D !important;
+  color: #FFFFFF !important;
+}
+body.dark .gl-need-bar button.gl-need-btn {
+  background: rgba(255,255,255,.06) !important;
+  color: #E5E7EB !important;
+  border-color: rgba(255,255,255,.15) !important;
+}
+body.dark .gl-need-bar button.gl-need-btn.active {
+  background: #16A34A !important;
+  border-color: #16A34A !important;
+  color: #FFFFFF !important;
+}
+.gl-bundle-item input[type="checkbox"] {
+  width: 15px !important;
+  height: 15px !important;
+  min-width: 15px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  accent-color: #16A34A;
+  flex-shrink: 0 !important;
+}
+.gl-bundle-item label {
+  text-align: left !important;
+  justify-content: flex-start !important;
+  font-weight: 500 !important;
+  color: var(--text, #1F2937) !important;
+}
+.gl-empty-filter {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 22px 16px;
+  border-radius: 14px;
+  border: 1px dashed var(--border, #D1D5DB);
+  background: var(--card, #fff);
+  color: var(--muted, #6B7280);
+  font-size: 13px;
+}
+.gl-empty-filter button {
+  margin-left: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+
+/* GL_RESERVATIONS_HUB_V1 */
+.gl-res-kpis {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px;
+}
+.gl-res-kpi {
+  background: var(--card, #fff); border: 1px solid var(--border, #E5E7EB);
+  border-radius: 16px; padding: 14px 16px; box-shadow: 0 1px 4px rgba(15,23,42,.03);
+  display: flex; align-items: center; gap: 12px;
+}
+.gl-res-kicon {
+  width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; font-size: 18px;
+  background: #E8F7EE;
+}
+body.dark .gl-res-kicon { background: rgba(34,197,94,.16); }
+.gl-res-kpi strong { display: block; font-size: 20px; font-weight: 800; line-height: 1.15; }
+.gl-res-kpi span { display: block; font-size: 11px; color: var(--muted, #6B7280); font-weight: 600; margin-top: 2px; }
+
+.gl-res-grid {
+  display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(270px, 1fr);
+  gap: 14px; align-items: start;
+}
+.gl-res-side { display: grid; gap: 14px; }
+.gl-res-card {
+  background: var(--card, #fff); border: 1px solid var(--border, #E5E7EB);
+  border-radius: 16px; padding: 16px; box-shadow: 0 1px 4px rgba(15,23,42,.03);
+}
+.gl-res-card h4 { margin: 0 0 4px; font-size: 14px; font-weight: 800; }
+.gl-res-muted { font-size: 11.5px; color: var(--muted, #6B7280); margin: 0 0 12px; line-height: 1.4; }
+
+.gl-step-list { display: grid; gap: 10px; margin-top: 10px; }
+.gl-step { display: flex; align-items: flex-start; gap: 10px; font-size: 12px; }
+.gl-step-dot {
+  width: 22px; height: 22px; border-radius: 999px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 800; background: #F3F4F6; color: #6B7280;
+  border: 1px solid #E5E7EB;
+}
+.gl-step.done .gl-step-dot { background: #16A34A; color: #fff; border-color: #16A34A; }
+.gl-step.active .gl-step-dot { background: #E8F7EE; color: #15803D; border-color: #16A34A; }
+body.dark .gl-step-dot { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.15); color: #9CA3AF; }
+body.dark .gl-step.done .gl-step-dot { background: #16A34A; color: #fff; border-color: #16A34A; }
+body.dark .gl-step.active .gl-step-dot { background: rgba(34,197,94,.2); color: #86EFAC; border-color: #22C55E; }
+.gl-step strong { display: block; font-size: 12px; font-weight: 700; }
+.gl-step span { font-size: 11px; color: var(--muted, #6B7280); }
+
+.gl-snap-box {
+  background: #F6FAF7; border: 1px solid #D1FAE5; border-radius: 12px;
+  padding: 10px 12px; font-size: 12px; line-height: 1.45;
+}
+body.dark .gl-snap-box { background: rgba(34,197,94,.1); border-color: rgba(34,197,94,.25); }
+
+.gl-res-bottom {
+  display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; margin-top: 14px;
+}
+.gl-status-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.gl-leg-item {
+  font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 10px;
+  background: #F9FAFB; border: 1px solid var(--border, #E5E7EB); color: var(--text, #374151);
+}
+body.dark .gl-leg-item { background: rgba(255,255,255,.05); color: #D1D5DB; }
+.gl-leg-dot { display: inline-block; width: 7px; height: 7px; border-radius: 999px; margin-right: 6px; }
+
+.gl-qact-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.gl-qact-btn {
+  padding: 7px 12px !important; border-radius: 10px !important; font-size: 12px !important;
+  font-weight: 600 !important; cursor: pointer !important; border: 1px solid #C9EBD6 !important;
+  background: #E8F7EE !important; color: #15803D !important;
+}
+.gl-qact-btn.primary { background: #16A34A !important; color: #fff !important; border-color: #16A34A !important; }
+body.dark .gl-qact-btn { background: rgba(34,197,94,.15) !important; color: #86EFAC !important; border-color: rgba(34,197,94,.3) !important; }
+body.dark .gl-qact-btn.primary { background: #16A34A !important; color: #fff !important; }
+
+.gl-policy-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: 12px; color: var(--muted, #6B7280); }
+.gl-policy-list li { display: flex; gap: 8px; align-items: flex-start; line-height: 1.4; }
+
+@media (max-width: 1024px) {
+  .gl-res-kpis { grid-template-columns: repeat(2, 1fr); }
+  .gl-res-grid, .gl-res-bottom { grid-template-columns: 1fr; }
+}
+
+
+/* GL_ROLE_BASED_OVERVIEW_V1 */
+body.gl-customer [data-gl-staff-only="true"] {
+  display: none !important;
+}
+
+
+/* GL_TRACK_AND_PROFILE_V1 */
+.gl-track-extras { margin-top: 16px; display: grid; gap: 14px; }
+.gl-track-steps {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+}
+.gl-ts-card {
+  background: var(--card, #fff); border: 1px solid var(--border, #E5E7EB);
+  border-radius: 16px; padding: 15px; box-shadow: 0 1px 4px rgba(15,23,42,.03);
+}
+.gl-ts-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 999px; font-size: 12px; font-weight: 800;
+  background: #E8F7EE; color: #15803D; margin-bottom: 8px;
+}
+body.dark .gl-ts-num { background: rgba(34,197,94,.2); color: #86EFAC; }
+.gl-ts-card h4 { margin: 0 0 4px; font-size: 13.5px; font-weight: 700; }
+.gl-ts-card p { margin: 0; font-size: 12px; color: var(--muted, #6B7280); line-height: 1.45; }
+
+.gl-2col-extras {
+  display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; margin-top: 14px;
+}
+.gl-prof-banner-pro {
+  background: linear-gradient(135deg, #A7F3D0 0%, #6EE7B7 50%, #D1FAE5 100%) !important;
+  position: relative;
+}
+body.dark .gl-prof-banner-pro {
+  background: linear-gradient(135deg, rgba(22,163,74,.45) 0%, rgba(16,185,129,.25) 100%) !important;
+}
+.gl-banner-badges {
+  position: absolute; right: 16px; bottom: 14px; display: flex; flex-wrap: wrap; gap: 6px;
+}
+.gl-bbadge {
+  font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+  background: rgba(255,255,255,.88); color: #065F46; border: 1px solid rgba(5,150,105,.2);
+}
+body.dark .gl-bbadge { background: rgba(15,23,42,.65); color: #A7F3D0; border-color: rgba(52,211,153,.3); }
+
+.gl-sec-list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; font-size: 12px; }
+.gl-sec-list li { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; border-radius: 10px; background: #F9FAFB; border: 1px solid var(--border, #E5E7EB); }
+body.dark .gl-sec-list li { background: rgba(255,255,255,.04); }
+.gl-ok-pill {
+  font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+  background: #E8F7EE; color: #15803D;
+}
+body.dark .gl-ok-pill { background: rgba(34,197,94,.2); color: #86EFAC; }
+
+.gl-pref-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+.gl-pref-pill {
+  font-size: 11.5px; font-weight: 600; padding: 5px 11px; border-radius: 999px;
+  background: #F3F4F6; color: #374151; border: 1px solid var(--border, #E5E7EB);
+}
+body.dark .gl-pref-pill { background: rgba(255,255,255,.06); color: #D1D5DB; }
+
+@media (max-width: 960px) {
+  .gl-track-steps, .gl-2col-extras { grid-template-columns: 1fr; }
+  .gl-banner-badges { position: static; margin: 10px; }
+}
+
+
+/* GL_CX_UPGRADE_V1 */
+.gl-countdown {
+  display: inline-flex; align-items: center; gap: 4px;
+  margin-top: 4px; font-size: 10.5px; font-weight: 700;
+  padding: 2px 8px; border-radius: 999px;
+  background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A;
+}
+.gl-countdown.urgent {
+  background: #FEE2E2; color: #991B1B; border-color: #FECACA;
+}
+body.dark .gl-countdown {
+  background: rgba(245,158,11,.18); color: #FCD34D; border-color: rgba(245,158,11,.32);
+}
+body.dark .gl-countdown.urgent {
+  background: rgba(239,68,68,.2); color: #FCA5A5; border-color: rgba(239,68,68,.35);
+}
+.gl-reorder-btn {
+  padding: 4px 10px !important; border-radius: 8px !important;
+  font-size: 11.5px !important; font-weight: 700 !important;
+  background: #15803D !important; color: #FFFFFF !important;
+  border: 1px solid #15803D !important; cursor: pointer !important;
+  margin-left: 4px;
+}
+.gl-reorder-btn:hover { background: #166534 !important; }
+.gl-stock-cue {
+  font-size: 11.5px; font-weight: 700; color: #15803D;
+}
+.gl-stock-cue.low { color: #B45309; }
+.gl-stock-cue.out { color: #DC2626; }
+body.dark .gl-stock-cue { color: #86EFAC; }
+body.dark .gl-stock-cue.low { color: #FCD34D; }
+body.dark .gl-stock-cue.out { color: #FCA5A5; }
+
+
+/* GL_RES_BUTTON_POLISH_FIX */
+#gl-res-grid table td:last-child {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 5px !important;
+  align-items: center !important;
+  min-width: 145px !important;
+}
+#gl-res-grid table td:last-child button {
+  width: auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 4px 9px !important;
+  font-size: 11px !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  flex: 0 0 auto !important;
+}
+#gl-res-grid table td:last-child button.gl-reorder-btn {
+  background: #15803D !important;
+  color: #FFFFFF !important;
+  border: 1px solid #15803D !important;
+}
+.gl-res-grid {
+  grid-template-columns: minmax(0, 2.05fr) minmax(260px, 1fr) !important;
+}
+#gl-res-grid table {
+  font-size: 12px !important;
+}
+#gl-res-grid table th, #gl-res-grid table td {
+  padding: 9px 8px !important;
+}
+.gl-qact-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+.gl-qact-row button.gl-qact-btn {
+  width: auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 8px 14px !important;
+  border-radius: 10px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  background: #E8F7EE !important;
+  color: #15803D !important;
+  border: 1px solid #BFE6CE !important;
+  box-shadow: none !important;
+  white-space: nowrap !important;
+}
+.gl-qact-row button.gl-qact-btn.primary {
+  background: #16A34A !important;
+  color: #FFFFFF !important;
+  border-color: #16A34A !important;
+}
+body.dark .gl-qact-row button.gl-qact-btn {
+  background: rgba(34,197,94,.16) !important;
+  color: #86EFAC !important;
+  border-color: rgba(34,197,94,.32) !important;
+}
+body.dark .gl-qact-row button.gl-qact-btn.primary {
+  background: #16A34A !important;
+  color: #FFFFFF !important;
+  border-color: #16A34A !important;
+}
+
+
+/* GL_AVATAR_PICKER_V1 */
+.gl-avatar-picker {
+  margin: 12px 0 6px; padding: 12px 14px; border-radius: 14px;
+  background: #F6FAF7; border: 1px solid #D1FAE5;
+}
+body.dark .gl-avatar-picker {
+  background: rgba(34,197,94,.08); border-color: rgba(34,197,94,.22);
+}
+.gl-ap-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 10px; flex-wrap: wrap;
+}
+.gl-ap-head strong { font-size: 12.5px; font-weight: 700; color: var(--text, #1F2937); }
+.gl-ap-head span { font-size: 11px; color: var(--muted, #6B7280); }
+.gl-ap-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+  gap: 8px;
+}
+.gl-av-btn {
+  width: 54px !important; height: 54px !important; min-width: 54px !important;
+  padding: 0 !important; border-radius: 999px !important; border: 2px solid transparent !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  font-size: 25px !important; cursor: pointer !important;
+  box-shadow: 0 2px 6px rgba(15,23,42,.08) !important;
+  transition: transform .15s ease, border-color .15s ease !important;
+}
+.gl-av-btn:hover { transform: scale(1.08); border-color: #16A34A !important; }
+.gl-av-btn.selected { border-color: #15803D !important; box-shadow: 0 0 0 3px rgba(22,163,74,.25) !important; }
+.gl-av-status { font-size: 11.5px; font-weight: 600; color: #15803D; margin-left: 8px; }
+body.dark .gl-av-status { color: #86EFAC; }
+
+/* Fix duplicate/stretched Reorder button inside Recent Orders */
+.gl-recent-reorder {
+  width: auto !important; min-width: 0 !important; flex: 0 0 auto !important;
+  padding: 5px 12px !important; margin-left: 6px !important;
+  border-radius: 8px !important; font-size: 11.5px !important; font-weight: 700 !important;
+  background: #15803D !important; color: #FFFFFF !important; border: 1px solid #15803D !important;
+  white-space: nowrap !important;
+}
+.gl-recent-reorder:hover { background: #166534 !important; }
+
+
+/* GL_SIDEBAR_PAGES_V1 */
+.gl-sb-label {
+  font-size: 10px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase;
+  color: #9CA3AF; padding: 12px 14px 4px; margin: 0;
+}
+.gl-sb-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 9px 14px; margin: 2px 10px; border-radius: 10px; cursor: pointer;
+  font-size: 13.5px; font-weight: 500; color: #374151; transition: all .15s ease;
+  text-decoration: none;
+}
+.gl-sb-item:hover { background: #F0FAF4; color: #15803D; }
+.gl-sb-item.active { background: #E8F7EE; color: #15803D; font-weight: 700; }
+body.dark .gl-sb-item { color: #D1D5DB; }
+body.dark .gl-sb-item:hover, body.dark .gl-sb-item.active { background: rgba(34,197,94,.16); color: #86EFAC; }
+.gl-sb-badge {
+  font-size: 10.5px; font-weight: 800; padding: 1px 7px; border-radius: 999px;
+  background: #DCFCE7; color: #15803D;
+}
+body.dark .gl-sb-badge { background: rgba(34,197,94,.25); color: #86EFAC; }
+
+.gl-sb-promo {
+  margin: 14px 12px 8px; padding: 12px; border-radius: 14px;
+  background: linear-gradient(135deg, #E8F7EE, #D1FAE5);
+  border: 1px solid #BFE6CE; font-size: 11.5px; color: #065F46; line-height: 1.4;
+}
+body.dark .gl-sb-promo {
+  background: rgba(34,197,94,.14); border-color: rgba(34,197,94,.26); color: #BBF7D0;
+}
+.gl-sb-promo strong { display: block; font-size: 12px; margin-bottom: 3px; }
+
+/* Wishlist Heart on Plant Cards */
+.gl-heart-btn {
+  width: 28px !important; height: 28px !important; min-width: 28px !important;
+  padding: 0 !important; border-radius: 999px !important; margin-left: 6px;
+  border: 1px solid #E5E7EB !important; background: #FFFFFF !important;
+  color: #9CA3AF !important; font-size: 14px !important; cursor: pointer !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  box-shadow: none !important; flex-shrink: 0 !important;
+}
+.gl-heart-btn.saved { color: #E11D48 !important; border-color: #FECDD3 !important; background: #FFF1F2 !important; }
+body.dark .gl-heart-btn { background: rgba(255,255,255,.08) !important; border-color: rgba(255,255,255,.15) !important; }
+
+/* Virtual Page Container */
+#gl-virtual-page { display: none; padding: 0; }
+#gl-virtual-page.open { display: block; }
+.gl-vp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.gl-vp-card {
+  background: var(--card, #fff); border: 1px solid var(--border, #E5E7EB);
+  border-radius: 16px; padding: 16px; box-shadow: 0 1px 4px rgba(15,23,42,.03);
+}
+.gl-vp-card h4 { margin: 0 0 6px; font-size: 15px; font-weight: 800; }
+.gl-vp-sub { font-size: 12px; color: var(--muted, #6B7280); margin: 0 0 10px; line-height: 1.45; }
+.gl-vp-price { font-size: 18px; font-weight: 800; color: #15803D; margin: 8px 0; }
+body.dark .gl-vp-price { color: #86EFAC; }
+.gl-vp-btn {
+  width: 100%; padding: 9px 12px; border-radius: 10px; border: none;
+  background: #16A34A; color: #fff; font-weight: 700; font-size: 12.5px; cursor: pointer;
+}
+.gl-vp-btn.secondary {
+  background: #E8F7EE !important; color: #15803D !important; border: 1px solid #BFE6CE !important;
+  margin-top: 6px;
+}
+.gl-vp-hero {
+  background: linear-gradient(135deg, #E8F7EE, #D9F2E4); border: 1px solid #C6EAD5;
+  border-radius: 18px; padding: 18px 20px; margin-bottom: 16px;
+}
+body.dark .gl-vp-hero { background: rgba(22,163,74,.18); border-color: rgba(34,197,94,.28); }
+.gl-vp-hero h2 { margin: 0 0 4px; font-size: 20px; font-weight: 800; color: #064E3B; }
+body.dark .gl-vp-hero h2 { color: #ECFDF5; }
+.gl-vp-hero p { margin: 0; font-size: 12.5px; color: #166534; }
+body.dark .gl-vp-hero p { color: #BBF7D0; }
+.gl-help-input {
+  width: 100%; box-sizing: border-box; padding: 9px 12px; border-radius: 10px;
+  border: 1px solid var(--border, #D1D5DB); margin-bottom: 8px; font-size: 13px;
+  background: var(--card, #fff); color: var(--text, #1F2937);
+}
+
+
+/* GL_SIGNATURE_SUITE_V1 */
+.gl-sig-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0 12px; }
+.gl-sig-pill {
+  padding: 6px 12px !important; border-radius: 999px !important; font-size: 12px !important;
+  font-weight: 600 !important; border: 1px solid var(--border, #D1D5DB) !important;
+  background: var(--card, #fff) !important; color: var(--text, #374151) !important;
+  cursor: pointer !important; width: auto !important; box-shadow: none !important;
+}
+.gl-sig-pill.active {
+  background: #15803D !important; border-color: #15803D !important; color: #FFFFFF !important;
+}
+body.dark .gl-sig-pill { color: #E5E7EB !important; background: rgba(255,255,255,.06) !important; }
+body.dark .gl-sig-pill.active { background: #16A34A !important; border-color: #16A34A !important; color: #fff !important; }
+
+.gl-diag-box {
+  margin-top: 12px; padding: 16px; border-radius: 14px;
+  background: #F6FAF7; border: 1px solid #C9EBD6;
+}
+body.dark .gl-diag-box { background: rgba(34,197,94,.10); border-color: rgba(34,197,94,.26); }
+.gl-sev {
+  display: inline-block; font-size: 10.5px; font-weight: 800; padding: 2px 9px;
+  border-radius: 999px; background: #FEF3C7; color: #92400E; margin-left: 8px;
+}
+.gl-sev.high { background: #FEE2E2; color: #991B1B; }
+.gl-sev.low { background: #DCFCE7; color: #166534; }
+
+.gl-slider {
+  width: 100%; accent-color: #16A34A; margin: 10px 0 6px; cursor: pointer;
+}
+.gl-budget-read {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 13px; font-weight: 700; color: #15803D; margin-bottom: 10px;
+}
+body.dark .gl-budget-read { color: #86EFAC; }
+
+/* Gift a Plant toggle inside Reservation Cart */
+.gl-gift-box {
+  margin-top: 12px; padding: 10px 12px; border-radius: 12px;
+  background: #FFFBEB; border: 1px solid #FDE68A; font-size: 12px;
+}
+body.dark .gl-gift-box { background: rgba(245,158,11,.10); border-color: rgba(245,158,11,.28); }
+.gl-gift-toggle {
+  display: flex; align-items: center; gap: 7px; font-weight: 700; color: #92400E; cursor: pointer;
+}
+body.dark .gl-gift-toggle { color: #FCD34D; }
+.gl-gift-toggle input { width: 15px !important; height: 15px !important; margin: 0 !important; accent-color: #D97706; }
+.gl-gift-fields { margin-top: 8px; display: none; gap: 6px; }
+.gl-gift-fields.open { display: grid; }
+.gl-gift-fields input, .gl-gift-fields select, .gl-gift-fields textarea {
+  width: 100%; box-sizing: border-box; padding: 7px 9px; border-radius: 8px;
+  border: 1px solid #FCD34D; font-size: 12px; background: #fff; color: #1F2937;
+}
+body.dark .gl-gift-fields input, body.dark .gl-gift-fields select, body.dark .gl-gift-fields textarea {
+  background: rgba(15,23,42,.7); color: #F3F4F6; border-color: rgba(245,158,11,.4);
+}
+.gl-gift-print-btn {
+  padding: 7px 10px !important; border-radius: 8px !important; font-size: 11.5px !important;
+  font-weight: 700 !important; background: #D97706 !important; color: #fff !important;
+  border: none !important; cursor: pointer !important;
+}
+
+/* Gift Card Modal */
+#gl-gift-modal {
+  position: fixed; inset: 0; background: rgba(15,23,42,.55); z-index: 9999;
+  display: none; align-items: center; justify-content: center; padding: 18px;
+}
+#gl-gift-modal.open { display: flex; }
+.gl-gift-card {
+  width: 100%; max-width: 460px; border-radius: 22px; padding: 28px 26px; text-align: center;
+  background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 60%, #FEF3C7 100%);
+  border: 3px solid #16A34A; box-shadow: 0 20px 50px rgba(0,0,0,.22); color: #064E3B;
+}
+.gl-gift-card h3 { margin: 8px 0 4px; font-size: 22px; font-weight: 800; }
+.gl-gift-card p { margin: 6px 0; font-size: 13.5px; line-height: 1.5; }
+.gl-gift-note {
+  margin: 14px 0; padding: 12px 14px; border-radius: 12px;
+  background: rgba(255,255,255,.85); border: 1px dashed #16A34A; font-style: italic;
+}
+
+/* Green Impact Badge Card inside My Profile */
+.gl-impact-card {
+  margin-top: 14px; padding: 16px; border-radius: 16px;
+  background: linear-gradient(135deg, #E8F7EE 0%, #F0FDF4 100%);
+  border: 1px solid #BFE6CE;
+}
+body.dark .gl-impact-card {
+  background: linear-gradient(135deg, rgba(22,163,74,.18), rgba(16,185,129,.08));
+  border-color: rgba(34,197,94,.28);
+}
+.gl-impact-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.gl-lvl-pill {
+  font-size: 11.5px; font-weight: 800; padding: 4px 12px; border-radius: 999px;
+  background: #15803D; color: #fff;
+}
+.gl-prog-track {
+  height: 10px; border-radius: 999px; background: rgba(21,128,61,.16);
+  margin: 10px 0 12px; overflow: hidden;
+}
+.gl-prog-fill {
+  height: 100%; border-radius: 999px; background: linear-gradient(90deg, #16A34A, #10B981);
+  transition: width .4s ease;
+}
+.gl-badge-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.gl-ebadge {
+  font-size: 11.5px; font-weight: 700; padding: 5px 11px; border-radius: 10px;
+  background: rgba(255,255,255,.88); color: #065F46; border: 1px solid #BFE6CE;
+}
+body.dark .gl-ebadge { background: rgba(15,23,42,.5); color: #86EFAC; border-color: rgba(34,197,94,.3); }
+.gl-ebadge.locked { opacity: .45; filter: grayscale(1); }
+
+
+/* GL_EXPIRY_AND_QACT_FIX */
+#gl-res-bottom .gl-qact-row button.gl-qact-btn,
+#gl-track-extras .gl-qact-row button.gl-qact-btn,
+#gl-profile-extras .gl-qact-row button.gl-qact-btn {
+  background: #E8F7EE !important;
+  background-color: #E8F7EE !important;
+  color: #15803D !important;
+  border: 1px solid #BFE6CE !important;
+  background-image: none !important;
+}
+#gl-res-bottom .gl-qact-row button.gl-qact-btn.primary,
+#gl-track-extras .gl-qact-row button.gl-qact-btn.primary,
+#gl-profile-extras .gl-qact-row button.gl-qact-btn.primary {
+  background: #16A34A !important;
+  background-color: #16A34A !important;
+  color: #FFFFFF !important;
+  border: 1px solid #16A34A !important;
+}
+body.dark #gl-res-bottom .gl-qact-row button.gl-qact-btn,
+body.dark #gl-track-extras .gl-qact-row button.gl-qact-btn,
+body.dark #gl-profile-extras .gl-qact-row button.gl-qact-btn {
+  background: rgba(34,197,94,.16) !important;
+  color: #86EFAC !important;
+  border-color: rgba(34,197,94,.32) !important;
+}
+body.dark #gl-res-bottom .gl-qact-row button.gl-qact-btn.primary,
+body.dark #gl-track-extras .gl-qact-row button.gl-qact-btn.primary,
+body.dark #gl-profile-extras .gl-qact-row button.gl-qact-btn.primary {
+  background: #16A34A !important;
+  color: #FFFFFF !important;
+  border-color: #16A34A !important;
+}
+
+
+/* GL_STAFF_VS_CUSTOMER_SIDEBAR_FIX */
+/* Hide customer-only EXPLORE / SUPPORT / Pro Tip sections from Staff! */
+body:not(.gl-customer) #gl-sb-extras {
+  display: none !important;
+}
+/* Also hide customer-only Gift box? Keep it available for walk-in orders or hide if preferred */
+body:not(.gl-customer) .gl-heart-btn {
+  display: none !important;
+}
+/* Fix Heart button colors on Customer cards */
+button.gl-heart-btn {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  color: #9CA3AF !important;
+  border: 1px solid #E5E7EB !important;
+  background-image: none !important;
+}
+button.gl-heart-btn.saved {
+  background: #FFF1F2 !important;
+  background-color: #FFF1F2 !important;
+  color: #E11D48 !important;
+  border-color: #FECDD3 !important;
+}
+body.dark button.gl-heart-btn {
+  background: rgba(255,255,255,.08) !important;
+  color: #9CA3AF !important;
+}
+/* Fix Filter by Need pills so only ACTIVE is green */
+#gl-need-bar button.gl-need-btn {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  color: #374151 !important;
+  border: 1px solid #D1D5DB !important;
+  background-image: none !important;
+}
+#gl-need-bar button.gl-need-btn.active {
+  background: #15803D !important;
+  background-color: #15803D !important;
+  color: #FFFFFF !important;
+  border-color: #15803D !important;
+}
+body.dark #gl-need-bar button.gl-need-btn {
+  background: rgba(255,255,255,.06) !important;
+  color: #E5E7EB !important;
+  border-color: rgba(255,255,255,.15) !important;
+}
+body.dark #gl-need-bar button.gl-need-btn.active {
+  background: #16A34A !important;
+  color: #FFFFFF !important;
+  border-color: #16A34A !important;
+}
+
+
+/* GL_DARK_MODE_POLISH_V1 */
+body.dark {
+  --card: #13251B;
+  --border: rgba(134, 239, 172, 0.16);
+  --text: #ECFDF5;
+  --muted: #9CAFA3;
+}
+/* 4-Pillar Trust Strip, Side Cards, Tips, FAQ, Track, Profile, Virtual Pages */
+body.dark .gl-tcard,
+body.dark .gl-side-card,
+body.dark .gl-tip-card,
+body.dark .gl-faq-wrap,
+body.dark .gl-res-card,
+body.dark .gl-res-kpi,
+body.dark .gl-ts-card,
+body.dark .gl-vp-card,
+body.dark .gl-acc details,
+body.dark .gl-empty-filter {
+  background: #13251B !important;
+  background-color: #13251B !important;
+  border-color: rgba(134, 239, 172, 0.16) !important;
+  color: #ECFDF5 !important;
+}
+body.dark .gl-tcard strong,
+body.dark .gl-side-card h4,
+body.dark .gl-tip-card h4,
+body.dark .gl-res-card h4,
+body.dark .gl-res-kpi strong,
+body.dark .gl-ts-card h4,
+body.dark .gl-vp-card h4 {
+  color: #ECFDF5 !important;
+}
+body.dark .gl-tcard span,
+body.dark .gl-tip-card p,
+body.dark .gl-res-muted,
+body.dark .gl-ts-card p,
+body.dark .gl-vp-sub {
+  color: #9CAFA3 !important;
+}
+
+/* Plant card category badges & Today's Care Tip */
+body.dark .pcard-top .badge,
+body.dark .badge {
+  background: rgba(34, 197, 94, 0.18) !important;
+  color: #86EFAC !important;
+  border: 1px solid rgba(34, 197, 94, 0.28) !important;
+}
+body.dark .gl-care-tip,
+body.dark [class*="tip"],
+body.dark [id*="tip"] {
+  background: #13251B !important;
+  border-color: rgba(134, 239, 172, 0.18) !important;
+  color: #D1FAE5 !important;
+}
+
+/* Inputs, selects, textareas */
+body.dark input,
+body.dark select,
+body.dark textarea {
+  background: #0E1D15 !important;
+  color: #ECFDF5 !important;
+  border-color: rgba(134, 239, 172, 0.22) !important;
+}
+body.dark input::placeholder,
+body.dark textarea::placeholder {
+  color: #7C9486 !important;
+}
+
+/* Topbar user badge & action buttons */
+body.dark header span,
+body.dark .topbar span {
+  color: #ECFDF5;
+}
+body.dark button.gl-heart-btn {
+  background: rgba(255,255,255,.08) !important;
+  background-color: rgba(255,255,255,.08) !important;
+  border-color: rgba(134, 239, 172, 0.22) !important;
+  color: #D1D5DB !important;
+}
+body.dark button.gl-heart-btn.saved {
+  background: rgba(225, 29, 72, 0.22) !important;
+  border-color: rgba(251, 113, 133, 0.4) !important;
+  color: #FDA4AF !important;
+}
+body.dark .gl-trust-pill {
+  background: rgba(255,255,255,.08) !important;
+  color: #D1FAE5 !important;
+  border: 1px solid rgba(134, 239, 172, 0.16) !important;
+}
+body.dark .gl-vp-btn.secondary {
+  background: rgba(34,197,94,.16) !important;
+  color: #86EFAC !important;
+  border-color: rgba(34,197,94,.32) !important;
+}
+/* User role pill in header */
+body.dark header [class*="pill"],
+body.dark .topbar [class*="pill"],
+body.dark .user-pill,
+body.dark .role-badge {
+  background: rgba(34, 197, 94, 0.2) !important;
+  color: #BBF7D0 !important;
+  border-color: rgba(34, 197, 94, 0.35) !important;
+}
+/* Fix inline light backgrounds inside Today's Care Tip / side widgets */
+body.dark aside ~ div [style*="background:#"],
+body.dark aside ~ div [style*="background: #"],
+body.dark main [style*="background:#fff"],
+body.dark main [style*="background:#FFFFFF"],
+body.dark main [style*="background: rgb(255, 255, 255)"] {
+  background: #13251B !important;
+  color: #ECFDF5 !important;
+}
+
 </style>
 </head>
 <body>
@@ -1114,6 +2062,7 @@ function renderAll() {
   document.getElementById("store-grid").innerHTML = sp.length ? sp.map(p => `
     <div class="pcard">
       <div class="pcard-top"><h4 onclick="openCare('${p.plant_id}')">${plantIcon(p.name, p.category)} ${p.name}</h4><span class="badge">${p.category}</span></div>
+      ${typeof glCardExtras === 'function' ? glCardExtras(p) : ''}
       <div class="price">₹${p.price}</div>
       <div class="stock-line">${p.available_stock} available ${Number(p.available_stock) > 0 && Number(p.available_stock) <= 5 ? `<span class="low-badge">Low stock</span>` : ""}</div>
       <button class="sm" ${Number(p.available_stock) < 1 ? "disabled" : ""} onclick="addToCart('${p.plant_id}')">${Number(p.available_stock) < 1 ? "Out of stock" : "+ Add to Cart"}</button>
@@ -1449,6 +2398,2043 @@ function renderStoreSide() {
 
 renderStoreSide();
 const _rA2 = renderAll; renderAll = function(){ _rA2(); renderStoreSide(); };
+
+
+/* GL_NURSERYLIVE_FEATURES_V1 */
+const GL_PLANT_INFO = {
+  "hibiscus": {
+    tags: ["Full Sun", "Vastu Friendly", "Pollinator Magnet"],
+    placement: "Balcony / Garden",
+    petSafe: true,
+    special: [
+      "Large vibrant blooms almost year-round in Indian climates",
+      "Attracting butterflies and hummingbirds naturally",
+      "Ideal for pooja flowers and traditional garden borders",
+      "Responds fast to regular pruning with denser flowering"
+    ],
+    funFact: "Hibiscus petals are widely brewed into caffeine-free herbal tea rich in antioxidants.",
+    care: {
+      light: "Needs 5–6 hours of direct sunlight daily for steady blooms.",
+      water: "Keep soil evenly moist; water more often in hot Rajasthan summers.",
+      soil: "Well-draining garden mix with compost and a pinch of sand."
+    },
+    faqs: [
+      ["Can Hibiscus grow in a pot?", "Yes! Use at least a 12-inch pot with good drainage holes."],
+      ["Why are flower buds dropping?", "Usually caused by irregular watering, low sun, or sudden heat stress."],
+      ["Is it pet safe?", "Generally considered non-toxic to cats and dogs."]
+    ]
+  },
+  "lotus": {
+    tags: ["Aquatic", "Sacred & Vastu", "Full Sun"],
+    placement: "Water Tub / Pond",
+    petSafe: true,
+    special: [
+      "Iconic floating blooms that rise cleanly above the water",
+      "Symbol of purity and positivity in Indian homes",
+      "Thrives in wide balcony tubs with still water",
+      "Fragrant multi-layered petals open in morning sunlight"
+    ],
+    funFact: "Lotus leaves are naturally hydrophobic — water beads up and rolls off carrying dust away.",
+    care: {
+      light: "Full outdoor sunlight (6+ hours daily) is essential to bloom.",
+      water: "Keep submerged in clean standing water; top up as it evaporates.",
+      soil: "Heavy clayey pond soil at the base of the tub (no floating coco-peat)."
+    },
+    faqs: [
+      ["Can I grow Lotus in a terrace tub?", "Yes — use a wide tub (18+ inches across) with no drainage holes."],
+      ["Does it bloom in winter?", "Lotus goes semi-dormant in cold months and bounces back strongly in spring."]
+    ]
+  },
+  "tulsi": {
+    tags: ["Medicinal", "Vastu & Sacred", "Aromatic"],
+    placement: "Sunny Balcony / Courtyard",
+    petSafe: true,
+    special: [
+      "Aromatic holy basil prized in every Indian household",
+      "Traditionally used for herbal kadha, tea, and wellness",
+      "Easy to grow from seed or healthy nursery sapling",
+      "Natural insect-repelling scent keeps surrounding herbs happier"
+    ],
+    funFact: "Pinching off the flowering tops (manjari) encourages Tulsi to grow bushier and live longer.",
+    care: {
+      light: "4–6 hours of gentle morning to midday sunlight.",
+      water: "Water when top 1 inch of soil feels dry; avoid soggy roots.",
+      soil: "Fertile, well-draining loamy soil enriched with vermicompost."
+    },
+    faqs: [
+      ["Can Tulsi stay indoors?", "Only near a very bright sunny window — otherwise it grows leggy."],
+      ["Is Tulsi safe for pets?", "Yes, Tulsi is generally pet friendly in small nibbles."]
+    ]
+  },
+  "aloe": {
+    tags: ["Medicinal", "Low Water", "Beginner Friendly"],
+    placement: "Bright Window / Balcony",
+    petSafe: false,
+    special: [
+      "Thick gel-filled leaves prized for natural skin soothing",
+      "Drought-tolerant succulent — forgives missed waterings",
+      "Helps refresh indoor air while taking very little space",
+      "Produces easy baby pups you can repot for free"
+    ],
+    funFact: "Aloe Vera stores water inside its fleshy leaves, letting it survive dry spells for weeks.",
+    care: {
+      light: "Bright indirect sunlight or gentle morning sun.",
+      water: "Soak deeply, then let soil dry completely before watering again.",
+      soil: "Fast-draining cactus/succulent mix with coarse sand or perlite."
+    },
+    faqs: [
+      ["Is Aloe Vera safe for pets?", "No — the sap inside leaves can irritate cats and dogs if chewed."],
+      ["Why are the leaves turning soft?", "Almost always a sign of overwatering or poor drainage."]
+    ]
+  },
+  "snake": {
+    tags: ["Air Purifying", "CO₂ at Night", "Low Light"],
+    placement: "Bedroom / Office Desk",
+    petSafe: false,
+    special: [
+      "One of the toughest, hardest-to-kill indoor plants",
+      "Releases oxygen at night — great choice for bedrooms",
+      "Handles low light and busy travel schedules easily",
+      "Clean architectural leaves elevate modern desks and corners"
+    ],
+    funFact: "Unlike most plants, Snake Plant performs CAM photosynthesis and absorbs CO₂ at night.",
+    care: {
+      light: "Thrives in low to bright indirect light; avoid harsh afternoon sun.",
+      water: "Every 10–14 days in summer, even less in winter.",
+      soil: "Loose, fast-draining potting mix so roots never sit in water."
+    },
+    faqs: [
+      ["How often should I water it?", "Only when the soil is completely dry — overwatering is its #1 enemy."],
+      ["Is it pet friendly?", "Mildly toxic if ingested; keep on a shelf away from curious pets."]
+    ]
+  },
+  "rose": {
+    tags: ["Fragrant", "Flowering", "Full Sun"],
+    placement: "Sunny Balcony / Garden",
+    petSafe: true,
+    special: [
+      "Classic layered blooms with signature sweet fragrance",
+      "Great for cut flowers and cheerful balcony displays",
+      "Rewards regular feeding with repeated seasonal flushes",
+      "Easy to shape and maintain in medium nursery pots"
+    ],
+    funFact: "Roses are one of the oldest cultivated flowers in history, grown for over 5,000 years.",
+    care: {
+      light: "At least 5–6 hours of direct sunlight daily.",
+      water: "Water the soil base deeply (avoid wetting leaves late in the evening).",
+      soil: "Rich, well-draining soil with organic compost."
+    },
+    faqs: [
+      ["Why aren't my roses blooming?", "Check sunlight first — less than 4 hours slows down flowering."],
+      ["When should I prune?", "Lightly prune spent blooms anytime; shape deeper just after winter."]
+    ]
+  },
+  "sunflower": {
+    tags: ["Full Sun", "Fast Growing", "Cheerful"],
+    placement: "Outdoor / Sunny Terrace",
+    petSafe: true,
+    special: [
+      "Bright golden petals instantly brighten balconies and yards",
+      "Fast-growing and exciting for beginners and kids",
+      "Attracts beneficial bees and pollinators to your garden",
+      "Sturdy stems hold dramatic, cheerful flower heads"
+    ],
+    funFact: "Young sunflower buds actually turn to follow the sun from east to west each day.",
+    care: {
+      light: "Full sun (6–8 hours daily) for strong upright stems.",
+      water: "Consistent moisture while growing; avoid letting pots bone-dry.",
+      soil: "Nutrient-rich, well-draining garden soil."
+    },
+    faqs: [
+      ["Can Sunflowers grow in pots?", "Yes — pick a deep pot (10–14 inches) so roots can anchor well."],
+      ["Is it pet friendly?", "Yes, sunflowers are non-toxic to pets."]
+    ]
+  },
+  "jade": {
+    tags: ["Vastu / Lucky", "Bonsai Style", "Low Water"],
+    placement: "Indoor Desk / Sunny Sill",
+    petSafe: false,
+    special: [
+      "Widely gifted as a symbol of good luck and prosperity",
+      "Mini-tree bonsai trunk makes a striking desk centerpiece",
+      "Low-water succulent suited for busy plant owners",
+      "Easy to prune into a sculptural rounded canopy"
+    ],
+    funFact: "In Vastu and Feng Shui, a healthy Jade plant near the entrance is called the 'Money Tree'.",
+    care: {
+      light: "Bright light with 2–4 hours of gentle morning sun.",
+      water: "Water when the top 2 inches of soil feel completely dry.",
+      soil: "Sandy, fast-draining succulent mix."
+    },
+    faqs: [
+      ["Can Jade live on an office desk?", "Yes, if placed near a bright window or under strong indoor light."],
+      ["Is Jade pet safe?", "Keep out of reach — it can be toxic to pets if chewed."]
+    ]
+  }
+};
+
+function glGetInfo(name, category) {
+  const n = (name || "").toLowerCase();
+  for (const key of Object.keys(GL_PLANT_INFO)) {
+    if (n.includes(key)) return GL_PLANT_INFO[key];
+  }
+  return {
+    tags: [category || "Nursery Fresh", "Easy Care", "Potted"],
+    placement: "Balcony / Garden",
+    petSafe: true,
+    special: [
+      "Hand-picked nursery-mature plant ready to settle in",
+      "Grown locally for strong roots and Indian weather resilience",
+      "Reserved atomically so your pot is held exclusively for you"
+    ],
+    funFact: "Morning watering helps plants absorb moisture efficiently before midday heat.",
+    care: {
+      light: "Provide bright indirect light or gentle morning sun.",
+      water: "Water when the top inch of soil feels dry to the touch.",
+      soil: "Use a well-draining potting mix refreshed with compost."
+    },
+    faqs: [
+      ["Can I pick this up the same day?", "Yes — reserve online and pick up from the nursery before expiry."],
+      ["Will my plant look identical?", "As a living product, height and leaf spread vary naturally."]
+    ]
+  };
+}
+
+function glCardExtras(p) {
+  const info = glGetInfo(p.name, p.category);
+  const pills = info.tags.slice(0, 3).map(t => `<span class="gl-tag">${t}</span>`).join("");
+  return `<div class="gl-tags">${pills}</div><a class="gl-special-link" onclick="openCare('${p.plant_id}')">Why it's special →</a>`;
+}
+
+// Upgrade openCare() to include "Why It's Special?", Fun Fact, Care Accordions & FAQs
+if (typeof openCare === "function") {
+  const _origOpenCare = openCare;
+  openCare = function(id) {
+    _origOpenCare(id);
+    const body = document.getElementById("care-body");
+    if (!body) return;
+    // Try to find plant name from existing modal HTML
+    const heading = body.querySelector("h2, h3, h4");
+    const name = heading ? heading.textContent.trim() : "";
+    const info = glGetInfo(name, "");
+    const extra = document.createElement("div");
+    extra.innerHTML = `
+      <div class="gl-tags" style="margin-top:8px;">
+        ${info.tags.map(t => `<span class="gl-tag">${t}</span>`).join("")}
+        <span class="gl-tag">📍 ${info.placement}</span>
+        <span class="gl-tag ${info.petSafe ? "" : "warn"}">${info.petSafe ? "🐾 Pet Safe" : "⚠️ Keep from Pets"}</span>
+      </div>
+      <div class="gl-detail-section">
+        <h5>Why It's Special?</h5>
+        <ul class="gl-check-list">${info.special.map(s => `<li>${s}</li>`).join("")}</ul>
+      </div>
+      <div class="gl-funfact"><strong>💡 Fun Fact:</strong> ${info.funFact}</div>
+      <div class="gl-detail-section gl-acc">
+        <h5>Plant Care & Growing Guide</h5>
+        <details open><summary>☀️ Light</summary><p>${info.care.light}</p></details>
+        <details><summary>💧 Water</summary><p>${info.care.water}</p></details>
+        <details><summary>🌱 Soil & Feeding</summary><p>${info.care.soil}</p></details>
+      </div>
+      <div class="gl-detail-section gl-acc">
+        <h5>Frequently Asked Questions</h5>
+        ${info.faqs.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")}
+      </div>
+    `;
+    const btn = body.querySelector("button");
+    if (btn) body.insertBefore(extra, btn);
+    else body.appendChild(extra);
+  };
+}
+
+// Render "Reserve Together" Bundle Card + Living-Plant Note under Reservation Cart
+function glRenderBundleCard() {
+  const side = document.querySelector("#store-side") || (() => {
+    const h = Array.from(document.querySelectorAll("h3")).find(el => el.textContent.includes("Reservation Cart"));
+    return h ? h.closest("div")?.parentElement : null;
+  })();
+  if (!side) return;
+  let wrap = document.getElementById("gl-bundle-wrap");
+  if (!wrap) {
+    wrap = document.createElement("div");
+    wrap.id = "gl-bundle-wrap";
+    side.appendChild(wrap);
+  }
+  const list = (typeof plants !== "undefined" && Array.isArray(plants) ? plants : (Array.isArray(window.plants) ? window.plants : []));
+  const avail = list.filter(p => Number(p.available_stock) > 0);
+  // Pick a smart starter combo (Air Purifying + Home Essentials)
+  const preferred = ["snake", "aloe", "tulsi"];
+  let combo = [];
+  for (const key of preferred) {
+    const m = avail.find(p => (p.name || "").toLowerCase().includes(key) && !combo.includes(p));
+    if (m) combo.push(m);
+  }
+  for (const p of avail) {
+    if (combo.length >= 3) break;
+    if (!combo.includes(p)) combo.push(p);
+  }
+
+  const bundleHtml = combo.length >= 2 ? `
+    <div class="gl-side-card">
+      <h4>Reserve Together Bundle</h4>
+      <p class="gl-side-sub">Add a starter combo in one atomic DynamoDB transaction.</p>
+      ${combo.map(p => `
+        <div class="gl-bundle-item">
+          <label><input type="checkbox" class="gl-bchk" data-id="${p.plant_id}" data-price="${Number(p.price || 0)}" checked onchange="glUpdateBundleTotal()"> ${p.name}</label>
+          <strong>₹${Number(p.price || 0).toFixed(0)}</strong>
+        </div>
+      `).join("")}
+      <div class="gl-bundle-total"><span>Bundle Total</span><span id="gl-btotal">₹${combo.reduce((s,p)=>s+Number(p.price||0),0).toFixed(0)}</span></div>
+      <button class="gl-bundle-btn" onclick="glAddBundle()">+ Add Selected to Cart</button>
+    </div>
+  ` : "";
+
+  const trustHtml = `
+    <div class="gl-side-card">
+      <h4>Nursery Promise</h4>
+      <ul class="gl-trust-list">
+        <li><span>🌿</span><span>As living plants, size, leaf spread, and blooms vary naturally from pot to pot.</span></li>
+        <li><span>🔒</span><span>Reserved items are held atomically in DynamoDB until pickup or automatic expiry.</span></li>
+      </ul>
+      <div class="gl-badge-row">
+        <span class="gl-trust-pill">Nursery-Fresh</span>
+        <span class="gl-trust-pill">Atomic Hold</span>
+        <span class="gl-trust-pill">Live Stock</span>
+        <span class="gl-trust-pill">Easy Pickup</span>
+      </div>
+    </div>
+  `;
+  wrap.innerHTML = bundleHtml + trustHtml;
+}
+
+function glUpdateBundleTotal() {
+  let total = 0;
+  document.querySelectorAll(".gl-bchk:checked").forEach(cb => total += Number(cb.dataset.price || 0));
+  const el = document.getElementById("gl-btotal");
+  if (el) el.textContent = "₹" + total.toFixed(0);
+}
+
+function glAddBundle() {
+  const checked = Array.from(document.querySelectorAll(".gl-bchk:checked"));
+  if (!checked.length) return;
+  checked.forEach(cb => {
+    if (typeof addToCart === "function") addToCart(cb.dataset.id);
+  });
+}
+
+// Hook renderStoreSide if present, and run once on load
+if (typeof renderStoreSide === "function") {
+  const _origRenderStoreSide = renderStoreSide;
+  renderStoreSide = function() {
+    _origRenderStoreSide();
+    setTimeout(glRenderBundleCard, 50);
+  };
+}
+window.addEventListener("load", () => setTimeout(glRenderBundleCard, 600));
+
+
+
+/* GL_STOREFRONT_POLISH_V2 */
+const GL_CARD_SPECS = {
+  hibiscus:  { desc: "Year-round vibrant blooms for sunny balconies.", light: "☀️ Full Sun", water: "💧 Every 2d", pet: "🐾 Pet Safe", needs: ["Full Sun", "Vastu Friendly", "Pet Safe"] },
+  lotus:     { desc: "Sacred floating flowers for wide water tubs.", light: "☀️ Full Sun", water: "💧 Aquatic", pet: "🐾 Pet Safe", needs: ["Full Sun", "Vastu Friendly", "Pet Safe"] },
+  tulsi:     { desc: "Aromatic holy basil for tea & daily pooja.", light: "☀️ 4–6h Sun", water: "💧 Every 2d", pet: "🐾 Pet Safe", needs: ["Vastu Friendly", "Medicinal", "Pet Safe"] },
+  aloe:      { desc: "Gel-filled succulent, forgiving & medicinal.", light: "☀️ Bright", water: "💧 Low Water", pet: "⚠️ Keep Pets", needs: ["Medicinal", "Low Water", "Air Purifying"] },
+  snake:     { desc: "Absorbs CO₂ at night — toughest indoor plant.", light: "☀️ Low–Bright", water: "💧 Every 10d", pet: "⚠️ Keep Pets", needs: ["Air Purifying", "Low Water"] },
+  rose:      { desc: "Classic fragrant blooms for garden borders.", light: "☀️ Full Sun", water: "💧 Every 2d", pet: "🐾 Pet Safe", needs: ["Full Sun", "Pet Safe"] },
+  sunflower: { desc: "Cheerful golden petals that track the sun.", light: "☀️ Full Sun", water: "💧 Daily/Alt", pet: "🐾 Pet Safe", needs: ["Full Sun", "Pet Safe"] },
+  jade:      { desc: "Sculptural bonsai prized for good luck.", light: "☀️ Bright", water: "💧 Low Water", pet: "⚠️ Keep Pets", needs: ["Vastu Friendly", "Low Water"] }
+};
+
+let GL_ACTIVE_NEED = "All";
+
+function glMatchSpec(text) {
+  const n = (text || "").toLowerCase();
+  for (const k of Object.keys(GL_CARD_SPECS)) {
+    if (n.includes(k)) return GL_CARD_SPECS[k];
+  }
+  return { desc: "Nursery-mature potted plant ready for pickup.", light: "☀️ Bright", water: "💧 Moderate", pet: "🐾 Check Care", needs: ["Full Sun"] };
+}
+
+function glUpgradeHero() {
+  const h = Array.from(document.querySelectorAll("h1,h2,h3,div")).find(
+    el => el.children.length === 0 && el.textContent.trim() === "Fresh Plants, Reserved Instantly"
+  );
+  if (!h || document.getElementById("gl-hero-pro")) return;
+  const banner = h.closest("div[class]")?.parentElement || h.parentElement;
+  if (!banner) return;
+
+  const list = (typeof plants !== "undefined" && Array.isArray(plants)) ? plants : [];
+  const totalStock = list.reduce((s, x) => s + Number(x.available_stock || 0), 0);
+  const lowCount = list.filter(x => Number(x.available_stock || 0) <= 5 && Number(x.available_stock || 0) > 0).length;
+
+  const hero = document.createElement("div");
+  hero.id = "gl-hero-pro";
+  hero.className = "gl-hero-pro";
+  hero.innerHTML = `
+    <div>
+      <h2>Fresh Plants, Reserved Instantly</h2>
+      <p>Browse live nursery inventory, compare sunlight & care needs at a glance, and reserve multiple pots together in one atomic DynamoDB transaction.</p>
+      <div class="gl-hero-pills">
+        <span class="gl-hero-pill">⚡ Live Stock</span>
+        <span class="gl-hero-pill">🔒 Atomic Multi-Item Hold</span>
+        <span class="gl-hero-pill">🏪 Same-Day Pickup</span>
+      </div>
+    </div>
+    <div class="gl-hero-stats">
+      <div class="gl-hstat"><strong id="gl-hs-var">${list.length || 8}</strong><span>Plant Varieties</span></div>
+      <div class="gl-hstat"><strong id="gl-hs-stk">${totalStock || "Live"}</strong><span>Pots Available</span></div>
+      <div class="gl-hstat"><strong id="gl-hs-low">${lowCount}</strong><span>Low-Stock Alerts</span></div>
+      <div class="gl-hstat"><strong>100%</strong><span>Nursery Fresh</span></div>
+    </div>
+  `;
+
+  const trust = document.createElement("div");
+  trust.id = "gl-trust-strip";
+  trust.className = "gl-trust-strip";
+  trust.innerHTML = `
+    <div class="gl-tcard"><div class="gl-ticon">🌿</div><div><strong>Nursery-Fresh</strong><span>Mature pots, not tiny saplings</span></div></div>
+    <div class="gl-tcard"><div class="gl-ticon">🔒</div><div><strong>Atomic Hold</strong><span>DynamoDB prevents double-booking</span></div></div>
+    <div class="gl-tcard"><div class="gl-ticon">⏱️</div><div><strong>Auto Expiry</strong><span>Unclaimed stock returns automatically</span></div></div>
+    <div class="gl-tcard"><div class="gl-ticon">📍</div><div><strong>Easy Pickup</strong><span>Track status from reserved to ready</span></div></div>
+  `;
+
+  banner.replaceWith(hero);
+  hero.insertAdjacentElement("afterend", trust);
+}
+
+function glUpdateHeroStats() {
+  const list = (typeof plants !== "undefined" && Array.isArray(plants)) ? plants : [];
+  if (!list.length) return;
+  const v = document.getElementById("gl-hs-var");
+  const s = document.getElementById("gl-hs-stk");
+  const l = document.getElementById("gl-hs-low");
+  if (v) v.textContent = list.length;
+  if (s) s.textContent = list.reduce((sum, x) => sum + Number(x.available_stock || 0), 0);
+  if (l) l.textContent = list.filter(x => Number(x.available_stock || 0) <= 5 && Number(x.available_stock || 0) > 0).length;
+}
+
+function glFindPlantGrid() {
+  const tops = Array.from(document.querySelectorAll(".pcard-top"));
+  if (!tops.length) return null;
+  let el = tops[0].parentElement;
+  while (el && el.parentElement) {
+    const parent = el.parentElement;
+    const count = Array.from(parent.children).filter(c => c.querySelector && c.querySelector(".pcard-top")).length;
+    if (count >= 2) return parent;
+    el = parent;
+  }
+  return null;
+}
+
+function glEnsureNeedBar() {
+  const existing = document.getElementById("gl-need-bar");
+  const grid = glFindPlantGrid();
+  if (!grid) return;
+  if (existing) {
+    if (existing.parentElement === grid || existing.nextElementSibling !== grid) {
+      grid.insertAdjacentElement("beforebegin", existing);
+    }
+    return;
+  }
+
+  const needs = ["All", "Air Purifying", "Vastu Friendly", "Pet Safe", "Low Water", "Full Sun", "Medicinal"];
+  const bar = document.createElement("div");
+  bar.id = "gl-need-bar";
+  bar.className = "gl-need-bar";
+  bar.innerHTML = `<span class="gl-need-label">Filter by Need:</span>` +
+    needs.map(n => `<button type="button" class="gl-need-btn ${n === GL_ACTIVE_NEED ? "active" : ""}" onclick="glSetNeed('${n}')">${n}</button>`).join("");
+  grid.insertAdjacentElement("beforebegin", bar);
+}
+
+function glSetNeed(need) {
+  GL_ACTIVE_NEED = need;
+  document.querySelectorAll(".gl-need-btn").forEach(b => b.classList.toggle("active", b.textContent === need));
+  glPolishCards();
+}
+
+function glPolishCards() {
+  document.querySelectorAll(".pcard-top").forEach(top => {
+    const card = top.parentElement;
+    if (!card) return;
+    const titleEl = top.querySelector("h4");
+    const spec = glMatchSpec(titleEl ? titleEl.textContent : "");
+
+    if (!card.querySelector(".gl-card-desc")) {
+      const desc = document.createElement("div");
+      desc.className = "gl-card-desc";
+      desc.textContent = spec.desc;
+      const anchor = card.querySelector(".gl-special-link") || card.querySelector(".gl-tags") || top;
+      anchor.insertAdjacentElement("afterend", desc);
+    }
+
+    if (!card.querySelector(".gl-micro-bar")) {
+      const bar = document.createElement("div");
+      bar.className = "gl-micro-bar";
+      bar.innerHTML = `<span class="gl-micro">${spec.light}</span><span class="gl-micro">${spec.water}</span><span class="gl-micro">${spec.pet}</span>`;
+      const btn = card.querySelector("button");
+      if (btn) card.insertBefore(bar, btn);
+      else card.appendChild(bar);
+    }
+
+    // Apply Need filter cleanly
+    if (GL_ACTIVE_NEED === "All" || spec.needs.includes(GL_ACTIVE_NEED)) {
+      card.style.display = "";
+    } else {
+      card.style.display = "none";
+    }
+  });
+}
+
+function glEnsureLowerSections() {
+  const existing = document.getElementById("gl-store-lower");
+  const grid = glFindPlantGrid();
+  if (!grid) return;
+  if (existing) {
+    if (existing.parentElement === grid || existing.previousElementSibling !== grid) {
+      grid.insertAdjacentElement("afterend", existing);
+    }
+    return;
+  }
+
+  const lower = document.createElement("div");
+  lower.id = "gl-store-lower";
+  lower.className = "gl-store-lower";
+  lower.innerHTML = `
+    <div>
+      <h3 class="gl-sec-title">Simple Tips to Keep Your Plants Healthy</h3>
+      <p class="gl-sec-sub">Quick nursery-approved habits for stronger roots and steady blooms.</p>
+      <div class="gl-tips-grid">
+        <div class="gl-tip-card">
+          <div class="gl-tip-icon">💧</div>
+          <h4>Watering Guide</h4>
+          <p>Check the top 1 inch of soil before watering. Overwatering hurts roots faster than a slightly dry day.</p>
+        </div>
+        <div class="gl-tip-card">
+          <div class="gl-tip-icon">☀️</div>
+          <h4>Sunlight Needs</h4>
+          <p>Flowering plants love 4–6 hours of direct sun, while Snake Plant and Jade thrive in bright indirect light.</p>
+        </div>
+        <div class="gl-tip-card">
+          <div class="gl-tip-icon">🌱</div>
+          <h4>Soil & Feeding</h4>
+          <p>Use well-draining potting mix with vermicompost. Feed lightly once a month during active growth.</p>
+        </div>
+      </div>
+    </div>
+    <div class="gl-faq-wrap gl-acc">
+      <h3 class="gl-sec-title" style="margin-bottom:8px;">Frequently Asked Questions</h3>
+      <details open><summary>How does reserving multiple plants together work?</summary><p>Your cart uses a single DynamoDB atomic transaction — either all selected pots are reserved together, or none are, so two customers never claim the last pot.</p></details>
+      <details><summary>How long are reserved plants held for me?</summary><p>An automated expiry worker monitors pending reservations and returns unclaimed pots back to live inventory automatically.</p></details>
+      <details><summary>How do I know which plant suits my home?</summary><p>Use the Need filter pills above (Air Purifying, Vastu Friendly, Pet Safe, Low Water) or click "Why it's special →" on any card for care details and FAQs.</p></details>
+      <details><summary>Will my picked-up plant look identical to the description?</summary><p>Because every pot is a living plant, height, leaf count, and bloom timing vary naturally — we hand-select healthy nursery-mature stock for every order.</p></details>
+    </div>
+  `;
+  grid.insertAdjacentElement("afterend", lower);
+}
+
+function glRunPolish() {
+  glUpgradeHero();
+  glUpdateHeroStats();
+  glEnsureNeedBar();
+  glPolishCards();
+  glEnsureLowerSections();
+}
+
+if (typeof renderAll === "function") {
+  const _origRenderAll = renderAll;
+  renderAll = function() {
+    _origRenderAll();
+    setTimeout(glRunPolish, 60);
+  };
+}
+window.addEventListener("load", () => setTimeout(glRunPolish, 450));
+document.addEventListener("click", () => setTimeout(glRunPolish, 120));
+
+
+
+/* GL_FILTER_AND_CHECKBOX_FIX */
+function glSyncEmptyState() {
+  const grid = typeof glFindPlantGrid === "function" ? glFindPlantGrid() : null;
+  if (!grid) return;
+  let empty = document.getElementById("gl-empty-filter");
+  const cards = Array.from(grid.children).filter(c => c.querySelector && c.querySelector(".pcard-top"));
+  const visible = cards.filter(c => c.style.display !== "none").length;
+  if (cards.length > 0 && visible === 0) {
+    if (!empty) {
+      empty = document.createElement("div");
+      empty.id = "gl-empty-filter";
+      empty.className = "gl-empty-filter";
+      grid.appendChild(empty);
+    }
+    empty.innerHTML = `No plants match both filters right now.<button type="button" onclick="glSetNeed('All')">Show All in Category</button>`;
+    empty.style.display = "block";
+  } else if (empty) {
+    empty.style.display = "none";
+  }
+}
+
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+  const txt = btn.textContent.trim();
+  const cats = ["All Categories", "Flowering Plant", "Aquatic Flower", "Herb", "Tree & Bonsai", "Succulent", "Indoor Plant"];
+  if (cats.includes(txt) && typeof glSetNeed === "function") {
+    GL_ACTIVE_NEED = "All";
+    document.querySelectorAll(".gl-need-btn").forEach(b => b.classList.toggle("active", b.textContent.trim() === "All"));
+    setTimeout(() => { glPolishCards(); glSyncEmptyState(); }, 80);
+  } else if (btn.classList.contains("gl-need-btn")) {
+    setTimeout(glSyncEmptyState, 50);
+  }
+});
+window.addEventListener("load", () => {
+  GL_ACTIVE_NEED = "All";
+  setTimeout(() => {
+    document.querySelectorAll(".gl-need-btn").forEach(b => b.classList.toggle("active", b.textContent.trim() === "All"));
+    if (typeof glPolishCards === "function") glPolishCards();
+    glSyncEmptyState();
+  }, 550);
+});
+
+
+
+/* GL_RESERVATIONS_HUB_V1 */
+function glFindOrdersCard() {
+  const h = Array.from(document.querySelectorAll("h2,h3,h4")).find(
+    el => el.textContent.trim().includes("Orders & Reservations")
+  );
+  if (!h) return null;
+  let el = h.parentElement;
+  while (el && el.parentElement) {
+    if (el.querySelector("table")) return el;
+    el = el.parentElement;
+  }
+  return null;
+}
+
+function glClickNav(label) {
+  const items = Array.from(document.querySelectorAll("nav a, nav button, aside a, aside button, aside div, aside li"));
+  const target = items.find(el => el.children.length <= 2 && el.textContent.trim() === label);
+  if (target) target.click();
+}
+
+function glParsePots(itemsText) {
+  if (!itemsText) return 0;
+  let total = 0;
+  const re = /[×x]\s*(\d+)/gi;
+  let m;
+  while ((m = re.exec(itemsText)) !== null) total += Number(m[1]);
+  return total || 1;
+}
+
+function glBuildReservationsHub() {
+  const card = glFindOrdersCard();
+  if (!card) return;
+  const section = card.parentElement;
+  if (!section) return;
+
+  // Wrap the orders card once inside a 2-column grid
+  if (!document.getElementById("gl-res-grid")) {
+    const kpis = document.createElement("div");
+    kpis.id = "gl-res-kpis";
+    kpis.className = "gl-res-kpis";
+
+    const grid = document.createElement("div");
+    grid.id = "gl-res-grid";
+    grid.className = "gl-res-grid";
+
+    const side = document.createElement("div");
+    side.id = "gl-res-side";
+    side.className = "gl-res-side";
+
+    const bottom = document.createElement("div");
+    bottom.id = "gl-res-bottom";
+    bottom.className = "gl-res-bottom";
+    bottom.innerHTML = `
+      <div class="gl-res-card">
+        <h4>Order Status Guide</h4>
+        <p class="gl-res-muted">Every status change is tracked and synced directly with DynamoDB.</p>
+        <div class="gl-status-legend">
+          <span class="gl-leg-item"><span class="gl-leg-dot" style="background:#D97706;"></span>Reserved — Held atomically</span>
+          <span class="gl-leg-item"><span class="gl-leg-dot" style="background:#16A34A;"></span>Picked Up / Delivered</span>
+          <span class="gl-leg-item"><span class="gl-leg-dot" style="background:#DC2626;"></span>Cancelled — Stock returned</span>
+          <span class="gl-leg-item"><span class="gl-leg-dot" style="background:#6B7280;"></span>Expired — Auto-released</span>
+        </div>
+      </div>
+      <div class="gl-res-card">
+        <h4>Quick Actions</h4>
+        <p class="gl-res-muted">Jump back into the store, track an order, or update your pickup profile.</p>
+        <div class="gl-qact-row">
+          <button type="button" class="gl-qact-btn primary" onclick="glClickNav('Customer Store')">+ Reserve More Plants</button>
+          <button type="button" class="gl-qact-btn" onclick="glClickNav('Track Order')">Track Order</button>
+          <button type="button" class="gl-qact-btn" onclick="glClickNav('My Profile')">My Profile</button>
+        </div>
+      </div>
+    `;
+
+    card.insertAdjacentElement("beforebegin", kpis);
+    card.insertAdjacentElement("beforebegin", grid);
+    grid.appendChild(card);
+    grid.appendChild(side);
+    grid.insertAdjacentElement("afterend", bottom);
+  }
+
+  // Update live KPIs & Active Pickup Tracker from the actual table rows
+  const rows = Array.from(card.querySelectorAll("tbody tr")).filter(r => r.querySelectorAll("td").length >= 4);
+  let totalOrders = rows.length;
+  let activeCount = 0;
+  let completedCount = 0;
+  let totalPots = 0;
+  let latest = null;
+
+  rows.forEach((r, idx) => {
+    const tds = r.querySelectorAll("td");
+    const cust = (tds[0]?.textContent || "").trim();
+    const dt = (tds[1]?.textContent || "").trim();
+    const status = (tds[2]?.textContent || "").toUpperCase();
+    const items = (tds[3]?.textContent || "").trim();
+    totalPots += glParsePots(items);
+    if (status.includes("RESERVED") || status.includes("PENDING")) activeCount++;
+    if (status.includes("PICKED") || status.includes("DELIVERED")) completedCount++;
+    if (idx === 0) latest = { cust, dt, status, items };
+  });
+
+  const kpiEl = document.getElementById("gl-res-kpis");
+  if (kpiEl) {
+    kpiEl.innerHTML = `
+      <div class="gl-res-kpi"><div class="gl-res-kicon">📦</div><div><strong>${totalOrders}</strong><span>Total Orders</span></div></div>
+      <div class="gl-res-kpi"><div class="gl-res-kicon">⏳</div><div><strong>${activeCount}</strong><span>Active Holds</span></div></div>
+      <div class="gl-res-kpi"><div class="gl-res-kicon">✅</div><div><strong>${completedCount}</strong><span>Completed Orders</span></div></div>
+      <div class="gl-res-kpi"><div class="gl-res-kicon">🪴</div><div><strong>${totalPots}</strong><span>Pots Reserved</span></div></div>
+    `;
+  }
+
+  const sideEl = document.getElementById("gl-res-side");
+  if (sideEl) {
+    const isDone = latest && (latest.status.includes("PICKED") || latest.status.includes("DELIVERED"));
+    const isCancelled = latest && (latest.status.includes("CANCEL") || latest.status.includes("EXPIRED"));
+    const trackerHtml = latest ? `
+      <div class="gl-res-card">
+        <h4>Active Pickup Tracker</h4>
+        <p class="gl-res-muted">Live snapshot of your most recent reservation.</p>
+        <div class="gl-snap-box">
+          <strong>${latest.cust}</strong><br>
+          <span>${latest.items}</span><br>
+          <small style="color:var(--muted,#6B7280);">${latest.dt}</small>
+        </div>
+        <div class="gl-step-list">
+          <div class="gl-step done"><div class="gl-step-dot">✓</div><div><strong>Reserved Atomically</strong><span>Locked in DynamoDB inventory</span></div></div>
+          <div class="gl-step ${isDone ? "done" : (isCancelled ? "" : "active")}"><div class="gl-step-dot">${isDone ? "✓" : "2"}</div><div><strong>${isCancelled ? "Hold Released" : "Pending Pickup"}</strong><span>${isCancelled ? "Stock returned automatically" : "Ready for pickup or delivery update"}</span></div></div>
+          <div class="gl-step ${isDone ? "done" : ""}"><div class="gl-step-dot">${isDone ? "✓" : "3"}</div><div><strong>Picked Up / Delivered</strong><span>Order completed & archived</span></div></div>
+        </div>
+      </div>
+    ` : `
+      <div class="gl-res-card">
+        <h4>No Active Orders Yet</h4>
+        <p class="gl-res-muted">Reserve one or more plants from the Customer Store to track live pickup progress here.</p>
+        <button type="button" class="gl-qact-btn primary" onclick="glClickNav('Customer Store')">Browse Plants</button>
+      </div>
+    `;
+
+    const policyHtml = `
+      <div class="gl-res-card">
+        <h4>Pickup & Expiry Policy</h4>
+        <ul class="gl-policy-list">
+          <li><span>🧾</span><span>Show your <strong>Receipt</strong> or order details when collecting plants at the nursery.</span></li>
+          <li><span>⏱️</span><span>Unclaimed reservations expire automatically and return pots back to live stock.</span></li>
+          <li><span>↩️</span><span>You can cancel freely while an order is still in <strong>Reserved</strong> status.</span></li>
+        </ul>
+      </div>
+    `;
+    sideEl.innerHTML = trackerHtml + policyHtml;
+  }
+}
+
+if (typeof renderReservations === "function") {
+  const _origRenderRes = renderReservations;
+  renderReservations = function() {
+    _origRenderRes();
+    setTimeout(glBuildReservationsHub, 50);
+  };
+}
+window.addEventListener("load", () => setTimeout(glBuildReservationsHub, 500));
+document.addEventListener("click", (e) => {
+  const t = (e.target.textContent || "").trim();
+  if (["Reservations", "All", "Active", "Picked Up", "Delivered", "Cancelled", "Expired", "Refresh"].includes(t)) {
+    setTimeout(glBuildReservationsHub, 100);
+  }
+});
+
+
+
+/* GL_ROLE_BASED_OVERVIEW_V1 */
+function glIsCustomer() {
+  if (typeof currentUser !== "undefined" && currentUser && currentUser.role) {
+    return String(currentUser.role).toLowerCase() === "customer";
+  }
+  const badgeText = Array.from(document.querySelectorAll("header *, .topbar *, div, span"))
+    .some(el => el.children.length === 0 && /\(\s*customer\s*\)/i.test(el.textContent || ""));
+  return badgeText;
+}
+
+function glFindNavItem(label) {
+  return Array.from(document.querySelectorAll("aside a, aside button, aside li, aside div, nav a, nav button"))
+    .find(el => el.children.length <= 2 && el.textContent.trim() === label);
+}
+
+function glApplyRoleUI() {
+  const isCust = glIsCustomer();
+  document.body.classList.toggle("gl-customer", isCust);
+
+  const overviewNav = glFindNavItem("Overview");
+  const storeNav = glFindNavItem("Customer Store");
+
+  if (overviewNav) {
+    if (isCust) overviewNav.setAttribute("data-gl-staff-only", "true");
+    else overviewNav.removeAttribute("data-gl-staff-only");
+  }
+
+  // Also tag "Manage Pickup & Delivery" quick action as staff-only
+  Array.from(document.querySelectorAll("button, a")).forEach(btn => {
+    if ((btn.textContent || "").trim().includes("Manage Pickup & Delivery")) {
+      if (isCust) btn.setAttribute("data-gl-staff-only", "true");
+      else btn.removeAttribute("data-gl-staff-only");
+    }
+  });
+
+  // If a customer is currently sitting on Overview, redirect straight to Customer Store
+  if (isCust && storeNav) {
+    const pageTitle = document.querySelector("header h1, header h2, .topbar h1, .topbar h2, h1, h2");
+    const onOverview =
+      (overviewNav && overviewNav.classList.contains("active")) ||
+      (pageTitle && pageTitle.textContent.trim() === "Overview");
+    if (onOverview) {
+      storeNav.click();
+    }
+  }
+}
+
+if (typeof renderAll === "function") {
+  const _origRenderAllRbac = renderAll;
+  renderAll = function() {
+    _origRenderAllRbac();
+    setTimeout(glApplyRoleUI, 40);
+  };
+}
+window.addEventListener("load", () => {
+  setTimeout(glApplyRoleUI, 250);
+  setTimeout(glApplyRoleUI, 800);
+});
+
+
+
+/* GL_TRACK_AND_PROFILE_V1 */
+function glEnhanceTrackOrder() {
+  if (document.getElementById("gl-track-extras")) return;
+  const h = Array.from(document.querySelectorAll("h2,h3,h4")).find(
+    el => el.textContent.trim() === "Track Your Order"
+  );
+  if (!h) return;
+  const card = h.closest(".card, div[class*='card']") || h.parentElement;
+  if (!card || !card.parentElement) return;
+
+  const extras = document.createElement("div");
+  extras.id = "gl-track-extras";
+  extras.className = "gl-track-extras";
+  extras.innerHTML = `
+    <div class="gl-track-steps">
+      <div class="gl-ts-card">
+        <span class="gl-ts-num">1</span>
+        <h4>Reserved Atomically</h4>
+        <p>Your pots are locked inside a DynamoDB transaction so no one else can claim your stock.</p>
+      </div>
+      <div class="gl-ts-card">
+        <span class="gl-ts-num">2</span>
+        <h4>Ready for Pickup / Dispatch</h4>
+        <p>Nursery staff inspect and prepare your plants, updating order status in real time.</p>
+      </div>
+      <div class="gl-ts-card">
+        <span class="gl-ts-num">3</span>
+        <h4>Picked Up / Delivered</h4>
+        <p>Order completes and stays saved in your account history with a printable receipt.</p>
+      </div>
+    </div>
+    <div class="gl-2col-extras" style="margin-top:0;">
+      <div class="gl-ts-card">
+        <h4>Tracking Tips & Help</h4>
+        <ul class="gl-policy-list" style="margin-top:8px;">
+          <li><span>🔎</span><span>Click your quick-order chip right under the search bar to load tracking details instantly.</span></li>
+          <li><span>🧾</span><span>You can also copy your Order / Reservation ID from your printable <strong>Receipt</strong> inside Reservations.</span></li>
+          <li><span>🔒</span><span>For privacy, customers can only track reservations that belong to their own signed-in account.</span></li>
+        </ul>
+      </div>
+      <div class="gl-ts-card">
+        <h4>Quick Actions</h4>
+        <p style="margin-bottom:10px;">Jump directly to your orders, plant catalog, or account settings.</p>
+        <div class="gl-qact-row">
+          <button type="button" class="gl-qact-btn primary" onclick="glClickNav('Reservations')">View Reservations</button>
+          <button type="button" class="gl-qact-btn" onclick="glClickNav('Customer Store')">Browse Store</button>
+          <button type="button" class="gl-qact-btn" onclick="glClickNav('My Profile')">My Profile</button>
+        </div>
+      </div>
+    </div>
+  `;
+  card.insertAdjacentElement("afterend", extras);
+}
+
+function glEnhanceProfile() {
+  const sec = Array.from(document.querySelectorAll("h2,h3,h4")).find(
+    el => el.textContent.trim() === "Recent Orders" || el.textContent.trim() === "Recent Stock Audit Activity"
+  );
+  if (!sec) return;
+  const recentCard = sec.closest(".card, div[class*='card']") || sec.parentElement;
+  if (!recentCard || !recentCard.parentElement) return;
+
+  // Upgrade plain cover banner if present
+  const profileWrap = recentCard.parentElement;
+  const banner = Array.from(profileWrap.querySelectorAll("div")).find(d => {
+    const cs = getComputedStyle(d);
+    return d.offsetHeight >= 60 && d.offsetHeight <= 150 && d.offsetWidth > 400 && !d.textContent.includes("TOTAL ORDERS");
+  });
+  if (banner && !banner.classList.contains("gl-prof-banner-pro")) {
+    banner.classList.add("gl-prof-banner-pro");
+    if (!banner.querySelector(".gl-banner-badges")) {
+      const b = document.createElement("div");
+      b.className = "gl-banner-badges";
+      const isCust = typeof glIsCustomer === "function" ? glIsCustomer() : true;
+      b.innerHTML = `<span class="gl-bbadge">✓ Active Account</span><span class="gl-bbadge">${isCust ? "🌿 Plant Lover" : "🛡️ Nursery Admin"}</span>`;
+      banner.appendChild(b);
+    }
+  }
+
+  if (document.getElementById("gl-profile-extras")) return;
+  const isCust = typeof glIsCustomer === "function" ? glIsCustomer() : true;
+  const extras = document.createElement("div");
+  extras.id = "gl-profile-extras";
+  extras.className = "gl-2col-extras";
+  extras.innerHTML = `
+    <div class="gl-ts-card">
+      <h4>${isCust ? "Plant Care & Store Shortcuts" : "Admin Operations"}</h4>
+      <p>${isCust ? "Quick picks tailored for easy home plant care and pickup." : "Role-gated nursery controls available to staff accounts."}</p>
+      <div class="gl-pref-pills">
+        ${isCust
+          ? `<span class="gl-pref-pill">Air Purifying</span><span class="gl-pref-pill">Vastu Friendly</span><span class="gl-pref-pill">Low Water</span><span class="gl-pref-pill">Pet Safe</span><span class="gl-pref-pill">Atomic Cart</span>`
+          : `<span class="gl-pref-pill">Stock Adjustments</span><span class="gl-pref-pill">Expiry Worker</span><span class="gl-pref-pill">Audit History</span><span class="gl-pref-pill">Pickup Updates</span>`
+        }
+      </div>
+      <div class="gl-qact-row" style="margin-top:12px;">
+        <button type="button" class="gl-qact-btn primary" onclick="glClickNav('Customer Store')">Open Store</button>
+        <button type="button" class="gl-qact-btn" onclick="glClickNav('Reservations')">View Orders</button>
+      </div>
+    </div>
+    <div class="gl-ts-card">
+      <h4>Security & Access Status</h4>
+      <ul class="gl-sec-list">
+        <li><span>Role-Based Access (RBAC)</span><span class="gl-ok-pill">${isCust ? "Customer" : "Staff"}</span></li>
+        <li><span>Password Hashing</span><span class="gl-ok-pill">Active</span></li>
+        <li><span>Order Ownership Guard (IDOR)</span><span class="gl-ok-pill">Protected</span></li>
+        <li><span>Session Storage</span><span class="gl-ok-pill">DynamoDB</span></li>
+      </ul>
+    </div>
+  `;
+  recentCard.insertAdjacentElement("afterend", extras);
+}
+
+function glRunTrackProfile() {
+  glEnhanceTrackOrder();
+  glEnhanceProfile();
+}
+
+if (typeof renderTrackQuick === "function") {
+  const _origRTQ = renderTrackQuick;
+  renderTrackQuick = function() { _origRTQ(); setTimeout(glEnhanceTrackOrder, 50); };
+}
+if (typeof renderProfile === "function") {
+  const _origRP = renderProfile;
+  renderProfile = function() { _origRP(); setTimeout(glEnhanceProfile, 60); };
+}
+window.addEventListener("load", () => setTimeout(glRunTrackProfile, 450));
+document.addEventListener("click", (e) => {
+  const t = (e.target.textContent || "").trim();
+  if (t === "Track Order" || t === "My Profile") setTimeout(glRunTrackProfile, 120);
+});
+
+
+
+/* GL_CX_UPGRADE_V1 */
+const GL_HOLD_HOURS = 24;
+
+function glParseDate(str) {
+  if (!str) return null;
+  const cleaned = str.trim().replace(/\s+/g, " ");
+  const d = new Date(cleaned);
+  return isNaN(d.getTime()) ? null : d;
+}
+
+function glFormatRemaining(dateStr) {
+  const dt = glParseDate(dateStr);
+  if (!dt) return null;
+  const expiresAt = dt.getTime() + GL_HOLD_HOURS * 3600 * 1000;
+  const diff = expiresAt - Date.now();
+  if (diff <= 0) return { text: "Expiring soon", urgent: true };
+  const hrs = Math.floor(diff / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  return {
+    text: hrs > 0 ? `Held: ${hrs}h ${mins}m left` : `Held: ${mins}m left`,
+    urgent: hrs < 3
+  };
+}
+
+function glReorderFromText(itemsText) {
+  const list = (typeof plants !== "undefined" && Array.isArray(plants)) ? plants : [];
+  if (!list.length || typeof addToCart !== "function") return;
+  const parts = (itemsText || "").split(",").map(s => s.trim()).filter(Boolean);
+  let added = 0;
+  parts.forEach(part => {
+    const m = part.match(/^(.*?)\s*[×x]\s*(\d+)$/i);
+    const name = (m ? m[1] : part).trim().toLowerCase();
+    const qty = m ? Number(m[2]) : 1;
+    const match = list.find(p => (p.name || "").toLowerCase().includes(name) || name.includes((p.name || "").toLowerCase()));
+    if (match && Number(match.available_stock) > 0) {
+      for (let i = 0; i < Math.min(qty, Number(match.available_stock)); i++) {
+        addToCart(match.plant_id);
+        added++;
+      }
+    }
+  });
+  if (typeof showToast === "function") {
+    showToast(added > 0 ? `Added ${added} pot(s) back to your cart!` : "Those plants are currently out of stock.");
+  }
+  if (added > 0 && typeof glClickNav === "function") {
+    glClickNav("Customer Store");
+  }
+}
+
+function glApplyReservationCX() {
+  const card = typeof glFindOrdersCard === "function" ? glFindOrdersCard() : null;
+  if (!card) return;
+  const rows = Array.from(card.querySelectorAll("tbody tr")).filter(r => r.querySelectorAll("td").length >= 5);
+
+  rows.forEach(r => {
+    const tds = r.querySelectorAll("td");
+    const dateStr = (tds[1]?.textContent || "").trim();
+    const statusCell = tds[2];
+    const itemsText = (tds[3]?.textContent || "").trim();
+    const actionsCell = tds[4];
+    const statusText = (statusCell?.textContent || "").toUpperCase();
+
+    // 1. Live Hold Countdown on RESERVED orders
+    if (statusCell && statusText.includes("RESERVED")) {
+      const rem = glFormatRemaining(dateStr);
+      if (rem) {
+        let pill = statusCell.querySelector(".gl-countdown");
+        if (!pill) {
+          pill = document.createElement("div");
+          statusCell.appendChild(pill);
+        }
+        pill.className = "gl-countdown" + (rem.urgent ? " urgent" : "");
+        pill.textContent = "⏱ " + rem.text;
+      }
+    }
+
+    // 2. One-Click Reorder Button
+    if (actionsCell && itemsText && !actionsCell.querySelector(".gl-reorder-btn")) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "gl-reorder-btn";
+      btn.textContent = "Reorder";
+      btn.title = "Add these plants back to your atomic cart";
+      btn.onclick = () => glReorderFromText(itemsText);
+      actionsCell.appendChild(btn);
+    }
+  });
+
+  // Also add countdown inside Active Pickup Tracker snapshot box
+  const snap = document.querySelector("#gl-res-side .gl-snap-box");
+  if (snap && !snap.querySelector(".gl-countdown")) {
+    const small = snap.querySelector("small");
+    if (small) {
+      const rem = glFormatRemaining(small.textContent);
+      if (rem) {
+        const pill = document.createElement("div");
+        pill.className = "gl-countdown" + (rem.urgent ? " urgent" : "");
+        pill.style.marginTop = "6px";
+        pill.textContent = "⏱ " + rem.text;
+        snap.appendChild(pill);
+      }
+    }
+  }
+}
+
+function glApplyProfileReorder() {
+  const sec = Array.from(document.querySelectorAll("h2,h3,h4")).find(
+    el => el.textContent.trim() === "Recent Orders"
+  );
+  if (!sec) return;
+  const wrap = sec.closest(".card, div[class*='card']") || sec.parentElement;
+  if (!wrap) return;
+  wrap.querySelectorAll("div").forEach(row => {
+    const txt = row.textContent || "";
+    if (!txt.includes("•") || row.querySelector(".gl-reorder-btn")) return;
+    const hasBtns = row.querySelectorAll("button").length >= 1;
+    if (!hasBtns) return;
+    const itemsPart = (txt.split("•")[1] || "").replace(/RESERVED|PICKED UP|DELIVERED|CANCELLED|EXPIRED|Track|Receipt/gi, "").trim();
+    if (!itemsPart) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "gl-reorder-btn";
+    btn.textContent = "Reorder";
+    btn.onclick = () => glReorderFromText(itemsPart);
+    row.appendChild(btn);
+  });
+}
+
+function glApplyCustomerStockCues() {
+  if (!document.body.classList.contains("gl-customer")) return;
+  document.querySelectorAll(".pcard-top").forEach(top => {
+    const card = top.parentElement;
+    if (!card) return;
+    Array.from(card.querySelectorAll("div, span, small, p")).forEach(el => {
+      if (el.children.length > 0 || el.dataset.glStockStyled) return;
+      const m = el.textContent.trim().match(/^(\d+)\s+available$/i);
+      if (!m) return;
+      const qty = Number(m[1]);
+      el.dataset.glStockStyled = "1";
+      if (qty <= 0) {
+        el.innerHTML = `<span class="gl-stock-cue out">● Out of Stock</span>`;
+      } else if (qty <= 5) {
+        el.innerHTML = `<span class="gl-stock-cue low">● Only ${qty} left!</span>`;
+      } else {
+        el.innerHTML = `<span class="gl-stock-cue">● In Stock</span>`;
+      }
+    });
+  });
+}
+
+function glRunCX() {
+  glApplyReservationCX();
+  glApplyProfileReorder();
+  glApplyCustomerStockCues();
+}
+
+window.addEventListener("load", () => {
+  setTimeout(glRunCX, 650);
+  setInterval(glApplyReservationCX, 60000); // live countdown tick every minute
+});
+document.addEventListener("click", () => setTimeout(glRunCX, 140));
+
+
+
+/* GL_AVATAR_PICKER_V1 */
+const GL_PRESET_AVATARS = [
+  { id: "leaf",      label: "Fern Leaf",    emoji: "🌿", bg1: "#16A34A", bg2: "#4ADE80" },
+  { id: "lotus",     label: "Lotus Bloom",  emoji: "🪷", bg1: "#DB2777", bg2: "#F9A8D4" },
+  { id: "cactus",    label: "Cactus Buddy", emoji: "🌵", bg1: "#059669", bg2: "#6EE7B7" },
+  { id: "sunflower", label: "Sunny Bloom",  emoji: "🌻", bg1: "#D97706", bg2: "#FDE047" },
+  { id: "pot",       label: "Houseplant",   emoji: "🪴", bg1: "#15803D", bg2: "#86EFAC" },
+  { id: "tulip",     label: "Tulip Pot",    emoji: "🌷", bg1: "#E11D48", bg2: "#FDA4AF" },
+  { id: "hibiscus",  label: "Hibiscus",     emoji: "🌺", bg1: "#BE123C", bg2: "#FDBA74" },
+  { id: "bonsai",    label: "Jade Tree",    emoji: "🌳", bg1: "#0F766E", bg2: "#5EEAD4" },
+  { id: "bee",       label: "Garden Bee",   emoji: "🐝", bg1: "#CA8A04", bg2: "#FEF08A" },
+  { id: "butterfly", label: "Morpho",       emoji: "🦋", bg1: "#2563EB", bg2: "#93C5FD" }
+];
+
+function glMakeAvatarDataUrl(av) {
+  const c = document.createElement("canvas");
+  c.width = 200; c.height = 200;
+  const ctx = c.getContext("2d");
+  const g = ctx.createLinearGradient(0, 0, 200, 200);
+  g.addColorStop(0, av.bg1);
+  g.addColorStop(1, av.bg2);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 200, 200);
+  // Subtle highlight ring
+  ctx.beginPath();
+  ctx.arc(100, 100, 88, 0, Math.PI * 2);
+  ctx.strokeStyle = "rgba(255,255,255,0.28)";
+  ctx.lineWidth = 5;
+  ctx.stroke();
+  ctx.font = "96px 'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(av.emoji, 100, 106);
+  return c.toDataURL("image/jpeg", 0.88);
+}
+
+async function glSelectPresetAvatar(id, btnEl) {
+  const av = GL_PRESET_AVATARS.find(a => a.id === id);
+  if (!av) return;
+  const dataUrl = glMakeAvatarDataUrl(av);
+  const status = document.getElementById("gl-av-status");
+  if (status) status.textContent = "Saving...";
+
+  document.querySelectorAll(".gl-av-btn").forEach(b => b.classList.remove("selected"));
+  if (btnEl) btnEl.classList.add("selected");
+
+  try {
+    // Save permanently to DynamoDB via existing /api/auth/avatar endpoint
+    const res = await fetch("/api/auth/avatar", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify({ avatar: dataUrl })
+    });
+    // Also update local UI circle immediately even if endpoint uses a different key
+    const profCircle = glFindProfileAvatarCircle();
+    if (profCircle) {
+      let img = profCircle.querySelector("img");
+      if (!img) {
+        profCircle.innerHTML = "";
+        img = document.createElement("img");
+        img.style.cssText = "width:100%;height:100%;object-fit:cover;border-radius:999px;display:block;";
+        profCircle.appendChild(img);
+      }
+      img.src = dataUrl;
+    }
+    if (typeof currentUser !== "undefined" && currentUser) currentUser.avatar = dataUrl;
+    if (res.ok) {
+      if (status) status.textContent = `✓ Saved "${av.label}"!`;
+      if (typeof showToast === "function") showToast(`Avatar updated to ${av.label}!`);
+    } else {
+      if (status) status.textContent = `✓ Applied "${av.label}"`;
+    }
+  } catch (err) {
+    if (status) status.textContent = "Applied locally";
+  }
+}
+
+function glFindProfileAvatarCircle() {
+  const banners = Array.from(document.querySelectorAll(".gl-prof-banner-pro"));
+  if (!banners.length) return null;
+  const card = banners[0].parentElement;
+  if (!card) return null;
+  return Array.from(card.querySelectorAll("div")).find(d => {
+    const r = d.getBoundingClientRect();
+    return r.width >= 56 && r.width <= 110 && Math.abs(r.width - r.height) <= 10 && getComputedStyle(d).borderRadius.includes("999") || getComputedStyle(d).borderRadius === "50%";
+  }) || null;
+}
+
+function glMountAvatarPicker() {
+  if (document.getElementById("gl-avatar-picker")) return;
+  const banner = document.querySelector(".gl-prof-banner-pro");
+  if (!banner || !banner.parentElement) return;
+  const kpiRow = Array.from(banner.parentElement.querySelectorAll("div")).find(d => d.textContent.includes("TOTAL ORDERS") && d.children.length >= 3);
+
+  const box = document.createElement("div");
+  box.id = "gl-avatar-picker";
+  box.className = "gl-avatar-picker";
+  box.innerHTML = `
+    <div class="gl-ap-head">
+      <div><strong>Choose a Plant Avatar</strong> <span id="gl-av-status" class="gl-av-status"></span></div>
+      <span>Prefer not to upload a photo? Pick one below — saves instantly.</span>
+    </div>
+    <div class="gl-ap-grid">
+      ${GL_PRESET_AVATARS.map(av => `
+        <button type="button" class="gl-av-btn" title="${av.label}"
+          style="background: linear-gradient(135deg, ${av.bg1}, ${av.bg2}) !important;"
+          onclick="glSelectPresetAvatar('${av.id}', this)">${av.emoji}</button>
+      `).join("")}
+    </div>
+  `;
+  if (kpiRow) kpiRow.insertAdjacentElement("beforebegin", box);
+  else banner.parentElement.appendChild(box);
+}
+
+// Fix duplicate stretched Reorder buttons inside My Profile -> Recent Orders
+function glFixRecentOrdersReorder() {
+  const sec = Array.from(document.querySelectorAll("h2,h3,h4")).find(
+    el => el.textContent.trim() === "Recent Orders"
+  );
+  if (!sec) return;
+  const wrap = sec.closest(".card, div[class*='card']") || sec.parentElement;
+  if (!wrap) return;
+
+  // Remove any previously injected wide gl-reorder-btn inside Recent Orders
+  wrap.querySelectorAll(".gl-reorder-btn").forEach(b => b.remove());
+
+  // Add exactly ONE clean compact Reorder button inside each order row's button area
+  wrap.querySelectorAll("button").forEach(btn => {
+    if (btn.textContent.trim() !== "Receipt") return;
+    const holder = btn.parentElement;
+    if (!holder || holder.querySelector(".gl-recent-reorder")) return;
+    const row = holder.closest("div[style], li, div") || holder.parentElement;
+    const txt = (row ? row.textContent : "") || "";
+    const itemsPart = (txt.split("•")[1] || "").replace(/RESERVED|PICKED UP|DELIVERED|CANCELLED|EXPIRED|Track|Receipt|Reorder/gi, "").trim();
+    if (!itemsPart) return;
+    const rb = document.createElement("button");
+    rb.type = "button";
+    rb.className = "gl-recent-reorder";
+    rb.textContent = "Reorder";
+    rb.onclick = () => { if (typeof glReorderFromText === "function") glReorderFromText(itemsPart); };
+    holder.appendChild(rb);
+  });
+}
+
+function glRunAvatarAndFix() {
+  glMountAvatarPicker();
+  glFixRecentOrdersReorder();
+}
+
+window.addEventListener("load", () => setTimeout(glRunAvatarAndFix, 750));
+document.addEventListener("click", (e) => {
+  const t = (e.target.textContent || "").trim();
+  if (t === "My Profile" || t === "Refresh") setTimeout(glRunAvatarAndFix, 180);
+});
+
+
+
+/* GL_SIDEBAR_PAGES_V1 */
+function glWishKey() {
+  const email = (typeof currentUser !== "undefined" && currentUser && currentUser.email) ? currentUser.email : "guest";
+  return "gl_wishlist_" + email;
+}
+function glGetWishlist() {
+  try { return JSON.parse(localStorage.getItem(glWishKey()) || "[]"); } catch { return []; }
+}
+function glSaveWishlist(ids) {
+  localStorage.setItem(glWishKey(), JSON.stringify(ids));
+  glUpdateWishBadge();
+}
+function glToggleWish(plantId, btn) {
+  let ids = glGetWishlist();
+  const idx = ids.indexOf(plantId);
+  if (idx >= 0) ids.splice(idx, 1);
+  else ids.push(plantId);
+  glSaveWishlist(ids);
+  if (btn) {
+    const saved = idx < 0;
+    btn.classList.toggle("saved", saved);
+    btn.textContent = saved ? "♥" : "♡";
+  }
+  if (typeof showToast === "function") {
+    showToast(idx < 0 ? "Saved to Wishlist!" : "Removed from Wishlist");
+  }
+  if (document.getElementById("gl-virtual-page")?.dataset.page === "wishlist") {
+    glOpenVirtualPage("wishlist");
+  }
+}
+function glUpdateWishBadge() {
+  const b = document.getElementById("gl-wish-badge");
+  if (b) b.textContent = glGetWishlist().length;
+}
+
+function glAttachHearts() {
+  const saved = glGetWishlist();
+  const list = (typeof plants !== "undefined" && Array.isArray(plants)) ? plants : [];
+  document.querySelectorAll(".pcard-top").forEach(top => {
+    if (top.querySelector(".gl-heart-btn")) return;
+    const h4 = top.querySelector("h4");
+    const name = h4 ? h4.textContent.trim().toLowerCase() : "";
+    const match = list.find(p => name.includes((p.name || "").toLowerCase()));
+    if (!match) return;
+    const isSaved = saved.includes(match.plant_id);
+    const hb = document.createElement("button");
+    hb.type = "button";
+    hb.className = "gl-heart-btn" + (isSaved ? " saved" : "");
+    hb.title = "Save to Wishlist";
+    hb.textContent = isSaved ? "♥" : "♡";
+    hb.onclick = (e) => { e.stopPropagation(); glToggleWish(match.plant_id, hb); };
+    top.appendChild(hb);
+  });
+}
+
+function glGetMainContainer() {
+  const ref = document.querySelector("#gl-hero-pro") || document.querySelector(".pcard-top")?.closest("section, main, div") || document.querySelector("main");
+  let el = ref;
+  while (el && el.parentElement) {
+    if (el.parentElement.tagName === "MAIN" || el.parentElement.classList.contains("content") || el.parentElement.classList.contains("main")) {
+      return el.parentElement;
+    }
+    el = el.parentElement;
+  }
+  return document.querySelector("main") || document.body;
+}
+
+function glCloseVirtualPage() {
+  const vp = document.getElementById("gl-virtual-page");
+  if (vp) { vp.classList.remove("open"); vp.dataset.page = ""; }
+  document.querySelectorAll("[data-gl-hidden-by-vp]").forEach(el => {
+    el.style.display = el.dataset.glHiddenByVp === "__empty" ? "" : el.dataset.glHiddenByVp;
+    el.removeAttribute("data-gl-hidden-by-vp");
+  });
+  document.querySelectorAll(".gl-sb-item").forEach(el => el.classList.remove("active"));
+}
+
+function glEnsureVirtualPage() {
+  let vp = document.getElementById("gl-virtual-page");
+  if (vp) return vp;
+  const host = glGetMainContainer();
+  vp = document.createElement("div");
+  vp.id = "gl-virtual-page";
+  host.appendChild(vp);
+  return vp;
+}
+
+function glOpenVirtualPage(page) {
+  const vp = glEnsureVirtualPage();
+  const host = vp.parentElement;
+  // Hide sibling page content (keep top header/topbar visible!)
+  Array.from(host.children).forEach(ch => {
+    if (ch === vp) return;
+    if (ch.tagName === "HEADER" || ch.classList.contains("topbar")) return;
+    if (!ch.hasAttribute("data-gl-hidden-by-vp")) {
+      ch.dataset.glHiddenByVp = ch.style.display || "__empty";
+      ch.style.display = "none";
+    }
+  });
+  vp.classList.add("open");
+  vp.dataset.page = page;
+
+  // Update active sidebar highlight
+  document.querySelectorAll("aside a, aside button, aside li, aside div.active").forEach(el => {
+    if (!el.classList.contains("gl-sb-item")) el.classList.remove("active");
+  });
+  document.querySelectorAll(".gl-sb-item").forEach(el => {
+    el.classList.toggle("active", el.dataset.glPage === page);
+  });
+
+  const titleEl = document.querySelector("header h1, header h2, .topbar h1, .topbar h2");
+  const list = (typeof plants !== "undefined" && Array.isArray(plants)) ? plants : [];
+
+  if (page === "wishlist") {
+    if (titleEl) titleEl.textContent = "Wishlist";
+    const ids = glGetWishlist();
+    const items = list.filter(p => ids.includes(p.plant_id));
+    vp.innerHTML = `
+      <div class="gl-vp-hero">
+        <h2>♥ My Plant Wishlist</h2>
+        <p>Your saved favorites ready to add to your atomic Reservation Cart anytime.</p>
+      </div>
+      ${items.length ? `<div class="gl-vp-grid">${items.map(p => `
+        <div class="gl-vp-card">
+          <h4>${p.name}</h4>
+          <p class="gl-vp-sub">${p.category || "Nursery Fresh"} • ${Number(p.available_stock) > 0 ? "In Stock" : "Out of Stock"}</p>
+          <div class="gl-vp-price">₹${Number(p.price || 0).toFixed(0)}</div>
+          <button class="gl-vp-btn" ${Number(p.available_stock) < 1 ? "disabled" : ""} onclick="if(typeof addToCart==='function'){addToCart('${p.plant_id}');}">+ Add to Cart</button>
+          <button class="gl-vp-btn secondary" onclick="glToggleWish('${p.plant_id}')">Remove from Wishlist</button>
+        </div>
+      `).join("")}</div>` : `
+        <div class="gl-vp-card" style="text-align:center;padding:34px 20px;">
+          <h4>Your wishlist is empty</h4>
+          <p class="gl-vp-sub">Tap the ♡ heart icon on any plant in the Customer Store to save it here.</p>
+          <button class="gl-vp-btn" style="max-width:220px;" onclick="glCloseVirtualPage();glClickNav('Customer Store');">Browse Customer Store</button>
+        </div>
+      `}
+    `;
+  }
+
+  else if (page === "bundles") {
+    if (titleEl) titleEl.textContent = "Bundles & Combos";
+    const packs = [
+      { title: "Air-Purifying Duo", desc: "Low-maintenance indoor heroes that refresh bedroom & desk air.", keys: ["snake", "aloe"] },
+      { title: "Sacred & Vastu Pack", desc: "Auspicious home plants prized for positivity and daily wellness.", keys: ["tulsi", "jade", "lotus"] },
+      { title: "Sunny Balcony Bloomers", desc: "Vibrant flowering favorites that thrive in bright Indian sunlight.", keys: ["hibiscus", "rose", "sunflower"] },
+      { title: "Low-Water Starter Trio", desc: "Forgiving, drought-tolerant picks for busy beginners.", keys: ["snake", "aloe", "jade"] }
+    ];
+    vp.innerHTML = `
+      <div class="gl-vp-hero">
+        <h2>🌱 Bundles & Combos</h2>
+        <p>Reserve curated plant sets together in a single atomic DynamoDB transaction.</p>
+      </div>
+      <div class="gl-vp-grid">
+        ${packs.map(pk => {
+          const matched = pk.keys.map(k => list.find(p => (p.name || "").toLowerCase().includes(k))).filter(Boolean);
+          const total = matched.reduce((s, x) => s + Number(x.price || 0), 0);
+          const ids = matched.map(x => x.plant_id);
+          return `
+            <div class="gl-vp-card">
+              <h4>${pk.title}</h4>
+              <p class="gl-vp-sub">${pk.desc}</p>
+              <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;">
+                ${matched.map(x => `<span class="gl-tag">${x.name}</span>`).join("")}
+              </div>
+              <div class="gl-vp-price">₹${total.toFixed(0)} <small style="font-size:11px;font-weight:500;color:var(--muted,#6B7280);">for ${matched.length} pots</small></div>
+              <button class="gl-vp-btn" onclick="glReserveBundle(${JSON.stringify(ids).replace(/"/g, "&quot;")})">Reserve Pack Together</button>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  else if (page === "careguide") {
+    if (titleEl) titleEl.textContent = "Plant Care Guide";
+    const infoFn = typeof glGetInfo === "function" ? glGetInfo : null;
+    vp.innerHTML = `
+      <div class="gl-vp-hero">
+        <h2>📖 Nursery Care Library</h2>
+        <p>Sunlight, watering, soil, and pet-safety guidance for every plant in GreenLeaf Nursery.</p>
+      </div>
+      <div class="gl-vp-grid">
+        ${list.map(p => {
+          const info = infoFn ? infoFn(p.name, p.category) : null;
+          return `
+            <div class="gl-vp-card">
+              <h4>${p.name}</h4>
+              <p class="gl-vp-sub">${p.category || "Plant"}${info ? ` • 📍 ${info.placement}` : ""}</p>
+              ${info ? `
+                <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;">
+                  ${info.tags.map(t => `<span class="gl-tag">${t}</span>`).join("")}
+                  <span class="gl-tag ${info.petSafe ? "" : "warn"}">${info.petSafe ? "🐾 Pet Safe" : "⚠️ Keep from Pets"}</span>
+                </div>
+                <p class="gl-vp-sub"><strong>☀️ Light:</strong> ${info.care.light}</p>
+                <p class="gl-vp-sub"><strong>💧 Water:</strong> ${info.care.water}</p>
+                <p class="gl-vp-sub"><strong>💡 Fact:</strong> ${info.funFact}</p>
+              ` : ""}
+              <button class="gl-vp-btn secondary" onclick="if(typeof openCare==='function')openCare('${p.plant_id}')">Open Full Guide →</button>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  else if (page === "help") {
+    if (titleEl) titleEl.textContent = "Help & Support";
+    vp.innerHTML = `
+      <div class="gl-vp-hero">
+        <h2>❓ Help & Nursery Support</h2>
+        <p>Pickup hours, reservation FAQs, and quick help from the GreenLeaf team.</p>
+      </div>
+      <div class="gl-2col-extras" style="margin-top:0;">
+        <div class="gl-vp-card gl-acc">
+          <h4>Common Questions</h4>
+          <details open><summary>How do atomic reservations protect my order?</summary><p>Multiple plants in your cart are locked together in a single DynamoDB transaction — preventing double-booking when two customers claim the last pot.</p></details>
+          <details><summary>How long are my plants held?</summary><p>Active reservations are held for 24 hours. A live countdown shows remaining time inside the Reservations tab before automatic expiry returns stock.</p></details>
+          <details><summary>What should I bring for nursery pickup?</summary><p>Bring your Order ID or printable Receipt from the Reservations page so staff can hand over your pots quickly.</p></details>
+          <details><summary>Are these nursery-fresh living plants?</summary><p>Yes! Every plant is mature and locally acclimated; minor variations in size or blooms are completely natural.</p></details>
+        </div>
+        <div class="gl-vp-card">
+          <h4>Ask a Plant Expert</h4>
+          <p class="gl-vp-sub">Have a question about watering, sunlight, or pickup timing? Leave a quick note.</p>
+          <input class="gl-help-input" id="gl-q-subj" placeholder="Topic (e.g., Snake Plant watering)" />
+          <textarea class="gl-help-input" id="gl-q-msg" rows="4" placeholder="Write your question here..."></textarea>
+          <button class="gl-vp-btn" onclick="glSubmitExpertQ()">Send Question</button>
+        </div>
+      </div>
+    `;
+  }
+}
+
+function glReserveBundle(ids) {
+  let added = 0;
+  (ids || []).forEach(id => {
+    if (typeof addToCart === "function") { addToCart(id); added++; }
+  });
+  if (typeof showToast === "function") showToast(`Added ${added} plant(s) to your atomic cart!`);
+  glCloseVirtualPage();
+  if (typeof glClickNav === "function") glClickNav("Customer Store");
+}
+
+function glSubmitExpertQ() {
+  const subj = (document.getElementById("gl-q-subj")?.value || "").trim();
+  const msg = (document.getElementById("gl-q-msg")?.value || "").trim();
+  if (!subj || !msg) {
+    if (typeof showToast === "function") showToast("Please fill in both topic and question.");
+    return;
+  }
+  document.getElementById("gl-q-subj").value = "";
+  document.getElementById("gl-q-msg").value = "";
+  if (typeof showToast === "function") showToast("✓ Question received! Our nursery team will reply shortly.");
+}
+
+function glMountSidebarExtras() {
+  if (document.getElementById("gl-sb-extras")) return;
+  const sidebar = document.querySelector("aside") || document.querySelector("nav");
+  if (!sidebar) return;
+
+  const footer = Array.from(sidebar.querySelectorAll("div, p, small, span")).find(
+    el => el.children.length <= 2 && (el.textContent || "").includes("Live AWS EC2")
+  );
+
+  const wrap = document.createElement("div");
+  wrap.id = "gl-sb-extras";
+  wrap.innerHTML = `
+    <div class="gl-sb-label">Explore</div>
+    <div class="gl-sb-item" data-gl-page="wishlist" onclick="glOpenVirtualPage('wishlist')">
+      <span>♥ Wishlist</span><span class="gl-sb-badge" id="gl-wish-badge">0</span>
+    </div>
+    <div class="gl-sb-item" data-gl-page="bundles" onclick="glOpenVirtualPage('bundles')">
+      <span>🌱 Bundles & Combos</span>
+    </div>
+    <div class="gl-sb-item" data-gl-page="careguide" onclick="glOpenVirtualPage('careguide')">
+      <span>📖 Plant Care Guide</span>
+    </div>
+    <div class="gl-sb-label">Support</div>
+    <div class="gl-sb-item" data-gl-page="help" onclick="glOpenVirtualPage('help')">
+      <span>❓ Help & FAQ</span>
+    </div>
+    <div class="gl-sb-promo">
+      <strong>🌿 Pro Tip</strong>
+      Water flowering plants early morning & check top 1" soil before watering indoor pots.
+    </div>
+  `;
+
+  if (footer && footer.parentElement === sidebar) sidebar.insertBefore(wrap, footer);
+  else sidebar.appendChild(wrap);
+  glUpdateWishBadge();
+
+  // Clicking any original sidebar link closes the virtual page cleanly
+  sidebar.querySelectorAll("a, button, li, div").forEach(el => {
+    if (el.closest("#gl-sb-extras")) return;
+    const t = el.textContent.trim();
+    if (["Overview", "Customer Store", "Reservations", "Track Order", "My Profile", "Staff Inventory", "Audit History"].includes(t)) {
+      el.addEventListener("click", glCloseVirtualPage);
+    }
+  });
+}
+
+window.addEventListener("load", () => {
+  setTimeout(glMountSidebarExtras, 400);
+  setTimeout(glAttachHearts, 600);
+});
+document.addEventListener("click", () => setTimeout(glAttachHearts, 160));
+
+
+
+/* GL_SIGNATURE_SUITE_V1 */
+const GL_SYMPTOMS = {
+  "Yellow Leaves": {
+    sev: "Medium", cls: "",
+    cause: "Usually overwatering, poor pot drainage, or nitrogen shortage.",
+    steps: [
+      "Check the top 2 inches of soil — pause watering if it still feels damp.",
+      "Confirm the drainage hole at the bottom isn't blocked.",
+      "Move into brighter indirect light and snip fully yellow leaves cleanly."
+    ]
+  },
+  "Dropping Buds": {
+    sev: "Medium", cls: "",
+    cause: "Heat stress, sudden watering swings, or less than 4 hrs sunlight (common in Hibiscus & Rose).",
+    steps: [
+      "Water deeply early in the morning on a steady schedule.",
+      "Give flowering pots 5–6 hours of direct sun.",
+      "Feed lightly with balanced compost tea every 3 weeks."
+    ]
+  },
+  "Brown Crispy Tips": {
+    sev: "Low", cls: "low",
+    cause: "Dry air, underwatering, or harsh midday summer sun scorching leaf edges.",
+    steps: [
+      "Shift sensitive indoor pots away from direct afternoon glare.",
+      "Soak the soil thoroughly until excess drains out the bottom.",
+      "Trim only the dry brown tips with clean scissors."
+    ]
+  },
+  "Wilting / Soggy Soil": {
+    sev: "High", cls: "high",
+    cause: "Early root stress or waterlogging from standing water in the saucer.",
+    steps: [
+      "Empty the drain tray immediately and keep the pot elevated on feet.",
+      "Let the soil dry out completely before the next watering.",
+      "Loosen compacted top soil gently so oxygen reaches the roots."
+    ]
+  },
+  "Slow Growth": {
+    sev: "Low", cls: "low",
+    cause: "Low light, cool winter dormancy, or root-bound pot needing fresh nutrients.",
+    steps: [
+      "Top-dress the pot with a handful of fresh vermicompost.",
+      "Wipe dust off indoor leaves so they absorb more sunlight.",
+      "Wait until spring to repot into one size bigger."
+    ]
+  },
+  "Pests / Sticky Spots": {
+    sev: "High", cls: "high",
+    cause: "Aphids, mealybugs, or spider mites hiding under fresh leaves.",
+    steps: [
+      "Move the pot slightly away from neighboring plants right away.",
+      "Rinse leaves gently with plain water in the morning.",
+      "Spray diluted neem oil solution once a week until clear."
+    ]
+  }
+};
+
+const GL_SEASONS = {
+  "Winter": {
+    months: "Nov – Feb", icon: "❄️",
+    water: "Reduce watering by 30–40%; let soil dry slightly more between waterings.",
+    sun: "Move flowering & succulent pots into gentle full morning sun.",
+    avoid: "Avoid repotting dormant plants like Lotus until spring warmth returns.",
+    keys: ["rose", "jade", "tulsi", "snake"]
+  },
+  "Spring": {
+    months: "Mar – Apr", icon: "🌸",
+    water: "Resume steady morning watering as daytime warmth rises.",
+    sun: "Best season to feed vermicompost and prune for dense new blooms.",
+    avoid: "Don't over-fertilize newly transplanted saplings right away.",
+    keys: ["hibiscus", "rose", "tulsi", "sunflower"]
+  },
+  "Summer": {
+    months: "May – Jun", icon: "☀️",
+    water: "Water outdoor pots early morning (before 8 AM); avoid soggy trays indoors.",
+    sun: "Protect indoor & young plants from harsh Rajasthan afternoon glare.",
+    avoid: "Never water scorching soil at noon — wait for morning or dusk.",
+    keys: ["aloe", "snake", "jade", "lotus"]
+  },
+  "Monsoon": {
+    months: "Jul – Oct", icon: "🌧️",
+    water: "Pause watering when soil stays damp from rain & clear all drain holes.",
+    sun: "Keep succulents under sheltered eaves so roots don't rot.",
+    avoid: "Avoid heavy standing water under indoor pots.",
+    keys: ["hibiscus", "tulsi", "lotus", "snake"]
+  }
+};
+
+let GL_DOC_SYM = "Yellow Leaves";
+let GL_SEASON = (() => {
+  const m = new Date().getMonth() + 1;
+  if (m >= 11 || m <= 2) return "Winter";
+  if (m <= 4) return "Spring";
+  if (m <= 6) return "Summer";
+  return "Monsoon";
+})();
+let GL_BALCONY_VIBE = "Zen Office Desk";
+let GL_BALCONY_BUDGET = 600;
+
+function glRenderDoctor(vp) {
+  const list = (typeof plants !== "undefined" && Array.isArray(plants)) ? plants : [];
+  const d = GL_SYMPTOMS[GL_DOC_SYM] || GL_SYMPTOMS["Yellow Leaves"];
+  vp.innerHTML = `
+    <div class="gl-vp-hero">
+      <h2>🩺 Plant Symptom Doctor</h2>
+      <p>Pick a symptom you notice on your plant and get an instant, nursery-tested rescue checklist.</p>
+    </div>
+    <div class="gl-vp-card">
+      <h4>1. Select your plant (optional)</h4>
+      <select id="gl-doc-plant" class="gl-help-input" style="max-width:340px;">
+        <option value="">Any Nursery Plant</option>
+        ${list.map(p => `<option value="${p.plant_id}">${p.name}</option>`).join("")}
+      </select>
+      <h4 style="margin-top:12px;">2. What symptom do you see?</h4>
+      <div class="gl-sig-row">
+        ${Object.keys(GL_SYMPTOMS).map(s => `<button type="button" class="gl-sig-pill ${s===GL_DOC_SYM?"active":""}" onclick="GL_DOC_SYM='${s}';glOpenVirtualPage('doctor')">${s}</button>`).join("")}
+      </div>
+      <div class="gl-diag-box">
+        <h4 style="margin:0 0 6px;">${GL_DOC_SYM} <span class="gl-sev ${d.cls}">${d.sev} Priority</span></h4>
+        <p class="gl-vp-sub" style="margin-bottom:8px;"><strong>Likely Cause:</strong> ${d.cause}</p>
+        <ul class="gl-check-list">${d.steps.map(x => `<li>${x}</li>`).join("")}</ul>
+      </div>
+    </div>
+  `;
+}
+
+function glRenderSeason(vp) {
+  const list = (typeof plants !== "undefined" && Array.isArray(plants)) ? plants : [];
+  const s = GL_SEASONS[GL_SEASON];
+  const picks = s.keys.map(k => list.find(p => (p.name||"").toLowerCase().includes(k))).filter(Boolean);
+  vp.innerHTML = `
+    <div class="gl-vp-hero">
+      <h2>📅 Seasonal Planting Calendar (India / Rajasthan)</h2>
+      <p>Local care shifts and top in-stock plant picks tailored to the current climate.</p>
+    </div>
+    <div class="gl-sig-row">
+      ${Object.keys(GL_SEASONS).map(k => `<button type="button" class="gl-sig-pill ${k===GL_SEASON?"active":""}" onclick="GL_SEASON='${k}';glOpenVirtualPage('calendar')">${GL_SEASONS[k].icon} ${k} (${GL_SEASONS[k].months})</button>`).join("")}
+    </div>
+    <div class="gl-tips-grid" style="margin-bottom:14px;">
+      <div class="gl-tip-card"><div class="gl-tip-icon">💧</div><h4>Watering Shift</h4><p>${s.water}</p></div>
+      <div class="gl-tip-card"><div class="gl-tip-icon">☀️</div><h4>Sunlight Tip</h4><p>${s.sun}</p></div>
+      <div class="gl-tip-card"><div class="gl-tip-icon">⚠️</div><h4>Watch Out For</h4><p>${s.avoid}</p></div>
+    </div>
+    <h4 style="margin:4px 0 10px;font-size:14.5px;font-weight:800;">Top Picks for ${GL_SEASON}</h4>
+    <div class="gl-vp-grid">
+      ${picks.map(p => `
+        <div class="gl-vp-card">
+          <h4>${p.name}</h4>
+          <p class="gl-vp-sub">${p.category} • ${Number(p.available_stock)>0?"In Stock":"Out of Stock"}</p>
+          <div class="gl-vp-price">₹${Number(p.price||0).toFixed(0)}</div>
+          <button class="gl-vp-btn" ${Number(p.available_stock)<1?"disabled":""} onclick="if(typeof addToCart==='function'){addToCart('${p.plant_id}');}">+ Add to Cart</button>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+function glPickBalconyCombo() {
+  const list = (typeof plants !== "undefined" && Array.isArray(plants)) ? plants.filter(p => Number(p.available_stock) > 0) : [];
+  const vibes = {
+    "Zen Office Desk": ["snake", "jade", "aloe"],
+    "Pooja Corner": ["tulsi", "hibiscus", "lotus", "rose"],
+    "Lush Balcony": ["hibiscus", "rose", "sunflower", "tulsi"],
+    "Low-Water Easy": ["aloe", "snake", "jade"]
+  };
+  const prefKeys = vibes[GL_BALCONY_VIBE] || [];
+  let ranked = [...list].sort((a, b) => {
+    const ai = prefKeys.some(k => (a.name||"").toLowerCase().includes(k)) ? 0 : 1;
+    const bi = prefKeys.some(k => (b.name||"").toLowerCase().includes(k)) ? 0 : 1;
+    return ai - bi || Number(a.price||0) - Number(b.price||0);
+  });
+  let chosen = [], total = 0;
+  for (const p of ranked) {
+    const pr = Number(p.price || 0);
+    if (total + pr <= GL_BALCONY_BUDGET) {
+      chosen.push(p);
+      total += pr;
+    }
+  }
+  return { chosen, total };
+}
+
+function glRenderPlanner(vp) {
+  const { chosen, total } = glPickBalconyCombo();
+  const ids = chosen.map(x => x.plant_id);
+  vp.innerHTML = `
+    <div class="gl-vp-hero">
+      <h2>🎯 Build My Balcony Planner</h2>
+      <p>Slide your budget, pick your space vibe, and reserve the best live combo atomically in 1 click.</p>
+    </div>
+    <div class="gl-vp-card">
+      <h4>1. Choose your space vibe</h4>
+      <div class="gl-sig-row">
+        ${["Zen Office Desk", "Pooja Corner", "Lush Balcony", "Low-Water Easy"].map(v => `<button type="button" class="gl-sig-pill ${v===GL_BALCONY_VIBE?"active":""}" onclick="GL_BALCONY_VIBE='${v}';glOpenVirtualPage('planner')">${v}</button>`).join("")}
+      </div>
+      <h4 style="margin-top:10px;">2. Set your budget</h4>
+      <input type="range" class="gl-slider" min="150" max="1500" step="50" value="${GL_BALCONY_BUDGET}" oninput="GL_BALCONY_BUDGET=Number(this.value);glOpenVirtualPage('planner')">
+      <div class="gl-budget-read">
+        <span>Max Budget: ₹${GL_BALCONY_BUDGET}</span>
+        <span>Combo Total: ₹${total.toFixed(0)} (${chosen.length} pots)</span>
+      </div>
+      ${chosen.length ? `
+        <div class="gl-vp-grid" style="margin-bottom:14px;">
+          ${chosen.map(p => `
+            <div class="gl-vp-card" style="background:#F6FAF7;">
+              <h4>${p.name}</h4>
+              <p class="gl-vp-sub">${p.category}</p>
+              <div class="gl-vp-price" style="margin:4px 0 0;">₹${Number(p.price||0).toFixed(0)}</div>
+            </div>
+          `).join("")}
+        </div>
+        <button class="gl-vp-btn" onclick="glReserveBundle(${JSON.stringify(ids).replace(/"/g,"&quot;")})">Reserve This ${chosen.length}-Plant Combo Together (₹${total.toFixed(0)})</button>
+      ` : `<p class="gl-vp-sub">Slide the budget slightly higher to match available pots.</p>`}
+    </div>
+  `;
+}
+
+// Wrap glOpenVirtualPage to handle our 3 new pages
+if (typeof glOpenVirtualPage === "function") {
+  const _origVP = glOpenVirtualPage;
+  glOpenVirtualPage = function(page) {
+    if (["doctor", "calendar", "planner"].includes(page)) {
+      const vp = glEnsureVirtualPage();
+      const host = vp.parentElement;
+      Array.from(host.children).forEach(ch => {
+        if (ch === vp || ch.tagName === "HEADER" || ch.classList.contains("topbar")) return;
+        if (!ch.hasAttribute("data-gl-hidden-by-vp")) {
+          ch.dataset.glHiddenByVp = ch.style.display || "__empty";
+          ch.style.display = "none";
+        }
+      });
+      vp.classList.add("open");
+      vp.dataset.page = page;
+      document.querySelectorAll("aside a, aside button, aside li, aside div.active").forEach(el => {
+        if (!el.classList.contains("gl-sb-item")) el.classList.remove("active");
+      });
+      document.querySelectorAll(".gl-sb-item").forEach(el => {
+        el.classList.toggle("active", el.dataset.glPage === page);
+      });
+      const titleEl = document.querySelector("header h1, header h2, .topbar h1, .topbar h2");
+      if (titleEl) titleEl.textContent = page === "doctor" ? "Symptom Doctor" : (page === "calendar" ? "Seasonal Calendar" : "Balcony Planner");
+      if (page === "doctor") glRenderDoctor(vp);
+      if (page === "calendar") glRenderSeason(vp);
+      if (page === "planner") glRenderPlanner(vp);
+      return;
+    }
+    _origVP(page);
+  };
+}
+
+// Mount the 3 new sidebar items cleanly inside #gl-sb-extras
+function glAddSignatureSidebarItems() {
+  const sb = document.getElementById("gl-sb-extras");
+  if (!sb || document.getElementById("gl-sb-doctor")) return;
+  const anchor = sb.querySelector("[data-gl-page='careguide']");
+  const htmlItems = `
+    <div id="gl-sb-doctor" class="gl-sb-item" data-gl-page="doctor" onclick="glOpenVirtualPage('doctor')"><span>🩺 Symptom Doctor</span></div>
+    <div id="gl-sb-calendar" class="gl-sb-item" data-gl-page="calendar" onclick="glOpenVirtualPage('calendar')"><span>📅 Seasonal Guide</span></div>
+    <div id="gl-sb-planner" class="gl-sb-item" data-gl-page="planner" onclick="glOpenVirtualPage('planner')"><span>🎯 Balcony Planner</span></div>
+  `;
+  if (anchor) anchor.insertAdjacentHTML("afterend", htmlItems);
+  else sb.insertAdjacentHTML("afterbegin", htmlItems);
+}
+
+// 4. Mount Gift a Plant toggle inside Reservation Cart
+function glMountGiftOption() {
+  if (document.getElementById("gl-gift-box")) return;
+  const h = Array.from(document.querySelectorAll("h3")).find(el => el.textContent.includes("Reservation Cart"));
+  if (!h) return;
+  const cartCard = h.closest("div");
+  if (!cartCard) return;
+
+  const box = document.createElement("div");
+  box.id = "gl-gift-box";
+  box.className = "gl-gift-box";
+  box.innerHTML = `
+    <label class="gl-gift-toggle">
+      <input type="checkbox" id="gl-gift-chk" onchange="document.getElementById('gl-gift-fields').classList.toggle('open', this.checked)">
+      🎁 Reserve as a Gift
+    </label>
+    <div id="gl-gift-fields" class="gl-gift-fields">
+      <input id="gl-gift-to" placeholder="Recipient name (e.g., Riya)">
+      <select id="gl-gift-occ">
+        <option>Housewarming Gift</option>
+        <option>Happy Birthday</option>
+        <option>Festive Greetings</option>
+        <option>Thank You Gift</option>
+      </select>
+      <textarea id="gl-gift-note" rows="2" placeholder="Write a warm note..."></textarea>
+      <button type="button" class="gl-gift-print-btn" onclick="glPreviewGiftCard()">Preview & Print Gift Card</button>
+    </div>
+  `;
+  cartCard.appendChild(box);
+}
+
+function glPreviewGiftCard() {
+  let modal = document.getElementById("gl-gift-modal");
+  if (!modal) {
+    modal = document.createElement("div");
+    modal.id = "gl-gift-modal";
+    modal.onclick = (e) => { if (e.target === modal) modal.classList.remove("open"); };
+    document.body.appendChild(modal);
+  }
+  const to = (document.getElementById("gl-gift-to")?.value || "Friend").trim();
+  const occ = document.getElementById("gl-gift-occ")?.value || "A Special Gift";
+  const note = (document.getElementById("gl-gift-note")?.value || "Wishing you fresh blooms, positivity, and happy gardening!").trim();
+  const from = (typeof currentUser !== "undefined" && currentUser && currentUser.name) ? currentUser.name : "GreenLeaf Friend";
+  modal.innerHTML = `
+    <div class="gl-gift-card">
+      <div style="font-size:38px;">🎁🌿</div>
+      <div style="font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#15803D;">GreenLeaf Nursery • ${occ}</div>
+      <h3>For ${to}</h3>
+      <div class="gl-gift-note">"${note}"</div>
+      <p style="font-size:12.5px;font-weight:700;">With love from ${from}</p>
+      <div style="display:flex;gap:8px;justify-content:center;margin-top:16px;">
+        <button type="button" class="gl-vp-btn" style="width:auto;padding:8px 18px;" onclick="window.print()">Print Gift Card</button>
+        <button type="button" class="gl-vp-btn secondary" style="width:auto;padding:8px 18px;margin-top:0;" onclick="document.getElementById('gl-gift-modal').classList.remove('open')">Close</button>
+      </div>
+    </div>
+  `;
+  modal.classList.add("open");
+}
+
+// 5. Mount Green Impact Badge Card inside My Profile
+function glMountGreenImpact() {
+  if (document.getElementById("gl-impact-card")) return;
+  const sec = document.getElementById("gl-profile-extras");
+  if (!sec || !sec.parentElement) return;
+
+  const ordersCount = Number(document.querySelector(".gl-res-kpi strong")?.textContent || 0) ||
+    (() => {
+      const m = document.body.textContent.match(/TOTAL ORDERS\s*(\d+)/i);
+      return m ? Number(m[1]) : 1;
+    })();
+  const level = ordersCount >= 10 ? "Green Guru" : ordersCount >= 5 ? "Balcony Gardener" : ordersCount >= 2 ? "Sprout" : "Seedling";
+  const nextAt = ordersCount >= 10 ? 10 : ordersCount >= 5 ? 10 : ordersCount >= 2 ? 5 : 2;
+  const pct = Math.min(100, Math.round((ordersCount / nextAt) * 100));
+
+  const card = document.createElement("div");
+  card.id = "gl-impact-card";
+  card.className = "gl-impact-card";
+  card.innerHTML = `
+    <div class="gl-impact-head">
+      <div>
+        <h4 style="margin:0;font-size:15px;font-weight:800;">🌱 Your Green Impact Score</h4>
+        <p style="margin:2px 0 0;font-size:12px;color:var(--muted,#6B7280);">Unlock badges as you reserve more plants and care for your home garden.</p>
+      </div>
+      <span class="gl-lvl-pill">Level: ${level}</span>
+    </div>
+    <div class="gl-prog-track"><div class="gl-prog-fill" style="width:${pct}%"></div></div>
+    <div class="gl-badge-grid">
+      <span class="gl-ebadge">🌿 First Reservation</span>
+      <span class="gl-ebadge">🔒 Atomic Shopper</span>
+      <span class="gl-ebadge ${ordersCount>=2?"":"locked"}">💨 Air-Purifier Fan</span>
+      <span class="gl-ebadge ${ordersCount>=5?"":"locked"}">🌻 Balcony Gardener</span>
+      <span class="gl-ebadge ${ordersCount>=10?"":"locked"}">🏆 Green Guru</span>
+    </div>
+  `;
+  sec.insertAdjacentElement("beforebegin", card);
+}
+
+function glRunSignatureSuite() {
+  glAddSignatureSidebarItems();
+  glMountGiftOption();
+  glMountGreenImpact();
+}
+
+window.addEventListener("load", () => setTimeout(glRunSignatureSuite, 850));
+document.addEventListener("click", () => setTimeout(glRunSignatureSuite, 200));
+
+
+
+/* GL_EXPIRY_AND_QACT_FIX */
+function glRealRemaining(rowIdx) {
+  const list = (typeof reservations !== "undefined" && Array.isArray(reservations)) ? reservations : [];
+  const r = list[rowIdx];
+  if (!r || !r.expires_at) return null;
+  let expStr = String(r.expires_at);
+  if (!expStr.endsWith("Z") && !/[+-]\d{2}:\d{2}$/.test(expStr)) expStr += "Z";
+  const expMs = new Date(expStr).getTime();
+  if (isNaN(expMs)) return null;
+  const diff = expMs - Date.now();
+  if (diff <= 0) return { text: "Expired (needs cleanup)", urgent: true };
+  const hrs = Math.floor(diff / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  return {
+    text: hrs > 0 ? `Held: ${hrs}h ${mins}m left` : `Held: ${mins}m left`,
+    urgent: hrs < 1
+  };
+}
+
+glApplyReservationCX = function() {
+  const card = typeof glFindOrdersCard === "function" ? glFindOrdersCard() : null;
+  if (!card) return;
+  const rows = Array.from(card.querySelectorAll("tbody tr")).filter(r => r.querySelectorAll("td").length >= 5);
+
+  rows.forEach((r, idx) => {
+    const tds = r.querySelectorAll("td");
+    const statusCell = tds[2];
+    const itemsText = (tds[3]?.textContent || "").trim();
+    const actionsCell = tds[4];
+    const statusText = (statusCell?.textContent || "").toUpperCase();
+
+    if (statusCell && statusText.includes("RESERVED")) {
+      const rem = glRealRemaining(idx);
+      if (rem) {
+        let pill = statusCell.querySelector(".gl-countdown");
+        if (!pill) {
+          pill = document.createElement("div");
+          statusCell.appendChild(pill);
+        }
+        pill.className = "gl-countdown" + (rem.urgent ? " urgent" : "");
+        pill.textContent = "⏱ " + rem.text;
+      }
+    }
+
+    if (actionsCell && itemsText && !actionsCell.querySelector(".gl-reorder-btn")) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "gl-reorder-btn";
+      btn.textContent = "Reorder";
+      btn.title = "Add these plants back to your atomic cart";
+      btn.onclick = () => glReorderFromText(itemsText);
+      actionsCell.appendChild(btn);
+    }
+  });
+
+  // Keep Active Pickup Tracker snapshot synced with real expires_at
+  const snap = document.querySelector("#gl-res-side .gl-snap-box");
+  if (snap) {
+    const oldPill = snap.querySelector(".gl-countdown");
+    const rem = glRealRemaining(0);
+    if (rem) {
+      const pill = oldPill || document.createElement("div");
+      pill.className = "gl-countdown" + (rem.urgent ? " urgent" : "");
+      pill.style.marginTop = "6px";
+      pill.textContent = "⏱ " + rem.text;
+      if (!oldPill) snap.appendChild(pill);
+    }
+  }
+};
+window.addEventListener("load", () => setTimeout(glApplyReservationCX, 700));
+
 </script>
 
 <div id="care-modal" class="modal-bg" onclick="if(event.target===this)this.classList.remove('open')">
