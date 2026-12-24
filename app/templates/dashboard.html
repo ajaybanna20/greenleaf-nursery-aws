@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b6b46'/%3E%3Cpath d='M18 44c0-17 12-26 28-26 0 16-9 28-26 28' fill='%236ee7b7'/%3E%3Cpath d='M18 46L39 25' stroke='%230f3d28' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<title>GreenLeaf Nursery — Inventory &amp; Reservations</title>
+<style>
+  :root {
+    --bg: #eef7f1; --panel: #ffffff; --side: #dff2e7; --side-hover: #cbe8d7;
+    --brand: #238659; --brand-dark: #196843; --mint: #e6f6ec; --mint-bd: #b2dfc5;
+    --text: #16241c; --muted: #5b6e63; --border: #dde6e0;
+    --danger: #b42318; --danger-bg: #fef3f2; --warn: #b54708; --warn-bg: #fffaeb;
+    --blue: #175cd3; --blue-bg: #eff8ff; --shadow: 0 2px 10px rgba(15,61,40,.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+
+  /* Sidebar */
+  aside { width: 240px; background: var(--side); color: #16442d; border-right: 1px solid #c5e3d2; display: flex; flex-direction: column; padding: 20px 14px; flex-shrink: 0; }
+  .logo { display: flex; align-items: center; gap: 10px; padding: 4px 10px 20px; border-bottom: 1px solid #c5e3d2; margin-bottom: 16px; }
+  .logo-icon { width: 34px; height: 34px; border-radius: 9px; background: #26895a; display: grid; place-items: center; font-weight: 800; font-size: 1.05rem; color: #fff; }
+  .logo h1 { font-size: 1rem; font-weight: 700; line-height: 1.2; }
+  .logo small { font-size: .72rem; opacity: .75; display: block; }
+  nav { display: grid; gap: 4px; }
+  nav button { all: unset; cursor: pointer; padding: 10px 12px; border-radius: 8px; font-size: .9rem; font-weight: 500; display: flex; align-items: center; justify-content: space-between; color: #1f5439; transition: .15s; }
+  nav button:hover { background: var(--side-hover); color: #113a25; }
+  nav button.active { background: var(--brand); color: #fff; font-weight: 600; }
+  .cart-pill { background: #f59e0b; color: #1a1a1a; font-size: .72rem; font-weight: 700; padding: 1px 7px; border-radius: 99px; }
+  .side-foot { margin-top: auto; padding: 12px 10px 4px; border-top: 1px solid #c5e3d2; font-size: .75rem; color: #2b6b4a; display: flex; align-items: center; gap: 7px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 3px rgba(52,211,153,.25); }
+
+  /* Main */
+  .wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  header { background: var(--panel); border-bottom: 1px solid var(--border); padding: 14px 26px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  header h2 { font-size: 1.2rem; font-weight: 700; }
+  .hdr-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; max-width: 100%; }
+  .search { padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; width: 230px; font: inherit; font-size: .88rem; }
+  main { padding: 24px 26px 40px; max-width: 1240px; width: 100%; }
+  .tab { display: none; }
+  .tab.active { display: block; }
+
+  /* Toast */
+  .toast { display: none; padding: 12px 16px; border-radius: 9px; margin-bottom: 18px; font-weight: 500; font-size: .9rem; }
+  .toast.ok { display: block; background: var(--mint); color: var(--brand-dark); border: 1px solid var(--mint-bd); }
+  .toast.err { display: block; background: var(--danger-bg); color: var(--danger); border: 1px solid #fecdca; }
+
+  /* Cards & Grids */
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; box-shadow: var(--shadow); }
+  .kpi small { color: var(--muted); font-size: .74rem; text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
+  .kpi strong { display: block; font-size: 1.8rem; margin-top: 6px; color: var(--brand-dark); }
+  .kpi span { font-size: .78rem; color: var(--muted); }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: var(--shadow); min-width: 0; overflow: hidden; }
+  .card h3 { font-size: 1rem; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+
+  /* Bar chart */
+  .bar-row { margin-bottom: 12px; }
+  .bar-lbl { display: flex; justify-content: space-between; font-size: .85rem; margin-bottom: 5px; }
+  .bar-track { height: 10px; background: #e6eee8; border-radius: 99px; overflow: hidden; display: flex; }
+  .bar-avail { background: var(--brand); }
+  .bar-res { background: #f59e0b; }
+
+  /* Store grid */
+  .store-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+  .pcard { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px; }
+  .pcard-top { display: flex; justify-content: space-between; align-items: start; gap: 8px; }
+  .pcard h4 { font-size: 1rem; }
+  .price { font-size: 1.15rem; font-weight: 700; color: var(--brand-dark); }
+  .stock-line { font-size: .8rem; color: var(--muted); }
+
+  /* Forms & Buttons */
+  form { display: grid; gap: 10px; min-width: 0; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-width: 0; }
+  input, select, button { font: inherit; font-size: .9rem; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--border); width: 100%; min-width: 0; }
+  input:focus, select:focus { outline: 2px solid #9fd0b4; border-color: var(--brand); }
+  button { background: var(--brand); color: #fff; border: none; font-weight: 600; cursor: pointer; transition: .15s; }
+  button:hover { background: var(--brand-dark); }
+  button.sec { background: var(--mint); color: var(--brand-dark); border: 1px solid var(--mint-bd); }
+  button.sec:hover { background: #d6ede0; }
+  button.warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #fedf89; }
+  button.del { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecdca; }
+  button.sm { width: auto; padding: 6px 11px; font-size: .8rem; }
+  button.auto { width: auto; padding: 8px 14px; }
+
+  /* Tables & Badges */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  th, td { text-align: left; padding: 11px 9px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  th { color: var(--muted); font-size: .74rem; text-transform: uppercase; letter-spacing: .04em; background: #f8fbf9; }
+  tr:last-child td { border-bottom: none; }
+  .badge { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: .73rem; font-weight: 700; background: var(--mint); color: var(--brand-dark); }
+  .badge.CANCELLED, .badge.EXPIRED, .badge.STOCK_REMOVED { background: var(--danger-bg); color: var(--danger); }
+  .badge.ACTIVE, .badge.RESERVED, .badge.STOCK_RESERVED { background: var(--warn-bg); color: var(--warn); }
+  .badge.DELIVERED, .badge.PICKED_UP { background: var(--blue-bg); color: var(--blue); }
+  .actions { display: flex; gap: 6px; }
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pill { width: auto; padding: 5px 12px; font-size: .78rem; border-radius: 99px; background: #eef3f0; color: var(--text); border: 1px solid transparent; }
+  .pill.active { background: var(--brand); color: #fff; }
+  .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: .88rem; gap: 8px; }
+  .empty { color: var(--muted); font-size: .88rem; padding: 10px 0; }
+
+  @media (max-width: 820px) {
+    body { flex-direction: column; }
+    aside { width: 100%; padding: 12px; }
+    .logo { margin-bottom: 10px; padding-bottom: 10px; }
+    nav { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
+    .side-foot { display: none; }
+    main { padding: 16px; }
+    .search { width: 100%; }
+  }
+
+  .auth-overlay { position: fixed; inset: 0; background: rgba(15,61,40,.92); display: grid; place-items: center; z-index: 999; padding: 16px; }
+  .auth-overlay.hidden { display: none; }
+  .auth-box { background: #fff; border-radius: 14px; padding: 28px; width: 100%; max-width: 400px; box-shadow: 0 20px 50px rgba(0,0,0,.3); }
+  .auth-box h2 { font-size: 1.35rem; color: var(--brand-dark); margin-bottom: 4px; }
+  .auth-box p { font-size: .85rem; color: var(--muted); margin-bottom: 16px; }
+  .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 16px; }
+  .auth-err { color: var(--danger); background: var(--danger-bg); border: 1px solid #fecdca; padding: 8px 10px; border-radius: 7px; font-size: .84rem; display: none; margin-bottom: 10px; }
+  .user-chip { font-size: .8rem; background: var(--mint); color: var(--brand-dark); padding: 5px 10px; border-radius: 99px; font-weight: 600; white-space: nowrap; }
+  .staff-only {}
+
+  .hero-banner { position: relative; border-radius: 14px; overflow: hidden; margin-bottom: 18px; min-height: 140px; display: flex; align-items: flex-end; background: linear-gradient(120deg, #d7f0e1, #b7e3c9); border: 1px solid #b2dfc5; box-shadow: var(--shadow); }
+  .hero-banner::after { content: ""; position: absolute; inset: 0; background: transparent; }
+  .hero-content { position: relative; z-index: 1; padding: 20px 24px; color: #16442d; }
+  .hero-content h3 { font-size: 1.35rem; margin-bottom: 4px; color: #113a25; }
+  .hero-content p { font-size: .88rem; opacity: .92; }
+  .pcard-img { width: calc(100% + 32px); height: 135px; margin: -16px -16px 6px; object-fit: cover; display: block; background: linear-gradient(135deg, #d7efe2, #a7d9bf); }
+  .auth-overlay { background: linear-gradient(rgba(15,61,40,.78), rgba(15,61,40,.88)), url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat !important; }
+
+  /* Dark Mode */
+  body.dark { --bg: #0b1913; --panel: #12261e; --side: #0f3d28; --side-hover: #175438; --text: #e6f2ec; --muted: #94b3a4; --border: #204032; --mint: #1a3a2d; --mint-bd: #285743; --shadow: 0 4px 16px rgba(0,0,0,.35); }
+  body.dark th { background: #163026; } body.dark aside, body.dark nav button { color: #e8f5ee; border-color: rgba(255,255,255,.12); } body.dark .hero-banner { background: linear-gradient(120deg, #0f3d28, #247850); border-color: #204032; } body.dark .hero-content, body.dark .hero-content h3 { color: #fff; }
+  body.dark input, body.dark select, body.dark .search { background: #0f2019; color: var(--text); border-color: var(--border); }
+  body.dark .pill { background: #1a3329; color: var(--text); }
+  body.dark .pill.active { background: var(--brand); color: #fff; }
+  body.dark .kpi strong, body.dark .price { color: #6ee7b7; }
+  body.dark .auth-box { background: #12261e; color: var(--text); }
+
+  /* Low Stock Alert */
+  .low-alert { display: none; background: var(--warn-bg); color: var(--warn); border: 1px solid #fedf89; border-radius: 10px; padding: 12px 16px; margin-bottom: 18px; font-size: .88rem; font-weight: 500; }
+  .low-badge { display: inline-block; background: var(--warn-bg); color: var(--warn); border: 1px solid #fedf89; font-size: .7rem; font-weight: 700; padding: 1px 7px; border-radius: 99px; margin-left: 4px; }
+
+  /* Order Status Step Tracker */
+  .tracker { display: flex; align-items: center; gap: 4px; margin-top: 4px; font-size: .68rem; color: var(--muted); }
+  .t-step { padding: 1px 6px; border-radius: 99px; background: #e6eee8; color: #5b6e63; font-weight: 600; }
+  .t-step.done { background: var(--mint); color: var(--brand-dark); }
+  .t-step.final-ok { background: var(--blue-bg); color: var(--blue); }
+  .t-step.final-bad { background: var(--danger-bg); color: var(--danger); }
+  .chart-box { position: relative; height: 230px; }
+
+  .modal-bg { position: fixed; inset: 0; background: rgba(11,25,19,.7); display: none; place-items: center; z-index: 1000; padding: 16px; }
+  .modal-bg.open { display: grid; }
+  .modal-card { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 14px; padding: 22px; width: 100%; max-width: 440px; box-shadow: 0 20px 50px rgba(0,0,0,.35); max-height: 90vh; overflow-y: auto; }
+  .modal-card img { width: 100%; height: 180px; object-fit: cover; border-radius: 10px; margin-bottom: 12px; }
+  .care-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+  .care-item { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: .82rem; }
+  .care-item small { display: block; color: var(--muted); font-size: .7rem; text-transform: uppercase; }
+  .receipt-row { display: flex; justify-content: space-between; font-size: .86rem; padding: 6px 0; border-bottom: 1px dashed var(--border); gap: 8px; }
+  .pcard-img, .pcard h4 { cursor: pointer; }
+  .store-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  #store-sort { width: auto; min-width: 170px; padding: 6px 10px; font-size: .82rem; }
+  @media print {
+    body * { visibility: hidden !important; }
+    #receipt-modal, #receipt-modal * { visibility: visible !important; }
+    #receipt-modal { position: fixed; inset: 0; background: #fff !important; }
+    .no-print { display: none !important; }
+  }
+
+  /* gl-anim: smooth modern UI animations */
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.95) translateY(8px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @keyframes livePulse {
+    0% { box-shadow: 0 0 0 0 rgba(52,211,153,.55); }
+    70% { box-shadow: 0 0 0 8px rgba(52,211,153,0); }
+    100% { box-shadow: 0 0 0 0 rgba(52,211,153,0); }
+  }
+
+  .tab.active { animation: fadeSlideUp .32s cubic-bezier(.22,.61,.36,1) both; }
+  .dot { animation: livePulse 2s infinite; }
+
+  .kpi { transition: transform .22s ease, box-shadow .22s ease; animation: fadeSlideUp .4s ease both; }
+  .kpi:nth-child(2) { animation-delay: .05s; }
+  .kpi:nth-child(3) { animation-delay: .10s; }
+  .kpi:nth-child(4) { animation-delay: .15s; }
+  .kpi:nth-child(5) { animation-delay: .20s; }
+  .kpi:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(25,104,67,.12); }
+
+  .pcard { transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease; overflow: hidden; }
+  .pcard:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(25,104,67,.13); border-color: var(--mint-bd); }
+  .pcard-img { transition: transform .35s ease; }
+  .pcard:hover .pcard-img { transform: scale(1.05); }
+
+  button { transition: transform .12s ease, background .18s ease, box-shadow .18s ease; }
+  button:active { transform: scale(0.97); }
+  .toast.ok, .toast.err { animation: fadeSlideUp .25s ease both; }
+  .modal-bg.open .modal-card { animation: popIn .22s cubic-bezier(.22,.61,.36,1) both; }
+  .auth-box { animation: popIn .35s cubic-bezier(.22,.61,.36,1) both; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+
+  .tl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0; }
+  .tl-step { text-align: center; padding: 14px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); position: relative; transition: .25s; }
+  .tl-circle { width: 32px; height: 32px; border-radius: 50%; margin: 0 auto 8px; display: grid; place-items: center; font-weight: 700; font-size: .85rem; background: #dce5de; color: #5b6e63; }
+  .tl-step.done { border-color: var(--mint-bd); background: var(--mint); }
+  .tl-step.done .tl-circle { background: var(--brand); color: #fff; }
+  .tl-step.current { border-color: #f59e0b; background: var(--warn-bg); }
+  .tl-step.current .tl-circle { background: #f59e0b; color: #fff; animation: livePulse 2s infinite; }
+  .tl-step.bad { border-color: #fecdca; background: var(--danger-bg); }
+  .tl-step.bad .tl-circle { background: var(--danger); color: #fff; }
+  .tl-step small { display: block; font-size: .76rem; color: var(--muted); margin-top: 2px; }
+  @media (max-width: 600px) { .tl { grid-template-columns: 1fr; } }
+
+  /* gl-anim-v2: premium micro-interactions */
+  @keyframes shimmerSweep {
+    0% { left: -120%; }
+    100% { left: 160%; }
+  }
+  @keyframes gentleFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-7px) rotate(6deg); }
+  }
+  @keyframes badgeBounce {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.35); }
+    70% { transform: scale(0.92); }
+    100% { transform: scale(1); }
+  }
+  @keyframes rowFade {
+    from { opacity: 0; transform: translateX(-8px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes navSlide {
+    from { opacity: 0; transform: translateX(-6px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* Shimmer sweep on primary buttons */
+  button:not(.sec):not(.warn):not(.del):not(.pill):not(nav button) {
+    position: relative;
+    overflow: hidden;
+  }
+  button:not(.sec):not(.warn):not(.del):not(.pill):not(nav button)::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,.28), transparent);
+    transform: skewX(-20deg);
+    pointer-events: none;
+  }
+  button:not(.sec):not(.warn):not(.del):not(.pill):not(nav button):hover::after {
+    animation: shimmerSweep .75s ease forwards;
+  }
+
+  /* Floating botanical accents in hero banner */
+  .hero-leaf {
+    position: absolute;
+    font-size: 2rem;
+    opacity: .22;
+    pointer-events: none;
+    animation: gentleFloat 4.5s ease-in-out infinite;
+    z-index: 0;
+  }
+  .hero-leaf.l1 { right: 28px; top: 18px; animation-delay: 0s; }
+  .hero-leaf.l2 { right: 92px; bottom: 16px; font-size: 1.5rem; animation-delay: 1.4s; }
+  .hero-leaf.l3 { right: 150px; top: 28px; font-size: 1.3rem; animation-delay: 2.3s; }
+
+  /* Gentle logo sway on hover */
+  .logo-icon { transition: transform .35s cubic-bezier(.22,.61,.36,1); }
+  .logo:hover .logo-icon { transform: rotate(-10deg) scale(1.08); }
+
+  /* Sidebar active indicator */
+  nav button { transition: background .2s ease, transform .15s ease, color .2s ease; }
+  nav button:hover { transform: translateX(3px); }
+  nav button.active { animation: navSlide .25s ease both; }
+
+  /* Cart badge bounce */
+  .cart-bounce { animation: badgeBounce .38s ease; }
+
+  /* Smooth table rows */
+  tbody tr { animation: rowFade .28s ease both; transition: background .15s ease; }
+  tbody tr:hover { background: rgba(35,134,89,.05); }
+  body.dark tbody tr:hover { background: rgba(110,231,183,.06); }
+
+  /* Smooth card border highlight */
+  .card { transition: box-shadow .25s ease, border-color .25s ease; }
+  .card:hover { border-color: var(--mint-bd); }
+
+  .prof-cover { height: 100px; background: linear-gradient(120deg, #b8e6cb, #78c99d); position: relative; overflow: hidden; }
+  body.dark .prof-cover { background: linear-gradient(120deg, #175438, #0f3d28); }
+  .prof-card { padding: 0 0 20px !important; overflow: hidden; }
+  .prof-head { padding: 0 22px; display: flex; align-items: flex-end; gap: 16px; margin-top: -36px; position: relative; z-index: 2; flex-wrap: wrap; }
+  .prof-ring { width: 78px; height: 78px; border-radius: 50%; background: var(--brand); color: #fff; border: 4px solid var(--panel); display: grid; place-items: center; font-size: 1.7rem; font-weight: 800; box-shadow: 0 6px 16px rgba(0,0,0,.15); background-size: cover; background-position: center; overflow: hidden; }
+  .prof-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 10px; padding: 18px 22px 0; }
+  .pstat { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+  .pstat small { display: block; font-size: .7rem; color: var(--muted); text-transform: uppercase; font-weight: 600; }
+  .pstat strong { font-size: 1.35rem; color: var(--brand-dark); }
+  body.dark .pstat strong { color: #6ee7b7; }
+  .pw-meter { height: 6px; border-radius: 99px; background: var(--border); overflow: hidden; margin-top: -4px; }
+  .pw-meter div { height: 100%; width: 0; transition: width .25s ease, background .25s ease; }
+</style>
+</head>
+<body>
+<div id="auth-overlay" class="auth-overlay">
+  <div class="auth-box">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+      <div style="width:40px;height:40px;border-radius:11px;background:#1b6b46;display:grid;place-items:center;flex-shrink:0;">
+        <svg width="24" height="24" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 44C14 25 27 14 48 14C48 35 37 48 18 48" fill="#6ee7b7"/><path d="M15 47L41 21" stroke="#0f3d28" stroke-width="4.5" stroke-linecap="round"/></svg>
+      </div>
+      <h2 style="margin:0;">GreenLeaf Nursery</h2>
+    </div>
+    <p>Sign in to manage inventory or reserve plants.</p>
+    <div class="auth-tabs">
+      <button type="button" id="mode-login" class="pill active" onclick="setAuthMode('login')">Sign In</button>
+      <button type="button" id="mode-reg" class="pill" onclick="setAuthMode('register')">Create Account</button>
+    </div>
+    <div id="auth-err" class="auth-err"></div>
+    <form id="auth-form">
+      <input id="auth-name" placeholder="Full name" style="display:none" />
+      <input id="auth-email" type="email" placeholder="Email address" required />
+      <input id="auth-pass" type="password" placeholder="Password (8+ chars for signup)" required />
+      <button type="submit" id="auth-submit">Sign In</button>
+    </form>
+  </div>
+</div>
+<aside>
+  <div class="logo">
+    <div class="logo-icon"><svg width="22" height="22" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M14 44C14 25 27 14 48 14C48 35 37 48 18 48" fill="#6ee7b7"/><path d="M15 47L41 21" stroke="#0f3d28" stroke-width="4.5" stroke-linecap="round"/></svg></div>
+    <div><h1>GreenLeaf Nursery</h1><small>Inventory &amp; Reservations</small></div>
+  </div>
+  <nav>
+    <button class="active" data-tab="overview">Overview</button>
+    <button data-tab="store">Customer Store <span id="cart-badge" class="cart-pill" style="display:none">0</span></button>
+    <button class="staff-only" data-tab="inventory">Staff Inventory</button>
+    <button data-tab="reservations">Reservations</button>
+    <button data-tab="track">Track Order</button>
+    <button class="staff-only" data-tab="history">Audit History</button>
+    <button data-tab="profile">My Profile</button>
+  </nav>
+  <div class="side-foot"><span class="dot"></span> Live AWS EC2 &bull; DynamoDB</div>
+</aside>
+
+<div class="wrap">
+  <header>
+    <h2 id="page-title">Overview</h2>
+    <div class="hdr-actions">
+      <input id="global-search" class="search" placeholder="Search plants or customers..." oninput="renderAll()" />
+      <span id="user-chip" class="user-chip" style="cursor:pointer;" onclick="switchTab('profile')" style="display:none"></span><button id="theme-btn" class="sec auto" onclick="toggleTheme()" title="Toggle Dark/Light Mode">Dark</button><button class="sec auto" onclick="loadAll()">Refresh</button><button id="logout-btn" class="del auto" style="display:none" onclick="doLogout()">Logout</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="toast" class="toast"></div>
+
+    <!-- OVERVIEW -->
+    <section id="tab-overview" class="tab active">
+      <div class="kpis">
+        <div class="kpi"><small>Plant Varieties</small><strong id="kpi-vars">0</strong><span>Tracked SKUs</span></div>
+        <div class="kpi"><small>Total Stock</small><strong id="kpi-total">0</strong><span>Pots in nursery</span></div>
+        <div class="kpi"><small>Available Now</small><strong id="kpi-avail">0</strong><span>Ready to reserve</span></div>
+        <div class="kpi"><small>Reserved</small><strong id="kpi-res">0</strong><span>Held for orders</span></div>
+        <div class="kpi"><small>Inventory Value</small><strong id="kpi-val">₹0</strong><span>Total catalog value</span></div>
+      </div>
+
+      <div id="low-alert" class="low-alert"></div>
+      <div class="two-col" style="margin-bottom:20px;">
+        <div class="card" style="margin-bottom:0;">
+          <h3>Stock Distribution (by Plant)</h3>
+          <div class="chart-box"><canvas id="stock-chart"></canvas></div>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <h3>Orders by Status</h3>
+          <div class="chart-box"><canvas id="orders-chart"></canvas></div>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3>Stock Availability Breakdown</h3>
+          <div id="stock-bars"></div>
+        </div>
+        <div class="card">
+          <h3>Quick Actions</h3>
+          <div style="display:grid; gap:10px;">
+            <button onclick="switchTab('store')">Open Customer Store &amp; Multi-Item Cart</button>
+            <button class="sec staff-only" onclick="switchTab('inventory')">Add Plant or Adjust Stock</button>
+            <button class="sec" onclick="switchTab('reservations')">Manage Pickup &amp; Delivery</button>
+            <button class="sec staff-only" onclick="switchTab('history')">View Stock Audit History</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUSTOMER STORE -->
+    <section id="tab-store" class="tab">
+      <div class="hero-banner">
+        <span class="hero-leaf l1">🌿</span><span class="hero-leaf l2">🍃</span><span class="hero-leaf l3">🌸</span>
+        <div class="hero-content">
+          <h3>Fresh Plants, Reserved Instantly</h3>
+          <p>Browse live nursery stock and reserve multiple plants together in one atomic transaction.</p>
+        </div>
+      </div>
+      <div class="two-col" style="grid-template-columns: 2fr 1fr; align-items: start;">
+        <div>
+          <div class="store-toolbar">
+            <div id="cat-pills" class="filters"></div>
+            <select id="store-sort" onchange="renderAll()">
+              <option value="default">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="avail-desc">Most Available</option>
+            </select>
+          </div>
+          <div class="store-grid" id="store-grid"></div>
+        </div>
+        <div class="card">
+          <h3>Reservation Cart <small style="color:var(--muted);font-weight:500;">Atomic Txn</small></h3>
+          <div id="cart-items" class="empty">Add one or more plants to reserve together in a single DynamoDB transaction.</div>
+          <form id="cart-form" style="margin-top:12px;">
+            <input id="cart-customer" placeholder="Customer name" required />
+            <button type="submit">Reserve Cart Together</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAFF INVENTORY -->
+    <section id="tab-inventory" class="tab">
+      <div class="two-col">
+        <div class="card">
+          <h3>Add New Plant</h3>
+          <form id="add-plant-form">
+            <input name="name" placeholder="Plant name (e.g. Tulsi)" required />
+            <input name="category" placeholder="Category (e.g. Herb)" required />
+            <div class="row">
+              <input name="quantity" type="number" min="0" placeholder="Quantity" required />
+              <input name="price" type="number" min="0" step="0.01" placeholder="Price (₹)" required />
+            </div>
+            <button type="submit">Add Plant</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Adjust Stock (Audit Logged)</h3>
+          <form id="adjust-form">
+            <select name="plant_id" id="adj-plant" required></select>
+            <input name="change" type="number" placeholder="Change (+5 to add, -2 to remove)" required />
+            <input name="reason" placeholder="Reason (e.g. New delivery / Damaged)" required />
+            <button type="submit">Update Stock</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>All Plants</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Total</th><th>Available</th><th>Reserved</th><th>Value</th><th>Action</th></tr></thead>
+            <tbody id="plants-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESERVATIONS -->
+    <section id="tab-reservations" class="tab">
+      <div class="card">
+        <h3>
+          Orders &amp; Reservations
+          <div class="filters" id="res-filters">
+            <button class="pill active" data-st="ALL">All</button>
+            <button class="pill" data-st="ACTIVE">Active</button>
+            <button class="pill" data-st="PICKED_UP">Picked Up</button>
+            <button class="pill" data-st="DELIVERED">Delivered</button>
+            <button class="pill" data-st="CANCELLED">Cancelled</button>
+            <button class="pill" data-st="EXPIRED">Expired</button>
+          </div>
+        </h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Customer</th><th>Date &amp; Time</th><th>Status</th><th>Items</th><th>Actions</th></tr></thead>
+            <tbody id="res-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUDIT HISTORY -->
+    <section id="tab-history" class="tab">
+      <div class="card">
+        <h3>Stock Change History (DynamoDB Audit Log)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Time (UTC)</th><th>Action</th><th>Qty Change</th><th>Avail After</th><th>Reason</th></tr></thead>
+            <tbody id="hist-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- MY PROFILE -->
+    <section id="tab-profile" class="tab">
+      <div class="card prof-card">
+        <div class="prof-cover"><span class="hero-leaf l1">🌿</span><span class="hero-leaf l2">🍃</span></div>
+        <div class="prof-head">
+          <label style="cursor:pointer;position:relative;display:inline-block;" title="Click to upload profile photo">
+            <div id="prof-avatar" class="prof-ring">U</div>
+            <span style="position:absolute;right:0;bottom:0;background:var(--panel);border:1px solid var(--border);border-radius:50%;width:27px;height:27px;display:grid;place-items:center;font-size:.8rem;box-shadow:0 2px 6px rgba(0,0,0,.15);">📷</span>
+            <input id="avatar-input" type="file" accept="image/*" style="display:none" onchange="uploadAvatar(this)" />
+          </label>
+          <div style="padding-bottom:6px;min-width:0;">
+            <h3 id="prof-name" style="margin-bottom:2px;font-size:1.25rem;">User</h3>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <span id="prof-email" style="color:var(--muted);font-size:.86rem;word-break:break-all;">-</span>
+              <span id="prof-role" class="badge">customer</span>
+            </div>
+          </div>
+        </div>
+        <div class="prof-stats">
+          <div class="pstat"><small id="ps-l1">Total Orders</small><strong id="ps-total">0</strong></div>
+          <div class="pstat"><small id="ps-l2">Active</small><strong id="ps-active">0</strong></div>
+          <div class="pstat"><small id="ps-l3">Completed</small><strong id="ps-done">0</strong></div>
+          <div class="pstat"><small id="ps-l4">Total Spent</small><strong id="ps-spent">₹0</strong></div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>Account Details</h3>
+          <form id="profile-form">
+            <input id="prof-input-name" placeholder="Full name" required />
+            <input id="prof-input-phone" placeholder="Phone number (optional)" />
+            <input id="prof-input-addr" placeholder="Delivery address (optional)" />
+            <button type="submit">Save Profile</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Security &amp; Password</h3>
+          <form id="password-form">
+            <input id="pw-current" type="password" placeholder="Current password" required />
+            <input id="pw-new" type="password" placeholder="New password (8+ chars)" oninput="checkPwStrength(this.value)" required />
+            <div class="pw-meter"><div id="pw-bar"></div></div>
+            <small id="pw-label" style="color:var(--muted);font-size:.76rem;margin-top:-4px;">Enter a strong password</small>
+            <button type="submit">Update Password</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 id="prof-recent-title">Recent Activity</h3>
+        <div id="prof-recent"></div>
+      </div>
+    </section>
+
+    <!-- TRACK ORDER -->
+    <section id="tab-track" class="tab">
+      <div class="card">
+        <h3>Track Your Order</h3>
+        <form id="track-form" style="grid-template-columns: 1fr auto; align-items: center;">
+          <input id="track-input" placeholder="Enter your Order / Reservation ID" required />
+          <button type="submit" class="auto">Track Order</button>
+        </form>
+        <div id="track-quick" style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;"></div>
+      </div>
+      <div id="track-result" class="card" style="display:none;"></div>
+    </section>
+  </main>
+</div>
+
+<script>
+let plants = [], reservations = [], historyLog = [], cart = [], resFilter = "ALL";
+const titles = { overview:"Overview", store:"Customer Store", inventory:"Staff Inventory", reservations:"Reservations", track:"Track Order", history:"Audit History", profile:"My Profile" };
+const toastEl = document.getElementById("toast");
+
+function plantPhoto(name, cat = "") {
+  const s = (name + " " + cat).toLowerCase();
+  if (s.includes("rose")) return "/static/images/rose.jpg";
+  if (s.includes("sunflower")) return "/static/images/sunflower.jpg";
+  if (s.includes("lotus")) return "/static/images/lotus.jpg";
+  if (s.includes("hibiscus")) return "/static/images/hibiscus.jpg";
+  if (s.includes("aloe") || s.includes("succulent") || s.includes("cactus")) return "/static/images/aloe.jpg";
+  if (s.includes("snake") || s.includes("indoor")) return "/static/images/snake.jpg";
+  if (s.includes("bonsai") || s.includes("jade") || s.includes("tree")) return "/static/images/bonsai.jpg";
+  if (s.includes("tulsi") || s.includes("herb") || s.includes("basil") || s.includes("mint")) return "/static/images/tulsi.jpg";
+  return "/static/images/rose.jpg";
+}
+function plantIcon(name, cat = "") {
+  const s = (name + " " + cat).toLowerCase();
+  if (s.includes("rose")) return "🌹";
+  if (s.includes("sunflower")) return "🌻";
+  if (s.includes("tulip")) return "🌷";
+  if (s.includes("lotus")) return "🪷";
+  if (s.includes("hibiscus")) return "🌺";
+  if (s.includes("lavender") || s.includes("orchid")) return "🪻";
+  if (s.includes("daisy") || s.includes("jasmine") || s.includes("marigold") || s.includes("lily")) return "🌼";
+  if (s.includes("cactus") || s.includes("succulent") || s.includes("aloe")) return "🌵";
+  if (s.includes("herb") || s.includes("tulsi") || s.includes("mint") || s.includes("basil")) return "🌿";
+  if (s.includes("tree") || s.includes("bonsai") || s.includes("palm")) return "🌳";
+  if (s.includes("flower")) return "🌸";
+  return "🪴";
+}
+function showMsg(msg, isErr = false) {
+  toastEl.textContent = msg;
+  toastEl.className = "toast " + (isErr ? "err" : "ok");
+  setTimeout(() => { toastEl.className = "toast"; }, 5000);
+}
+
+function switchTab(name) {
+  if ((name === "inventory" || name === "history") && !(currentUser && currentUser.role === "staff")) {
+    name = "store";
+  }
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-" + name).classList.add("active");
+  document.querySelector(`nav button[data-tab="${name}"]`).classList.add("active");
+  document.getElementById("page-title").textContent = titles[name] || name;
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+document.querySelectorAll("#res-filters .pill").forEach(p => p.onclick = () => {
+  document.querySelectorAll("#res-filters .pill").forEach(x => x.classList.remove("active"));
+  p.classList.add("active");
+  resFilter = p.dataset.st;
+  renderReservations();
+});
+
+async function api(url, opts = {}) {
+  const res = await fetch(url, { headers: { "Content-Type": "application/json" }, ...opts });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || "Request failed");
+  return data;
+}
+
+async function loadAll() {
+  try {
+    const [p, r, h] = await Promise.all([
+      api("/api/plants"),
+      api("/api/reservations?limit=50"),
+      api("/api/history").catch(() => null)
+    ]);
+    plants = Array.isArray(p) ? p : [];
+    reservations = r.reservations || [];
+    historyLog = Array.isArray(h) ? h : [];
+    renderAll();
+  } catch (e) { showMsg(e.message, true); }
+}
+
+
+let stockChart = null, ordersChart = null, catFilter = "ALL";
+
+function toggleTheme() {
+  const isDark = document.body.classList.toggle("dark");
+  localStorage.setItem("gl_theme", isDark ? "dark" : "light");
+  const btn = document.getElementById("theme-btn");
+  if (btn) btn.textContent = isDark ? "Light" : "Dark";
+  renderCharts();
+}
+if (localStorage.getItem("gl_theme") === "dark") {
+  document.body.classList.add("dark");
+  window.addEventListener("DOMContentLoaded", () => {
+    const btn = document.getElementById("theme-btn");
+    if (btn) btn.textContent = "Light";
+  });
+}
+
+function renderCharts() {
+  if (typeof Chart === "undefined") return;
+  const isDark = document.body.classList.contains("dark");
+  const textCol = isDark ? "#cfe8da" : "#3a4d42";
+
+  const sc = document.getElementById("stock-chart");
+  if (sc) {
+    if (stockChart) stockChart.destroy();
+    const palette = ["#1b6b46","#34d399","#f59e0b","#3b82f6","#ec4899","#8b5cf6","#14b8a6","#f97316"];
+    stockChart = new Chart(sc, {
+      type: "doughnut",
+      data: {
+        labels: plants.map(p => p.name),
+        datasets: [{ data: plants.map(p => Number(p.available_stock || 0)), backgroundColor: palette, borderWidth: 0 }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom", labels: { color: textCol, boxWidth: 12 } } } }
+    });
+  }
+
+  const oc = document.getElementById("orders-chart");
+  if (oc) {
+    if (ordersChart) ordersChart.destroy();
+    const counts = { ACTIVE: 0, PICKED_UP: 0, DELIVERED: 0, CANCELLED: 0, EXPIRED: 0 };
+    reservations.forEach(r => {
+      let s = r.status || "ACTIVE";
+      if (s === "RESERVED") s = "ACTIVE";
+      if (counts[s] !== undefined) counts[s]++;
+    });
+    ordersChart = new Chart(oc, {
+      type: "bar",
+      data: {
+        labels: ["Active", "Picked Up", "Delivered", "Cancelled", "Expired"],
+        datasets: [{ label: "Orders", data: Object.values(counts), backgroundColor: ["#f59e0b","#3b82f6","#1b6b46","#ef4444","#94a3b8"], borderRadius: 6 }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: textCol }, grid: { display: false } }, y: { beginAtZero: true, ticks: { stepSize: 1, color: textCol }, grid: { color: isDark ? "#204032" : "#e6eee8" } } } }
+    });
+  }
+}
+
+function statusTrackerHtml(st) {
+  const s = (st === "RESERVED") ? "ACTIVE" : st;
+  if (s === "CANCELLED" || s === "EXPIRED") {
+    return `<div class="tracker"><span class="t-step done">Reserved</span> → <span class="t-step final-bad">${s === "EXPIRED" ? "Expired" : "Cancelled"}</span></div>`;
+  }
+  const doneFinal = (s === "PICKED_UP" || s === "DELIVERED");
+  return `<div class="tracker"><span class="t-step done">Reserved</span> → <span class="t-step ${doneFinal ? "final-ok" : ""}">${doneFinal ? (s === "PICKED_UP" ? "Picked Up" : "Delivered") : "Pending Pickup"}</span></div>`;
+}
+
+function setCatFilter(c) {
+  catFilter = c;
+  renderAll();
+}
+
+
+function careTips(name, cat = "") {
+  const s = (name + " " + cat).toLowerCase();
+  if (s.includes("rose")) return { sun: "Full sun (6+ hrs)", water: "Every 2-3 days", place: "Outdoor / Balcony", soil: "Well-drained loamy soil", tip: "Prune dead blooms regularly to encourage fresh flowering." };
+  if (s.includes("sunflower")) return { sun: "Direct full sun", water: "Every 1-2 days", place: "Outdoor", soil: "Nutrient-rich soil", tip: "Turn the pot occasionally for even stem growth." };
+  if (s.includes("cactus") || s.includes("succulent") || s.includes("aloe")) return { sun: "Bright indirect / sun", water: "Every 10-14 days", place: "Indoor / Window", soil: "Sandy cactus mix", tip: "Avoid overwatering—let soil dry completely between waterings." };
+  if (s.includes("herb") || s.includes("tulsi") || s.includes("mint") || s.includes("basil")) return { sun: "Partial to full sun", water: "Daily light watering", place: "Kitchen / Balcony", soil: "Moist fertile soil", tip: "Pinch top leaves often to keep the plant bushy." };
+  if (s.includes("lotus")) return { sun: "Full sun (5+ hrs)", water: "Keep submerged", place: "Outdoor pond/tub", soil: "Heavy clay soil", tip: "Use a wide shallow container without drainage holes." };
+  return { sun: "Bright indirect light", water: "2-3 times a week", place: "Indoor / Balcony", soil: "Balanced potting mix", tip: "Check the top inch of soil before watering." };
+}
+
+function openCare(id) {
+  const p = plants.find(x => x.plant_id === id);
+  if (!p) return;
+  const c = careTips(p.name, p.category);
+  document.getElementById("care-body").innerHTML = `
+    <img src="${plantPhoto(p.name, p.category)}" alt="${p.name}" onerror="this.style.display='none'" />
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+      <h3>${plantIcon(p.name, p.category)} ${p.name}</h3>
+      <span class="price">₹${p.price}</span>
+    </div>
+    <p style="font-size:.82rem;color:var(--muted);margin-top:2px;">${p.category} &bull; ${p.available_stock} pots available</p>
+    <div class="care-grid">
+      <div class="care-item"><small>Sunlight</small>${c.sun}</div>
+      <div class="care-item"><small>Watering</small>${c.water}</div>
+      <div class="care-item"><small>Placement</small>${c.place}</div>
+      <div class="care-item"><small>Soil</small>${c.soil}</div>
+    </div>
+    <p style="font-size:.84rem;margin-bottom:14px;"><strong>Tip:</strong> ${c.tip}</p>
+    <div style="display:flex;gap:8px;">
+      <button ${Number(p.available_stock)<1?'disabled':''} onclick="addToCart('${p.plant_id}');document.getElementById('care-modal').classList.remove('open');">+ Add to Cart</button>
+      <button class="sec" onclick="document.getElementById('care-modal').classList.remove('open')">Close</button>
+    </div>`;
+  document.getElementById("care-modal").classList.add("open");
+}
+
+function openReceipt(id) {
+  const r = reservations.find(x => x.reservation_id === id);
+  if (!r) return;
+  const rawDt = r.created_at || r.timestamp || "";
+  const dt = rawDt ? new Date(rawDt).toLocaleString("en-IN", { day:"2-digit", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit", hour12:true }) : "-";
+  let total = 0;
+  const rows = (r.items || []).map(i => {
+    const match = plants.find(p => p.plant_id === i.plant_id || p.name === i.name);
+    const unit = Number(i.price ?? (match ? match.price : 0));
+    const sub = unit * Number(i.quantity || 0);
+    total += sub;
+    return `<div class="receipt-row"><span>${i.name || i.plant_id} &times; ${i.quantity}</span><span>${unit ? "₹" + sub.toFixed(0) : "-"}</span></div>`;
+  }).join("");
+  document.getElementById("receipt-body").innerHTML = `
+    <div style="text-align:center;margin-bottom:14px;">
+      <h3 style="color:var(--brand-dark);">GreenLeaf Nursery</h3>
+      <small style="color:var(--muted);">Order Reservation Receipt</small>
+    </div>
+    <div class="receipt-row"><span><strong>Order ID</strong></span><span style="font-size:.75rem;">${r.reservation_id}</span></div>
+    <div class="receipt-row"><span><strong>Customer</strong></span><span>${r.customer_name || "-"}</span></div>
+    <div class="receipt-row"><span><strong>Date &amp; Time</strong></span><span>${dt}</span></div>
+    <div class="receipt-row"><span><strong>Status</strong></span><span><span class="badge ${r.status||'ACTIVE'}">${r.status||'ACTIVE'}</span></span></div>
+    <div style="margin:12px 0 4px;font-size:.76rem;color:var(--muted);text-transform:uppercase;font-weight:700;">Items</div>
+    ${rows}
+    <div class="receipt-row" style="border:none;font-weight:700;font-size:1rem;margin-top:6px;"><span>Estimated Total</span><span>₹${total.toFixed(0)}</span></div>
+    <div class="no-print" style="display:flex;gap:8px;margin-top:16px;">
+      <button onclick="window.print()">Print / Save PDF</button>
+      <button class="sec" onclick="document.getElementById('receipt-modal').classList.remove('open')">Close</button>
+    </div>`;
+  document.getElementById("receipt-modal").classList.add("open");
+}
+
+
+
+function paintAvatar() {
+  const av = document.getElementById("prof-avatar");
+  if (!av || !currentUser) return;
+  if (currentUser.avatar) {
+    av.style.backgroundImage = `url('${currentUser.avatar}')`;
+    av.textContent = "";
+  } else {
+    av.style.backgroundImage = "";
+    av.textContent = (currentUser.name || "U").split(" ").map(w => w[0]).join("").slice(0,2).toUpperCase();
+  }
+}
+function uploadAvatar(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = async () => {
+      const canvas = document.createElement("canvas");
+      const size = 200;
+      canvas.width = size; canvas.height = size;
+      const ctx = canvas.getContext("2d");
+      const minSide = Math.min(img.width, img.height);
+      const sx = (img.width - minSide) / 2, sy = (img.height - minSide) / 2;
+      ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+      const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+      try {
+        const res = await api("/api/auth/avatar", { method: "PUT", body: JSON.stringify({ avatar: dataUrl }) });
+        currentUser = res.user;
+        paintAvatar();
+        showMsg("Profile photo updated!");
+      } catch (err) { showMsg(err.message, true); }
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function renderProfile() {
+  if (!currentUser) return;
+  const initials = (currentUser.name || "U").split(" ").map(w => w[0]).join("").slice(0,2).toUpperCase();
+  const av = document.getElementById("prof-avatar");
+  if (!av) return;
+  paintAvatar();
+  document.getElementById("prof-name").textContent = currentUser.name;
+  document.getElementById("prof-email").textContent = currentUser.email;
+  document.getElementById("prof-role").textContent = currentUser.role;
+  document.getElementById("prof-input-name").value = currentUser.name;
+  if (document.getElementById("prof-orders")) document.getElementById("prof-orders").textContent = `${reservations.length} reservation${reservations.length === 1 ? "" : "s"}`;
+}
+document.getElementById("profile-form").onsubmit = async e => {
+  e.preventDefault();
+  try {
+    const data = await api("/api/auth/profile", { method: "PUT", body: JSON.stringify({ name: document.getElementById("prof-input-name").value.trim(), phone: document.getElementById("prof-input-phone").value.trim(), address: document.getElementById("prof-input-addr").value.trim() }) });
+    currentUser = data.user;
+    document.getElementById("user-chip").textContent = `${currentUser.name} (${currentUser.role})`;
+    renderProfile();
+    showMsg("Profile updated!");
+  } catch (err) { showMsg(err.message, true); }
+};
+document.getElementById("password-form").onsubmit = async e => {
+  e.preventDefault();
+  try {
+    await api("/api/auth/change-password", { method: "POST", body: JSON.stringify({
+      current_password: document.getElementById("pw-current").value,
+      new_password: document.getElementById("pw-new").value
+    })});
+    e.target.reset();
+    showMsg("Password changed successfully!");
+  } catch (err) { showMsg(err.message, true); }
+};
+
+
+function quickTrack(id) {
+  document.getElementById("track-input").value = id;
+  switchTab("track");
+  runTrack(id);
+}
+
+async function runTrack(id) {
+  const box = document.getElementById("track-result");
+  try {
+    const data = await api(`/api/reservations/${encodeURIComponent(id.trim())}/track`);
+    const r = data.reservation;
+    const st = (r.status || "ACTIVE") === "RESERVED" ? "ACTIVE" : (r.status || "ACTIVE");
+    const isBad = st === "CANCELLED" || st === "EXPIRED";
+    const isDone = st === "PICKED_UP" || st === "DELIVERED";
+    const rawDt = r.created_at || r.timestamp || "";
+    const dt = rawDt ? new Date(rawDt).toLocaleString("en-IN", { day:"2-digit", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit", hour12:true }) : "-";
+    let expiryText = "";
+    if (st === "ACTIVE" && r.expires_at) {
+      const mins = Math.max(0, Math.round((new Date(r.expires_at) - Date.now()) / 60000));
+      expiryText = mins > 0 ? `Expires in ~${mins} min` : "Expiring shortly";
+    }
+    const items = (r.items || []).map(i => `<div class="receipt-row"><span>${plantIcon(i.name||"")} <strong>${i.name || i.plant_id}</strong> &times; ${i.quantity}</span></div>`).join("");
+    box.style.display = "block";
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div>
+          <h3 style="margin-bottom:2px;">Order for ${r.customer_name || "-"}</h3>
+          <small style="color:var(--muted);">ID: ${r.reservation_id} &bull; ${dt}</small>
+        </div>
+        <span class="badge ${st}">${st}</span>
+      </div>
+      ${expiryText ? `<p style="margin-top:8px;color:var(--warn);font-size:.85rem;font-weight:600;">${expiryText}</p>` : ""}
+      <div class="tl">
+        <div class="tl-step done"><div class="tl-circle">1</div><strong>Order Reserved</strong><small>Confirmed via DynamoDB</small></div>
+        <div class="tl-step ${isBad ? 'bad' : (isDone ? 'done' : 'current')}"><div class="tl-circle">${isBad ? '!' : '2'}</div><strong>${isBad ? (st==='EXPIRED'?'Expired':'Cancelled') : 'Ready for Pickup'}</strong><small>${isBad ? 'Stock returned to inventory' : 'Reserved at nursery'}</small></div>
+        <div class="tl-step ${isDone ? 'done' : ''}"><div class="tl-circle">3</div><strong>${st==='DELIVERED'?'Delivered':(st==='PICKED_UP'?'Picked Up':'Fulfillment')}</strong><small>${isDone ? 'Completed' : 'Pending pickup/delivery'}</small></div>
+      </div>
+      <div style="margin-top:10px;">
+        <strong style="font-size:.85rem;">Reserved Items</strong>
+        ${items}
+      </div>
+      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="sec auto" onclick="openReceipt('${r.reservation_id}')">View Receipt</button>
+      </div>`;
+  } catch (err) {
+    box.style.display = "block";
+    box.innerHTML = `<div style="color:var(--danger);font-weight:600;">${err.message}</div>`;
+  }
+}
+
+document.getElementById("track-form").onsubmit = e => {
+  e.preventDefault();
+  runTrack(document.getElementById("track-input").value);
+};
+
+function renderTrackQuick() {
+  const q = document.getElementById("track-quick");
+  if (!q) return;
+  q.innerHTML = reservations.slice(0, 5).map(r =>
+    `<button type="button" class="pill" onclick="quickTrack('${r.reservation_id}')">${r.customer_name || 'Order'} (${r.status || 'ACTIVE'})</button>`
+  ).join("");
+}
+
+
+function animateNumber(el, target, prefix = "", useLocale = false) {
+  if (!el) return;
+  const start = 0, dur = 520, t0 = performance.now();
+  function tick(now) {
+    const p = Math.min(1, (now - t0) / dur);
+    const eased = 1 - Math.pow(1 - p, 3);
+    const val = Math.round(start + (target - start) * eased);
+    el.textContent = prefix + (useLocale ? val.toLocaleString("en-IN") : val);
+    if (p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+function renderAll() {
+  const q = document.getElementById("global-search").value.toLowerCase().trim();
+  let total = 0, avail = 0, reserved = 0, val = 0;
+  plants.forEach(p => {
+    const t = Number(p.total_stock || 0);
+    total += t;
+    avail += Number(p.available_stock || 0);
+    reserved += Number(p.reserved_stock || 0);
+    val += t * Number(p.price || 0);
+  });
+  animateNumber(document.getElementById("kpi-vars"), plants.length);
+  animateNumber(document.getElementById("kpi-total"), total);
+  animateNumber(document.getElementById("kpi-avail"), avail);
+  animateNumber(document.getElementById("kpi-res"), reserved);
+  animateNumber(document.getElementById("kpi-val"), Math.round(val), "₹", true);
+  const lowList = plants.filter(p => Number(p.available_stock || 0) <= 5);
+  const lowEl = document.getElementById("low-alert");
+  if (lowEl) {
+    if (lowList.length) {
+      lowEl.style.display = "block";
+      lowEl.textContent = "Low Stock Alert (<=5 pots left): " + lowList.map(p => `${p.name} (${p.available_stock})`).join(", ");
+    } else {
+      lowEl.style.display = "none";
+    }
+  }
+  renderCharts();
+
+  // Stock bars
+  document.getElementById("stock-bars").innerHTML = plants.length ? plants.map(p => {
+    const t = Math.max(Number(p.total_stock || 0), 1);
+    const ap = (Number(p.available_stock || 0) / t) * 100;
+    const rp = (Number(p.reserved_stock || 0) / t) * 100;
+    return `<div class="bar-row">
+      <div class="bar-lbl">${plantIcon(p.name, p.category)} <strong>${p.name}</strong><span>${p.available_stock} avail / ${p.reserved_stock} res</span></div>
+      <div class="bar-track"><div class="bar-avail" style="width:${ap}%"></div><div class="bar-res" style="width:${rp}%"></div></div>
+    </div>`;
+  }).join("") : `<div class="empty">No plants yet.</div>`;
+
+  // Filter plants
+  const fp = plants.filter(p => !q || (p.name + " " + p.category).toLowerCase().includes(q));
+
+  // Inventory table
+  document.getElementById("plants-body").innerHTML = fp.length ? fp.map(p => {
+    const v = Number(p.total_stock || 0) * Number(p.price || 0);
+    return `<tr><td>${plantIcon(p.name, p.category)} <strong>${p.name}</strong></td><td>${p.category}</td><td>₹${p.price}</td><td>${p.total_stock}</td><td>${p.available_stock}</td><td>${p.reserved_stock}</td><td>₹${v.toFixed(0)}</td><td><button class="del sm" onclick="deletePlant('${p.plant_id}','${p.name.replace(/'/g,'')}')">Delete</button></td></tr>`;
+  }).join("") : `<tr><td colspan="8" class="empty">No matching plants</td></tr>`;
+
+  // Adjust select
+  document.getElementById("adj-plant").innerHTML = plants.map(p => `<option value="${p.plant_id}">${plantIcon(p.name, p.category)} ${p.name} (avail: ${p.available_stock})</option>`).join("");
+
+  // Store grid
+  const cats = ["ALL", ...new Set(plants.map(p => (p.category || "Other").trim()))];
+  const cpEl = document.getElementById("cat-pills");
+  if (cpEl) {
+    cpEl.innerHTML = cats.map(c => `<button type="button" class="pill ${catFilter === c ? "active" : ""}" onclick="setCatFilter('${c.replace(/'/g,"")}')">${c === "ALL" ? "All Categories" : c}</button>`).join("");
+  }
+  const sortEl = document.getElementById("store-sort");
+  const sortMode = sortEl ? sortEl.value : "default";
+  const sp = fp.filter(p => catFilter === "ALL" || (p.category || "Other").trim() === catFilter).slice();
+  if (sortMode === "price-asc") sp.sort((a,b) => Number(a.price||0) - Number(b.price||0));
+  if (sortMode === "price-desc") sp.sort((a,b) => Number(b.price||0) - Number(a.price||0));
+  if (sortMode === "avail-desc") sp.sort((a,b) => Number(b.available_stock||0) - Number(a.available_stock||0));
+  document.getElementById("store-grid").innerHTML = sp.length ? sp.map(p => `
+    <div class="pcard">
+      <img class="pcard-img" onclick="openCare('${p.plant_id}')" src="${plantPhoto(p.name, p.category)}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'" />
+      <div class="pcard-top"><h4 onclick="openCare('${p.plant_id}')">${plantIcon(p.name, p.category)} ${p.name}</h4><span class="badge">${p.category}</span></div>
+      <div class="price">₹${p.price}</div>
+      <div class="stock-line">${p.available_stock} available ${Number(p.available_stock) > 0 && Number(p.available_stock) <= 5 ? `<span class="low-badge">Low stock</span>` : ""}</div>
+      <button class="sm" ${Number(p.available_stock) < 1 ? "disabled" : ""} onclick="addToCart('${p.plant_id}')">${Number(p.available_stock) < 1 ? "Out of stock" : "+ Add to Cart"}</button>
+    </div>`).join("") : `<div class="empty">No plants found.</div>`;
+
+  renderCart();
+  renderReservations();
+  renderHistory();
+  if (typeof renderTrackQuick === 'function') renderTrackQuick();
+  if (typeof renderProfile === 'function') renderProfile();
+}
+
+function addToCart(id) {
+  const p = plants.find(x => x.plant_id === id);
+  if (!p) return;
+  const ex = cart.find(x => x.plant_id === id);
+  if (ex) {
+    if (ex.quantity < Number(p.available_stock)) ex.quantity++;
+    else return showMsg(`Only ${p.available_stock} ${p.name} available.`, true);
+  } else {
+    cart.push({ plant_id: id, name: p.name, price: Number(p.price || 0), quantity: 1 });
+  }
+  renderCart();
+  showMsg(`Added ${p.name} to cart.`);
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(x => x.plant_id !== id);
+  renderCart();
+}
+
+function renderCart() {
+  const badge = document.getElementById("cart-badge");
+  const count = cart.reduce((s, x) => s + x.quantity, 0);
+  badge.style.display = count ? "inline-block" : "none";
+  badge.textContent = count;
+  badge.classList.remove("cart-bounce"); void badge.offsetWidth; badge.classList.add("cart-bounce");
+  const el = document.getElementById("cart-items");
+  if (!cart.length) { el.className = "empty"; el.textContent = "Add one or more plants to reserve together in a single DynamoDB transaction."; return; }
+  el.className = "";
+  const total = cart.reduce((s, x) => s + x.price * x.quantity, 0);
+  el.innerHTML = cart.map(x => `<div class="cart-item"><span><strong>${x.name}</strong> &times; ${x.quantity}</span><span>₹${(x.price * x.quantity).toFixed(0)} <button class="del sm" onclick="removeFromCart('${x.plant_id}')">&times;</button></span></div>`).join("") +
+    `<div class="cart-item" style="border:none;font-weight:700;"><span>Estimated Total</span><span>₹${total.toFixed(0)}</span></div>`;
+}
+
+function renderReservations() {
+  const q = document.getElementById("global-search").value.toLowerCase().trim();
+  const list = reservations.slice().sort((a, b) => (b.created_at || b.timestamp || "").localeCompare(a.created_at || a.timestamp || "")).filter(r => {
+    const st = r.status || "ACTIVE";
+    const okSt = resFilter === "ALL" || st === resFilter || (resFilter === "ACTIVE" && st === "RESERVED");
+    const okQ = !q || (r.customer_name || "").toLowerCase().includes(q);
+    return okSt && okQ;
+  });
+  document.getElementById("res-body").innerHTML = list.length ? list.map(r => {
+    const id = r.reservation_id, st = r.status || "ACTIVE";
+    const itemsText = (r.items || []).map(i => `${i.name || i.plant_id} × ${i.quantity}`).join(", ");
+    const canAct = st === "ACTIVE" || st === "RESERVED";
+    const rawDt = r.created_at || r.timestamp || "";
+    const dt = rawDt ? new Date(rawDt).toLocaleString("en-IN", { day:"2-digit", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit", hour12:true }) : "-";
+    return `<tr><td><strong>${r.customer_name || "-"}</strong></td><td>${dt}</td><td><span class="badge ${st}">${st}</span>${statusTrackerHtml(st)}</td><td>${itemsText}</td>
+      <td class="actions"><button class="sm sec" onclick="quickTrack('${id}')">Track</button><button class="sm sec" onclick="openReceipt('${id}')">Receipt</button>${canAct ? `${currentUser && currentUser.role === 'staff' ? `<button class="sm sec" onclick="completeRes('${id}','PICKED_UP')">Picked Up</button><button class="sm warn" onclick="completeRes('${id}','DELIVERED')">Delivered</button>` : ''}<button class="sm del" onclick="cancelRes('${id}')">Cancel</button>` : ""}</td></tr>`;
+  }).join("") : `<tr><td colspan="5" class="empty">No matching reservations</td></tr>`;
+}
+
+function renderHistory() {
+  document.getElementById("hist-body").innerHTML = historyLog.length ? historyLog.map(h => {
+    const ts = (h.timestamp || "").replace("T", " ").slice(0, 19);
+    const q = Number(h.quantity_change || 0);
+    return `<tr><td>${ts}</td><td><span class="badge ${h.action||''}">${h.action||'-'}</span></td><td>${q > 0 ? '+'+q : q}</td><td>${h.available_after ?? '-'}</td><td>${h.reason || '-'}</td></tr>`;
+  }).join("") : `<tr><td colspan="5" class="empty">No history records yet (or /api/history not enabled).</td></tr>`;
+}
+
+document.getElementById("add-plant-form").onsubmit = async e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  try {
+    await api("/api/plants", { method: "POST", body: JSON.stringify({ name: f.get("name"), category: f.get("category"), quantity: Number(f.get("quantity")), price: Number(f.get("price")) }) });
+    e.target.reset(); showMsg("Plant added!"); loadAll();
+  } catch (err) { showMsg(err.message, true); }
+};
+
+document.getElementById("adjust-form").onsubmit = async e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  try {
+    await api(`/api/plants/${f.get("plant_id")}/adjust-stock`, { method: "POST", body: JSON.stringify({ change: Number(f.get("change")), reason: f.get("reason") }) });
+    e.target.reset(); showMsg("Stock updated!"); loadAll();
+  } catch (err) { showMsg(err.message, true); }
+};
+
+document.getElementById("cart-form").onsubmit = async e => {
+  e.preventDefault();
+  if (!cart.length) return showMsg("Your cart is empty.", true);
+  try {
+    await api("/api/reservations", { method: "POST", body: JSON.stringify({
+      customer_name: document.getElementById("cart-customer").value.trim(),
+      items: cart.map(x => ({ plant_id: x.plant_id, quantity: x.quantity }))
+    })});
+    cart = []; document.getElementById("cart-customer").value = "";
+    showMsg("Multi-item reservation created!"); loadAll(); switchTab("reservations");
+  } catch (err) { showMsg(err.message, true); }
+};
+
+async function deletePlant(id, name) {
+  if (!confirm(`Delete "${name}" from inventory?`)) return;
+  try {
+    await api(`/api/plants/${id}`, { method: "DELETE" });
+    showMsg(`Deleted ${name}.`);
+    loadAll();
+  } catch (err) { showMsg(err.message, true); }
+}
+async function cancelRes(id) {
+  try { await api(`/api/reservations/${id}/cancel`, { method: "POST" }); showMsg("Reservation cancelled."); loadAll(); }
+  catch (err) { showMsg(err.message, true); }
+}
+async function completeRes(id, status) {
+  try { await api(`/api/reservations/${id}/complete`, { method: "POST", body: JSON.stringify({ status }) }); showMsg(`Marked as ${status}!`); loadAll(); }
+  catch (err) { showMsg(err.message, true); }
+}
+
+
+let currentUser = null, authMode = "login";
+function setAuthMode(m) {
+  authMode = m;
+  document.getElementById("mode-login").classList.toggle("active", m === "login");
+  document.getElementById("mode-reg").classList.toggle("active", m === "register");
+  document.getElementById("auth-name").style.display = m === "register" ? "block" : "none";
+  document.getElementById("auth-submit").textContent = m === "register" ? "Create Customer Account" : "Sign In";
+  document.getElementById("auth-err").style.display = "none";
+}
+function applyRoleUI() {
+  const isStaff = currentUser && currentUser.role === "staff";
+  document.querySelectorAll(".staff-only").forEach(el => el.style.display = isStaff ? "" : "none");
+  document.getElementById("user-chip").style.display = currentUser ? "inline-block" : "none";
+  document.getElementById("logout-btn").style.display = currentUser ? "inline-block" : "none";
+  if (currentUser) {
+    document.getElementById("user-chip").textContent = `${currentUser.name} (${currentUser.role})`;
+    document.getElementById("auth-overlay").classList.add("hidden");
+    const custInput = document.getElementById("cart-customer");
+    if (custInput && !isStaff) custInput.value = currentUser.name;
+    switchTab(isStaff ? "overview" : "store");
+  } else {
+    document.getElementById("auth-overlay").classList.remove("hidden");
+  }
+}
+document.getElementById("auth-form").onsubmit = async e => {
+  e.preventDefault();
+  const errEl = document.getElementById("auth-err");
+  errEl.style.display = "none";
+  try {
+    const body = authMode === "register"
+      ? { name: document.getElementById("auth-name").value, email: document.getElementById("auth-email").value, password: document.getElementById("auth-pass").value }
+      : { email: document.getElementById("auth-email").value, password: document.getElementById("auth-pass").value };
+    const data = await api(authMode === "register" ? "/api/auth/register" : "/api/auth/login", { method: "POST", body: JSON.stringify(body) });
+    currentUser = data.user;
+    applyRoleUI();
+    loadAll();
+  } catch (err) {
+    errEl.textContent = err.message;
+    errEl.style.display = "block";
+  }
+};
+async function doLogout() {
+  await api("/api/auth/logout", { method: "POST" }).catch(() => {});
+  currentUser = null;
+  document.getElementById("auth-form").reset();
+  applyRoleUI();
+}
+(async () => {
+  try {
+    const data = await api("/api/auth/me");
+    currentUser = data.user;
+    applyRoleUI();
+    loadAll();
+  } catch {
+    applyRoleUI();
+  }
+})();
+
+
+function paintAvatar() {
+  const av = document.getElementById("prof-avatar");
+  if (!av || !currentUser) return;
+  if (currentUser.avatar) {
+    av.style.backgroundImage = `url('${currentUser.avatar}')`;
+    av.textContent = "";
+  } else {
+    av.style.backgroundImage = "";
+    av.textContent = (currentUser.name || "U").split(" ").map(w => w[0]).join("").slice(0,2).toUpperCase();
+  }
+}
+function uploadAvatar(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = async () => {
+      const c = document.createElement("canvas");
+      c.width = 200; c.height = 200;
+      const ctx = c.getContext("2d");
+      const m = Math.min(img.width, img.height);
+      ctx.drawImage(img, (img.width-m)/2, (img.height-m)/2, m, m, 0, 0, 200, 200);
+      const dataUrl = c.toDataURL("image/jpeg", 0.78);
+      try {
+        const res = await api("/api/auth/avatar", { method: "PUT", body: JSON.stringify({ avatar: dataUrl }) });
+        currentUser.avatar = res.avatar;
+        paintAvatar();
+        showMsg("Profile photo saved!");
+      } catch (err) { showMsg(err.message, true); }
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+function checkPwStrength(v) {
+  let s = 0;
+  if (v.length >= 8) s++;
+  if (/[A-Z]/.test(v) && /[a-z]/.test(v)) s++;
+  if (/\d/.test(v)) s++;
+  if (/[^A-Za-z0-9]/.test(v)) s++;
+  const bar = document.getElementById("pw-bar"), lbl = document.getElementById("pw-label");
+  if (!bar || !lbl) return;
+  const map = [["0%","#ccc","Enter a strong password"],["30%","#ef4444","Weak"],["55%","#f59e0b","Fair"],["80%","#3b82f6","Good"],["100%","#1b6b46","Strong"]];
+  const m = v ? map[s] : map[0];
+  bar.style.width = m[0]; bar.style.background = m[1]; lbl.textContent = m[2];
+}
+renderProfile = function() {
+  if (!currentUser || !document.getElementById("prof-avatar")) return;
+  paintAvatar();
+  document.getElementById("prof-name").textContent = currentUser.name;
+  document.getElementById("prof-email").textContent = currentUser.email;
+  document.getElementById("prof-role").textContent = currentUser.role;
+  const nEl = document.getElementById("prof-input-name");
+  const phEl = document.getElementById("prof-input-phone");
+  const addrEl = document.getElementById("prof-input-addr");
+  if (nEl) nEl.value = currentUser.name || "";
+  if (phEl) phEl.value = currentUser.phone || "";
+  if (addrEl) addrEl.value = currentUser.address || "";
+
+  let active = 0, done = 0, spent = 0;
+  reservations.forEach(r => {
+    const st = r.status || "ACTIVE";
+    if (st === "ACTIVE" || st === "RESERVED") active++;
+    if (st === "PICKED_UP" || st === "DELIVERED") done++;
+    (r.items || []).forEach(i => {
+      const m = plants.find(p => p.plant_id === i.plant_id || p.name === i.name);
+      spent += Number(i.price ?? (m ? m.price : 0)) * Number(i.quantity || 0);
+    });
+  });
+
+  const isStaff = currentUser.role === "staff";
+  if (addrEl) addrEl.style.display = isStaff ? "none" : "";
+  const rec = document.getElementById("prof-recent");
+  const recTitle = document.getElementById("prof-recent-title");
+  if (isStaff) {
+    const totalStock = plants.reduce((s, p) => s + Number(p.total_stock || 0), 0);
+    document.getElementById("ps-l1").textContent = "Plant Varieties";
+    document.getElementById("ps-l2").textContent = "Total Stock";
+    document.getElementById("ps-l3").textContent = "Pending Orders";
+    document.getElementById("ps-l4").textContent = "Audit Events";
+    document.getElementById("ps-total").textContent = plants.length;
+    document.getElementById("ps-active").textContent = totalStock;
+    document.getElementById("ps-done").textContent = active;
+    document.getElementById("ps-spent").textContent = historyLog.length;
+    if (recTitle) recTitle.textContent = "Recent Stock Audit Activity";
+    if (rec) {
+      rec.innerHTML = historyLog.length ? historyLog.slice(0, 5).map(h => {
+        const q = Number(h.quantity_change || 0);
+        return `<div class="cart-item"><span><span class="badge ${h.action||''}">${h.action||'-'}</span> &nbsp;${q>0?'+'+q:q} &bull; ${h.reason || '-'}</span><small style="color:var(--muted);">${(h.timestamp||'').replace('T',' ').slice(0,16)}</small></div>`;
+      }).join("") : `<div class="empty">No audit logs yet.</div>`;
+    }
+  } else {
+    document.getElementById("ps-l1").textContent = "Total Orders";
+    document.getElementById("ps-l2").textContent = "Active";
+    document.getElementById("ps-l3").textContent = "Completed";
+    document.getElementById("ps-l4").textContent = "Total Spent";
+    document.getElementById("ps-total").textContent = reservations.length;
+    document.getElementById("ps-active").textContent = active;
+    document.getElementById("ps-done").textContent = done;
+    document.getElementById("ps-spent").textContent = "₹" + Math.round(spent).toLocaleString("en-IN");
+    if (recTitle) recTitle.textContent = "Recent Orders";
+    if (rec) {
+      rec.innerHTML = reservations.length ? reservations.slice(0, 4).map(r => {
+        const items = (r.items || []).map(i => `${i.name || i.plant_id} × ${i.quantity}`).join(", ");
+        return `<div class="cart-item"><span><strong>${r.customer_name || '-'}</strong> &bull; ${items}</span><span class="actions"><span class="badge ${r.status||'ACTIVE'}">${r.status||'ACTIVE'}</span><button class="sm sec" onclick="quickTrack('${r.reservation_id}')">Track</button><button class="sm sec" onclick="openReceipt('${r.reservation_id}')">Receipt</button></span></div>`;
+      }).join("") : `<div class="empty">No orders yet.</div>`;
+    }
+  }
+};
+if (typeof currentUser !== "undefined" && currentUser) renderProfile();
+
+</script>
+
+<div id="care-modal" class="modal-bg" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-card" id="care-body"></div>
+</div>
+<div id="receipt-modal" class="modal-bg" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-card" id="receipt-body"></div>
+</div>
+</body>
+</html>
