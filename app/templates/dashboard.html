@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b6b46'/%3E%3Cpath d='M18 44c0-17 12-26 28-26 0 16-9 28-26 28' fill='%236ee7b7'/%3E%3Cpath d='M18 46L39 25' stroke='%230f3d28' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E" />
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <title>GreenLeaf Nursery — Inventory &amp; Reservations</title>
 <style>
   :root {
@@ -112,7 +115,7 @@
     .search { width: 100%; }
   }
 
-  .auth-overlay { position: fixed; inset: 0; background: rgba(15,61,40,.92); display: grid; place-items: center; z-index: 999; padding: 16px; }
+  .auth-overlay { position: fixed; inset: 0; background: linear-gradient(135deg, #E9F2E7, #C9E2C6); display: grid; place-items: center; z-index: 999; padding: 16px; }
   .auth-overlay.hidden { display: none; }
   .auth-box { background: #fff; border-radius: 14px; padding: 28px; width: 100%; max-width: 400px; box-shadow: 0 20px 50px rgba(0,0,0,.3); }
   .auth-box h2 { font-size: 1.35rem; color: var(--brand-dark); margin-bottom: 4px; }
@@ -122,10 +125,10 @@
   .user-chip { font-size: .8rem; background: var(--mint); color: var(--brand-dark); padding: 5px 10px; border-radius: 99px; font-weight: 600; white-space: nowrap; }
   .staff-only {}
 
-  .hero-banner { position: relative; border-radius: 14px; overflow: hidden; margin-bottom: 18px; min-height: 170px; display: flex; align-items: flex-end; background: linear-gradient(120deg, rgba(25,70,44,.75), rgba(36,92,58,.25)), url('/static/images/homepage_hero.jpg') center/cover no-repeat; box-shadow: var(--shadow); }
+  .hero-banner { position: relative; border-radius: 14px; overflow: hidden; margin-bottom: 18px; min-height: 120px; display: flex; align-items: center; background: linear-gradient(120deg, #DCEBD9, #C4DEC0); border: 1px solid #BDD7B9; box-shadow: var(--shadow); }
   .hero-banner::after { content: ""; position: absolute; inset: 0; background: transparent; }
-  .hero-content { position: relative; z-index: 1; padding: 20px 24px; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.35); }
-  .hero-content h3 { font-size: 1.4rem; margin-bottom: 4px; color: #fff; }
+  .hero-content { display: block !important; position: relative; z-index: 1; padding: 20px 24px; color: #1B462C; position: relative; z-index: 1; padding: 20px 24px; color: #1B462C; }
+  .hero-content h3 { font-size: 1.35rem; margin-bottom: 4px; color: #1B462C; }
   .hero-content p { font-size: .88rem; opacity: .92; }
   .pcard-img { width: calc(100% + 32px); height: 165px; margin: -16px -16px 6px; object-fit: cover; display: block; background: linear-gradient(135deg, #d7efe2, #a7d9bf); }
   .auth-overlay { background: linear-gradient(rgba(15,61,40,.65), rgba(15,61,40,.80)), url('/static/images/greenhouse.jpg') center/cover no-repeat !important; }
@@ -266,7 +269,7 @@
   }
 
   /* Floating botanical accents in hero banner */
-  .hero-leaf {
+  .hero-leaf { display: none !important;
     position: absolute;
     font-size: 2rem;
     opacity: .22;
@@ -311,6 +314,93 @@
   body.dark .pstat strong { color: #6ee7b7; }
   .pw-meter { height: 6px; border-radius: 99px; background: var(--border); overflow: hidden; margin-top: -4px; }
   .pw-meter div { height: 100%; width: 0; transition: width .25s ease, background .25s ease; }
+
+  /* Dribbble / GrowFlux Modern Light Plant SaaS UI */
+  body {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif !important;
+    background: #F6FAF7 !important;
+    color: #18271E !important;
+    letter-spacing: -0.01em;
+  }
+  aside {
+    background: #FFFFFF !important;
+    border-right: 1px solid #E5ECE7 !important;
+    color: #18271E !important;
+  }
+  .logo { border-bottom: 1px solid #EEF3EF !important; }
+  .logo h1 { color: #153422 !important; font-weight: 800 !important; letter-spacing: -0.02em; }
+  .logo small { color: #6B7F72 !important; }
+  .logo-icon { background: #16A34A !important; border-radius: 11px !important; }
+  nav button {
+    color: #4E6356 !important;
+    font-weight: 500 !important;
+    border-radius: 10px !important;
+  }
+  nav button:hover {
+    background: #F1F8F3 !important;
+    color: #15803D !important;
+  }
+  nav button.active {
+    background: #E8F7EE !important;
+    color: #15803D !important;
+    font-weight: 700 !important;
+  }
+  .side-foot { border-top: 1px solid #EEF3EF !important; color: #5F7467 !important; }
+  header {
+    background: #FFFFFF !important;
+    border-bottom: 1px solid #E5ECE7 !important;
+  }
+  header h2 { font-weight: 800 !important; letter-spacing: -0.025em; color: #153422 !important; }
+  .search {
+    background: #F2F6F3 !important;
+    border: 1px solid #E2EAE4 !important;
+    border-radius: 99px !important;
+    padding: 9px 16px !important;
+  }
+  .card, .kpi, .pcard {
+    background: #FFFFFF !important;
+    border: 1px solid #E7EEE9 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 2px 12px rgba(21, 128, 61, 0.05) !important;
+  }
+  .kpi strong, .price, .pstat strong { color: #15803D !important; font-weight: 800 !important; letter-spacing: -0.02em; }
+  button:not(.sec):not(.warn):not(.del):not(.pill):not(nav button) {
+    background: #16A34A !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+  }
+  button:not(.sec):not(.warn):not(.del):not(.pill):not(nav button):hover {
+    background: #15803D !important;
+  }
+  button.sec {
+    background: #EEF8F2 !important;
+    color: #15803D !important;
+    border: 1px solid #CBEAD7 !important;
+    border-radius: 10px !important;
+  }
+  .badge { background: #E8F7EE !important; color: #15803D !important; }
+  .pill.active { background: #16A34A !important; color: #FFFFFF !important; }
+  th { background: #F5F9F6 !important; color: #617669 !important; }
+  .hero-banner {
+    background: linear-gradient(120deg, #E8F7EE, #D4F0DE) !important;
+    border: 1px solid #C5E8D2 !important;
+    border-radius: 16px !important;
+  }
+
+  /* Preserve clean dark mode when toggled */
+  body.dark { background: #0B1913 !important; color: #E6F2EC !important; }
+  body.dark aside, body.dark header, body.dark .card, body.dark .kpi, body.dark .pcard {
+    background: #12261E !important;
+    border-color: #204032 !important;
+    color: #E6F2EC !important;
+  }
+  body.dark .logo h1, body.dark header h2 { color: #E6F2EC !important; }
+  body.dark nav button { color: #B9D6C5 !important; }
+  body.dark nav button.active { background: #1B4332 !important; color: #6EE7B7 !important; }
+  body.dark .search { background: #0F2019 !important; border-color: #204032 !important; color: #E6F2EC !important; }
+  body.dark .kpi strong, body.dark .price, body.dark .pstat strong { color: #6EE7B7 !important; }
+  body.dark th { background: #163026 !important; color: #94B3A4 !important; }
+  body.dark .hero-banner { background: linear-gradient(120deg, #175438, #0F3D28) !important; border-color: #204032 !important; }
 </style>
 </head>
 <body>
@@ -403,16 +493,7 @@
       </div>
     </section>
 
-      <div class="two-col" style="margin-top:20px;">
-        <div class="card" style="margin-bottom:0;">
-          <h3>Recent Reservations</h3>
-          <div id="ov-recent-res"></div>
-        </div>
-        <div class="card staff-only" style="margin-bottom:0;">
-          <h3>Recent Stock Updates</h3>
-          <div id="ov-recent-hist"></div>
-        </div>
-      </div>
+
     <!-- CUSTOMER STORE -->
     <section id="tab-store" class="tab">
       <div class="hero-banner">
@@ -435,13 +516,22 @@
           </div>
           <div class="store-grid" id="store-grid"></div>
         </div>
-        <div class="card">
+        <div>
+        <div class="card" style="margin-bottom:0;">
           <h3>Reservation Cart <small style="color:var(--muted);font-weight:500;">Atomic Txn</small></h3>
           <div id="cart-items" class="empty">Add one or more plants to reserve together in a single DynamoDB transaction.</div>
           <form id="cart-form" style="margin-top:12px;">
             <input id="cart-customer" placeholder="Customer name" required />
             <button type="submit">Reserve Cart Together</button>
           </form>
+        </div>
+        <div class="card" style="margin-top:16px;padding:16px 18px;">
+          <h3 style="font-size:.95rem;margin-bottom:10px;">Recent Activity</h3>
+          <div id="store-side-recent"><div class="empty">Loading...</div></div>
+        </div>
+        <div class="card" style="margin-top:16px;padding:16px 18px;background:linear-gradient(135deg,#E8F7EE,#D9F2E2) !important;border-color:#C5E8D2 !important;">
+          <h3 style="font-size:.92rem;margin-bottom:6px;color:#153422;">Today's Care Tip</h3>
+          <p style="font-size:.82rem;color:#2E4C3A;line-height:1.5;">Water morning-sun flowering plants like <strong>Rose</strong> and <strong>Hibiscus</strong> early in the day, and let succulent soil dry completely between waterings.</p>
         </div>
       </div>
     </section>
@@ -600,14 +690,14 @@ function plantPhoto(name, cat = "") {
   if (s.includes("monstera")) return "/static/images/monstera_plant.jpg";
   if (s.includes("peace")) return "/static/images/peace_lily.jpg";
   if (s.includes("areca") || s.includes("palm")) return "/static/images/areca_palm.jpg";
-  if (s.includes("bougainvillea")) return "/static/images/bougainvillea.jpg";
+  if (s.includes("bougainvillea") || s.includes("hibiscus")) return "/static/images/bougainvillea.jpg";
+  if (s.includes("lotus")) return "/static/images/peace_lily.jpg";
+  if (s.includes("sunflower")) return "/static/images/outdoor_plants.jpg";
   if (s.includes("cactus")) return "/static/images/cactus.jpg";
-  if (s.includes("aloe") || s.includes("succulent") || s.includes("jade")) return "/static/images/succulent.jpg";
-  if (s.includes("tulsi") || s.includes("herb") || s.includes("basil") || s.includes("mint")) return "/static/images/herbs.jpg";
-  if (s.includes("lotus") || s.includes("hibiscus") || s.includes("sunflower") || s.includes("flower")) return "/static/images/flowering_plants.jpg";
-  if (s.includes("indoor")) return "/static/images/indoor_plants.jpg";
-  if (s.includes("outdoor") || s.includes("tree") || s.includes("bonsai")) return "/static/images/outdoor_plants.jpg";
-  return "/static/images/indoor_plant_lifestyle.jpg";
+  if (s.includes("aloe") || s.includes("succulent")) return "/static/images/succulent.jpg";
+  if (s.includes("jade") || s.includes("bonsai")) return "/static/images/areca_palm.jpg";
+  if (s.includes("tulsi") || s.includes("herb") || s.includes("basil") || s.includes("mint")) return "/static/images/indoor_plant_lifestyle.jpg";
+  return "/static/images/monstera_leaf_detail.jpg";
 }
 function plantIcon(name, cat = "") {
   const s = (name + " " + cat).toLowerCase();
@@ -756,7 +846,6 @@ function openCare(id) {
   if (!p) return;
   const c = careTips(p.name, p.category);
   document.getElementById("care-body").innerHTML = `
-    <img src="${plantPhoto(p.name, p.category)}" alt="${p.name}" onerror="this.style.display='none'" />
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
       <h3>${plantIcon(p.name, p.category)} ${p.name}</h3>
       <span class="price">₹${p.price}</span>
@@ -1024,7 +1113,6 @@ function renderAll() {
   if (sortMode === "avail-desc") sp.sort((a,b) => Number(b.available_stock||0) - Number(a.available_stock||0));
   document.getElementById("store-grid").innerHTML = sp.length ? sp.map(p => `
     <div class="pcard">
-      <img class="pcard-img" onclick="openCare('${p.plant_id}')" src="${plantPhoto(p.name, p.category)}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'" />
       <div class="pcard-top"><h4 onclick="openCare('${p.plant_id}')">${plantIcon(p.name, p.category)} ${p.name}</h4><span class="badge">${p.category}</span></div>
       <div class="price">₹${p.price}</div>
       <div class="stock-line">${p.available_stock} available ${Number(p.available_stock) > 0 && Number(p.available_stock) <= 5 ? `<span class="low-badge">Low stock</span>` : ""}</div>
@@ -1349,6 +1437,18 @@ function renderOverviewFeeds() {
 }
 
 if (typeof renderAll === 'function') { const _rA = renderAll; renderAll = function(){ _rA(); renderOverviewFeeds(); }; if (plants.length) renderOverviewFeeds(); }
+
+function renderStoreSide() {
+  const el = document.getElementById("store-side-recent");
+  if (!el) return;
+  el.innerHTML = reservations.length ? reservations.slice(0, 4).map(r => {
+    const items = (r.items || []).map(i => `${i.name || i.plant_id} × ${i.quantity}`).join(", ");
+    return `<div class="cart-item" style="cursor:pointer;" onclick="quickTrack('${r.reservation_id}')"><span><strong style="font-size:.82rem;">${r.customer_name || '-'}</strong><br><small style="color:var(--muted);">${items}</small></span><span class="badge ${r.status||'ACTIVE'}">${r.status||'ACTIVE'}</span></div>`;
+  }).join("") : `<div class="empty">No orders yet.</div>`;
+}
+
+renderStoreSide();
+const _rA2 = renderAll; renderAll = function(){ _rA2(); renderStoreSide(); };
 </script>
 
 <div id="care-modal" class="modal-bg" onclick="if(event.target===this)this.classList.remove('open')">
